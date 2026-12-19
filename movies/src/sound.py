@@ -103,7 +103,7 @@ def read_aloud():
 
 args=sys.argv[1:] or ['all']
 if 'guide' in args:read_aloud()
-for pack in ['scenes','nature','temples','history','industry']:
+for pack in ['scenes','nature','temples','history','industry','giza','mont','reef']:
     src=root/'src'/(pack+'.json')
     if not src.exists():continue
     for name,data in json.loads(src.read_text()).items():

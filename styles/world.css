@@ -1,0 +1,268 @@
+/* Travel between the Japanese regional map and the international map. */
+.map-tabs, .map-tabs a, .travel-cover div, .world-stop small, .trip-buttons, .world-zoom {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.map-tabs {
+  width:max-content;
+  margin:0 auto 24px;
+  gap:5px;
+  border:2px solid #dce8e8;
+  padding:5px;
+  background:white;
+  border-radius:40px;
+}
+.map-tabs a {
+  font:400 16px/1.4 var(--pop);
+  padding:11px 23px;
+  border-radius:35px;
+  gap:8px;
+  color:#3c6471;
+}
+.map-tabs a[aria-current] {background:#07855e;color:white;box-shadow:0 3px 0 #006a52}
+.world-atlas .map-tabs a[aria-current] {background:#0878c9;box-shadow:0 3px 0 #00589f}
+.world-spread {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(316px,31%);
+  gap:24px;
+}
+.world-ocean {
+  grid-column:1;
+  grid-row:1;
+  min-height:410px;
+  position:relative;
+  isolation:isolate;
+  background:
+    linear-gradient(90deg,#e0feff49 1px,transparent 1px) 0 0/45px 100%,
+    linear-gradient(#e0feff49 1px,transparent 1px) 0 0/100% 45px,
+    linear-gradient(160deg,#78d5ff,#8de6e7 67%,#5ec7f5);
+  box-shadow:0 0 0 1px #bee3f1, var(--shadow);
+  overflow:hidden;
+  border:6px solid white;
+  border-radius:28px;
+}
+.world-canvas {
+  position:absolute;
+  width:163.6364%;
+  height:136.3636%;
+  left:-63.6364%;
+  top:-9.8485%;
+  transition:width .6s,height .6s,left .6s,top .6s;
+}
+.wide .world-canvas {width:100%;height:100%;left:0;top:0}
+.world-canvas > img,.world-canvas > svg {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  inset:0;
+  pointer-events:none;
+}
+.journey {animation: dotted-flight 3s linear infinite;opacity:.84}
+@keyframes dotted-flight {to {stroke-dashoffset:-90}}
+.geo-marker {
+  position:absolute;
+  height:0;
+  width:0;
+}
+.geo-marker button {
+  display:flex;
+  justify-content:center;
+  position:absolute;
+  left:-22px;
+  width:44px;
+  height:44px;
+  top:-22px;
+  align-items:center;
+}
+.geo-marker button i {
+  background:var(--flag);
+  width:18px;
+  height:18px;
+  border-radius:100%;
+  box-shadow:0 1px 0 2px #14446b55;
+  border:3px solid white;
+}
+.geo-marker button span {
+  position:absolute;
+  bottom:39px;
+  width:max-content;
+  font-size:clamp(14px,1.3vw,20px);
+  padding:6px 14px;
+  background:white;
+  color:var(--flag);
+  border-radius:15px;
+  box-shadow:0 4px #21606644;
+  border:2px solid var(--flag);
+  transform-origin:bottom center;
+  transition:scale .22s;
+}
+.geo-marker button span:after {
+  content:"";
+  position:absolute;
+  left:calc(50% - 6px);
+  bottom:-7px;
+  width:10px;
+  height:10px;
+  background:white;
+  border:solid var(--flag);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.geo-marker.below span {bottom:auto;top:39px;transform-origin:top center}
+.geo-marker.below span:after {top:-7px;bottom:auto;transform:rotate(225deg)}
+.geo-marker button:hover span,.geo-marker button:focus-visible span,.geo-marker.here button span {
+  scale:1.07;
+  background:#fff7bc;
+}
+.geo-marker.here button i {box-shadow:0 0 0 6px #ffdb37ba,0 0 0 12px #ffdf5859}
+.world-zoom {position:absolute;bottom:14px;left:14px;gap:5px;padding:9px 14px;border-radius:22px;background:#fff;color:#12547e;font-size:14px;box-shadow:0 2px 4px #2b6e8a33}
+.world-zoom:hover {background:#fff7c8}
+.passport {grid-column:2;display:grid;gap:14px}
+.travel-cover {
+  background:linear-gradient(90deg,#eafafffa,#eafaff85 48%,transparent 64%),url(../images/world.webp) right 26% / auto 148% no-repeat,#d6f3fe;
+  border-radius:21px;
+  padding:18px;
+  min-height:140px;
+  box-shadow:var(--shadow);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  flex-direction:column;
+}
+.travel-cover h1 {font-size:clamp(19px,1.62vw,26px);color:#064b82;white-space:nowrap}
+.travel-cover p {font-size:15px;margin-block:3px 8px}
+.travel-cover div {gap:6px;background:#fffffff0;border-radius:18px;font-size:14px;padding:4px 11px;color:#944c14}
+.travel-cover b {color:#09558f}
+.stop-list {display:grid;gap:12px;align-content:stretch}
+.world-stop {
+  display:grid;
+  grid-template-columns:29% 1fr 22px;
+  gap:12px;
+  position:relative;
+  text-align:left;
+  align-items:center;
+  padding:9px;
+  min-height:94px;
+  border:2px solid white;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  background:white;
+  transition:border-color .2s,transform .2s;
+}
+.world-stop img {width:100%;aspect-ratio:1.3;object-fit:cover;border-radius:13px}
+.world-stop small {font:900 15px/1.45 var(--body);color:var(--flag);gap:4px;justify-content:flex-start}
+.world-stop strong {display:block;font:400 clamp(14px,1.16vw,17px)/1.55 var(--pop);margin-top:4px;word-break:keep-all}
+.world-stop>svg {color:var(--flag)}
+.world-stop i {position:absolute;left:7px;top:5px;color:#865400;background:white;border-radius:50%}
+.world-stop:hover,.world-stop.selected {border-color:var(--flag);transform:translateY(-2px)}
+.trip-buttons {gap:16px;margin:25px auto 19px;flex-wrap:wrap}
+.trip-buttons a,.trip-buttons button {padding-inline:25px}
+.world-atlas .hm-note {text-align:center;font-size:14px}
+.course.world,.pill.world {--t:#127cb1;--accent:#127cb1}
+.abroad-name {letter-spacing:0;word-break:keep-all}
+.place-art h2:has(.abroad-name) {font-size:clamp(17px,2.2vw,26px);line-height:1.45}
+.caption h3:has(.abroad-name) {font-size:clamp(15px,1.32vw,20px);line-height:1.55}
+.film-name:has(.abroad-name) {flex-wrap:wrap}
+.filters,.film-filters {flex-wrap:wrap}
+.filters .pill {padding-inline:13px}
+.filters .surprise {color:#8655c4;border:2px solid #e7e7db}
+.filters .surprise:hover {background:#f3ebff}
+@media (min-width:950px) {
+  .world-ocean {min-height:clamp(450px,34vw,540px)}
+}
+@media (max-width:1120px) {
+  .world-spread {gap:16px}
+  .controls {justify-content:center;gap:17px}
+  .filters {justify-content:center}
+  .filters .pill {padding-inline:10px}
+}
+@media (max-width:940px) {
+  .world-spread {display:flex;flex-direction:column;gap:16px}
+  .passport {display:contents}
+  .travel-cover {order:-1;min-height:114px;padding:14px 6%;background-size:100% 100%,auto 175%}
+  .travel-cover h1 {font-size:23px}
+  .travel-cover p {margin-block:1px 4px}
+  .world-ocean {min-height:0;aspect-ratio:1.8}
+  .stop-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .world-stop {display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .world-stop img {aspect-ratio:1.65}
+  .world-stop>svg {display:none}
+}
+@media (max-width:640px) {
+  .world-spread {gap:13px}
+  .map-tabs {margin-bottom:15px;gap:0}
+  .map-tabs a {font-size:14px;gap:5px;padding:10px 14px}
+  .passport .travel-cover {min-height:105px;padding:10px 5%;background-size:100% 100%,auto 150%}
+  .travel-cover h1 {font-size:20px}
+  .travel-cover p,.travel-cover div {font-size:13px}
+  .world-ocean {aspect-ratio:1.48;border-width:4px;border-radius:19px}
+  .geo-marker button span {font-size:12px;line-height:1.5;padding:6px 7px;border-radius:13px;bottom:36px}
+  .geo-marker.below button span {top:36px;bottom:auto}
+  .geo-marker button i {width:14px;height:14px;border-width:2px}
+  .geo-marker button:has([aria-hidden]) {border:0}
+  .geo-marker button[data-id="30"] span {margin-left:-43px}
+  .geo-marker button[data-id="30"] span:after {left:calc(50% + 15px)}
+  .world-zoom {font-size:11px;left:7px;bottom:7px;padding:8px 10px}
+  .world-zoom svg {width:17px;height:17px}
+  .stop-list {grid-template-columns:1fr;gap:10px}
+  .world-stop {display:grid;gap:12px;align-items:center;border-radius:16px;min-height:78px;padding:7px}
+  .world-stop img {aspect-ratio:1.52;max-height:72px}
+  .world-stop>svg {display:block}
+  .world-stop strong {font-size:15px;margin-top:1px;line-height:1.4}
+  .world-stop small {font-size:13px}
+  .trip-buttons {margin:16px auto;gap:9px}
+  .trip-buttons a,.trip-buttons button {font-size:13px;padding-inline:12px;min-height:44px;gap:4px}
+  .trip-buttons svg {width:18px;height:18px}
+  .world-atlas .hm-note {font-size:12px}
+  .caption h3:has(.abroad-name) {font-size:clamp(13px,3.35vw,17px)}
+  .abroad-name {word-break:normal}
+  .controls {position:relative;gap:12px}
+  .filters {width:100%;gap:5px}
+  .filters .pill {padding-inline:8px;gap:3px;font-size:clamp(12px,3.12vw,15px)}
+  .filters .circle {position:absolute;top:0;width:38px;height:38px}
+  .filters .finder {right:0}
+  .filters .surprise {left:0}
+  .filters .pill svg,.film-filters .pill svg {display:none}
+  .film-filters {justify-content:center}
+  .film-filters .pill {padding-inline:8px;font-size:12px}
+}
+@media (max-width:379px) {
+  .filters .pill,.film-filters .pill {font-size:11px;padding-inline:6px}
+  .geo-marker button span {font-size:11px}
+  .world-zoom {padding:7px 8px}
+  .book-title {font-size:18px}
+  .map-tabs a {font-size:13px;padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .world-canvas {transition:none}
+  .journey {animation:none}
+}
+
+
+/* Keep the map above the cards on a narrow display. */
+@media (max-width:940px) {
+  .travel-cover {order:-2}
+  .world-ocean {order:-1}
+  .world-atlas {padding-top:15px}
+  .world-atlas .map-tabs {margin-bottom:12px}
+}
+@media (max-width:640px) {
+  .catalogue .controls {justify-content:center;gap:13px}
+  .catalogue .book-title {margin:auto;min-height:38px}
+  .catalogue .filters {display:grid;grid-template-columns:.85fr 1fr 1fr 1fr 1.23fr;gap:4px;width:100%}
+  .catalogue .filters .pill {min-width:0;padding-inline:0;letter-spacing:-.02em}
+  .geo-marker button {padding:0}
+  .world-atlas .world-zoom {font-size:12px}
+  .world-atlas .trip-buttons + .hm-note {line-height:1.6}
+  .world-stop strong {word-break:normal}
+}
+@media (min-width:641px) and (max-width:940px) {
+  .passport .travel-cover {background-image:linear-gradient(90deg,#daf1ff 10%,transparent 85%),url(../images/world.webp)}
+}
+@media (max-width:350px) {
+  .catalogue .filters .pill {font-size:10.5px}
+  .geo-marker:has([data-id="30"]) span {margin-left:-54px}
+  .geo-marker:has([data-id="30"]) span:after {left:calc(50% + 21px)}
+}

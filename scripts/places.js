@@ -713,4 +713,104 @@ window.PLACES = [
     nature: false,
     image: "images/27.webp",
   },
+
+  {
+    "id": 28,
+    "country": "EG",
+    "pin": [
+      31.1342,
+      29.9792
+    ],
+    "name": "ギザのピラミッド",
+    "kana": "ぎざのぴらみっど",
+    "official": "メンフィスとその墓地遺跡 ― ギザからダハシュールまでのピラミッド地帯",
+    "year": 1979,
+    "pref": "エジプト",
+    "where": "エジプト・ギザ",
+    "lead": "上から 見ても 三かく？",
+    "story": "さばくに そびえる、クフおうの ピラミッド。やく 4500ねんまえに、石を つみ上げて つくった 王さまの おはかだよ。よこから 見ると 三かく。ま上から まわりの せんを たどると、四つの へんが おなじ ながさの せいほうけいだ！",
+    "hint": "おりがみを ひろげて みよう。ピラミッドの そこは どんな かたちかな？",
+    "question": "クフおうの ピラミッドの そこは、どんな かたち？",
+    "options": [
+      "まる",
+      "三かく",
+      "せいほうけい"
+    ],
+    "correct": 2,
+    "why": "よこからだと 三かくに 見えても、そこは おりがみ みたいな せいほうけいだよ。",
+    "source": "https://whc.unesco.org/en/list/86/",
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=M7VgPinxkb8",
+      "title": "【ピラミッドの謎】なぜそこにつくった？超合理的な4つの理由",
+      "channel": "河江肖剰の古代エジプト"
+    },
+    "nature": false,
+    "image": "images/28.webp"
+  },
+  {
+    "id": 29,
+    "country": "FR",
+    "pin": [
+      -1.511,
+      48.636
+    ],
+    "name": "モン・サン・ミシェル",
+    "kana": "もんさんみしぇる",
+    "official": "モン・サン・ミシェルとその湾",
+    "year": 1979,
+    "pref": "フランス",
+    "where": "フランス・ノルマンディー",
+    "lead": "海が きえたり もどったり！",
+    "story": "いわの しまの てっぺんに、人びとが おいのりを する しゅうどういんが あるよ。しおが ひくと、しまの まわりに すなが ひろがるんだ。しおが みちると、また 海に かこまれる ことも あるよ。",
+    "hint": "海の 水の 高さが 15メートルも かわる ことが あるよ。えの 中で、水に うつっている ものを さがしてね。",
+    "question": "しまの まわりに すなが 見えるのは どんな とき？",
+    "options": [
+      "しおが ひいた とき",
+      "よるに なった とき",
+      "雨が ふった とき"
+    ],
+    "correct": 0,
+    "why": "しおが ひくと 海の 水の 高さが さがって、すなが 見えてくるよ。",
+    "source": "https://whc.unesco.org/en/list/80/",
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=hd1-lKKtDco",
+      "title": "Les grandes marées au Mont-Saint-Michel - Drone 4K",
+      "channel": "Jim-Prod / Vidéaste - Photographe - Pilote Drone"
+    },
+    "nature": false,
+    "image": "images/29.webp"
+  },
+  {
+    "id": 30,
+    "country": "AU",
+    "pin": [
+      146.8,
+      -18.3
+    ],
+    "name": "グレート・バリア・リーフ",
+    "kana": "ぐれーとばりありーふ",
+    "official": "グレート・バリア・リーフ",
+    "year": 1981,
+    "pref": "オーストラリア",
+    "where": "オーストラリアの ほくとうの 海",
+    "lead": "サンゴは 石？ どうぶつ？",
+    "story": "オーストラリアの 海に、せかいで いちばん ひろい サンゴしょうが あるよ。えだの ような サンゴを よく 見ると、ポリプという 小さな どうぶつが いっぱい！ ポリプが つくる かたい ほねが つみかさなって、魚たちの すみかに なるんだ。",
+    "hint": "小さな 魚に なった つもりで、えを 見てみよう。どこに かくれたい？",
+    "question": "サンゴを つくる ポリプは なにの なかま？",
+    "options": [
+      "草や 木",
+      "どうぶつ",
+      "石"
+    ],
+    "correct": 1,
+    "why": "ポリプは 小さな どうぶつだよ。うでを のばして、海の 中の えさを つかまえるんだ。",
+    "source": "https://whc.unesco.org/en/list/154/",
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=HvFkcOVI_YM",
+      "title": "【絶景】一生に一度は行きたい！世界最大のサンゴ礁 グレート・バリア・リーフ World Heritage, Great Barrier Reef in Australia.",
+      "channel": "世界遺産 World Heritage"
+    },
+    "nature": true,
+    "image": "images/30.webp"
+  }
 ];

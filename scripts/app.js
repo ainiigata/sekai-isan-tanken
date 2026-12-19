@@ -6,11 +6,13 @@
   const root = $("#main"),
     panel = $("#panel");
   const byId = (id) => all.find((s) => s.id === Number(id));
-  const places = [
-    17, 2, 3, 8, 13, 6, 5, 26, 15, 10, 23, 1, 24, 9, 4, 7, 27, 18, 19, 11, 25,
-    20, 12, 14, 16, 21, 22,
-  ].map(byId);
   const films = window.FILMS;
+  const places = films.map(({ id }) => byId(id));
+  const abroad = places.filter((s) => s.country);
+  const japan = places.filter((s) => !s.country);
+  const countryCount = new Set(abroad.map((s) => s.country)).size;
+  const travelCount = Math.min(5, abroad.length);
+  // Keep v1 progress IDs stable even as more countries are added.
   const filmFor = (id) => films.find((f) => f.id === Number(id));
   const pages = [
     ["home", "BookOpen", "ずかん", "#1388dc"],
@@ -64,7 +66,9 @@
   const icon = (name, size = 22, fill = "none") =>
     `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${window.ICONS[name]}</svg>`;
   const ruby = (s, y) => `<ruby>${s}<rt>${y}</rt></ruby>`;
-  const title = (s) => ruby(s.name, s.kana);
+  const title = (s) => s.country
+    ? '<span class="abroad-name">' + s.name.replaceAll("・", "・<wbr>") + "</span>"
+    : ruby(s.name, s.kana);
   const siteBadge = (s) =>
     `<span class="type ${s.nature ? "green" : "coral"}">${icon(s.nature ? "Leaf" : "Landmark", 15)}${s.nature ? "自然遺産" : "文化遺産"}</span>`;
   const button = (action, text, symbol, cls = "primary", id = "") =>
@@ -111,7 +115,7 @@
     $("nav").innerHTML = pages
       .map(
         ([key, symbol, label, c]) =>
-          `<a href="#${key}" style="--nav:${c}" ${key === page ? 'aria-current="page"' : ""}>${icon(symbol, 23)}${label}</a>`,
+          `<a href="#${key}" style="--nav:${c}" ${key === (page === "world" ? "map" : page) ? 'aria-current="page"' : ""}>${icon(symbol, 23)}${label}</a>`,
       )
       .join("");
     renderAudio();
@@ -124,9 +128,10 @@
     unmountMap?.();
     unmountMap = null;
     const key = location.hash.substring(1);
-    const next = pages.some((p) => p[0] === key) ? key : "home";
+    const next = key === "world" ? "world" : key === "world-films" ? "theater"
+      : pages.some((p) => p[0] === key) ? key : "home";
     if (panel.open) dismiss();
-    if (page) sound.play(next === "map" ? "travel" : "page");
+    if (page) sound.play(["map", "world"].includes(next) ? "travel" : "page");
     page = next;
     nav();
     root.innerHTML = "";
@@ -135,7 +140,8 @@
     const view = {
       home: home,
       map: mapView,
-      theater: theater,
+      world: worldView,
+      theater: () => key === "world-films" ? theater("film-filter", "world") : theater(),
       quiz: quizHub,
       book: notebook,
     };
@@ -144,7 +150,7 @@
     root.focus({ preventScroll: true });
   }
   function go(key) {
-    if (key === page) navigate();
+    if (key === page && location.hash === "#" + key) navigate();
     else location.hash = key;
   }
   window.addEventListener("hashchange", navigate);
@@ -166,12 +172,12 @@
   <div class="scene" aria-hidden="true"></div>
   <div class="wrap opening">
    <div class="headline">
-   <h1><span class="line-one">${ruby("日本", "にほん")}の${ruby("世界遺産", "せかいいさん")}を</span>
+   <h1><span class="line-one">${ruby("世界遺産", "せかいいさん")}を</span>
    <span class="line-two">たんけんしよう<span>！</span></span></h1>
-   <p>日本の <b>27</b> の たからものを 見つけよう！</p>
+   <p>日本から せかいへ！ <b>${places.length}</b> の たからもの</p>
    <div class="actions">
-   ${button("map", "ちずからさがす", "Map", "sunny")}
-   ${button("random", "おまかせ", "Dices", "milk")}
+   ${button("world", "せかいへ！", "Earth", "sunny")}
+   ${button("map", "日本の ちず", "Map", "milk")}
    </div></div>
   </div>
   <button type="button" class="dog" aria-label="しば犬のポチと はなす" data-go="about"></button>
@@ -201,6 +207,7 @@
   function filters() {
     const choices = [
       ["all", "すべて", "Grid2x2"],
+      ["world", "がいこく", "Earth"],
       ["culture", ruby("文化遺産", "ぶんかいさん"), "Landmark"],
       ["nature", ruby("自然遺産", "しぜんいさん"), "Leaf"],
       ["heart", "おきにいり", "Heart"],
@@ -212,7 +219,8 @@
             `<button data-go="filter" data-key="${k}" class="pill ${k}" aria-pressed="${category === k}">${icon(i, 19)}${label}</button>`,
         )
         .join("") +
-      `<button class="circle finder" data-go="search" aria-label="なまえで さがす" aria-expanded="${!$(".searchbox").hidden}">${icon("Search")}</button>`;
+      `<button class="circle surprise" data-go="random" aria-label="おまかせ" title="おまかせ">${icon("Dices")}</button>
+      <button class="circle finder" data-go="search" aria-label="なまえで さがす" aria-expanded="${!$(".searchbox").hidden}">${icon("Search")}</button>`;
   }
   function normalize(s) {
     return s
@@ -226,6 +234,7 @@
     const filtered = places.filter((s) => {
       const match =
         category === "all" ||
+        (category === "world" && s.country) ||
         (category === "nature" && s.nature) ||
         (category === "culture" && !s.nature) ||
         (category === "heart" && has("hearts", s.id));
@@ -267,11 +276,21 @@
  </div></button>
  ${heart(s)}</article>`;
   }
+  function mapTabs() {
+    return `<div class="map-tabs" role="group" aria-label="ちずを えらぶ">
+      <a href="#map" ${page === "map" ? 'aria-current="page"' : ""}>${icon("Map",20)}日本の ちず</a>
+      <a href="#world" ${page === "world" ? 'aria-current="page"' : ""}>${icon("Earth",20)}せかいの ちず</a>
+    </div>`;
+  }
+  function worldView() {
+    window.showWorld({root, abroad, has, focusPlace, icon, title, tabs: mapTabs(), countryCount, travelCount});
+    focusPlace = 0;
+  }
   function mapView() {
-    root.innerHTML = `<section class="wrap inner">${header("日本のたんけんマップ", "行きたい ばしょを えらんでね！", "Map", "mint")}<div id="atlas"></div></section>`;
+    root.innerHTML = `<section class="wrap inner">${mapTabs()}${header("日本のたんけんマップ", "行きたい ばしょを えらんでね！", "Map", "mint")}<div id="atlas"></div></section>`;
     unmountMap = window.mountAtlas(
       $("#atlas"),
-      places,
+      japan,
       (id) => {
         sound.play("travel");
         showPlace(id);
@@ -289,11 +308,13 @@
     if (!local && filter === "new") filter = "all";
     const choices = [
       ["all", "ぜんぶ", "Grid2x2"],
+      ["world", "がいこく", "Earth"],
       ["culture", "ぶんか", "Landmark"],
       ["nature", "しぜん", "Leaf"],
     ];
     if (local) choices.push(["new", "まだ見てない", "Eye"]);
     const shown = places.filter((s) =>
+      filter === "world" ? s.country :
       filter === "nature" ? s.nature :
       filter === "culture" ? !s.nature :
       filter === "new" ? !has("films", s.id) : true,
@@ -352,6 +373,7 @@
           <button data-go="film-filter" data-key="all" class="btn primary">${icon("RotateCw")}もう一ど えらぶ</button>
         </div>`}</div>
     </section>`;
+    if (action === "film-filter" && location.hash === "#world-films" && key !== "world") history.replaceState(null, "", "#theater");
     if (action) $(`[data-go="${action}"][data-key="${key}"]`, root)?.focus({ preventScroll: true });
   }
 
@@ -364,6 +386,7 @@
       [10, "たんけんたいちょう"],
       [20, "たんけんはかせ"],
       [27, "世界遺産マスター"],
+      [places.length, "せかいの たんけん王"],
     ];
     const rank = ranks.filter(([limit]) => n >= limit).pop()[1],
       next = ranks.find(([limit]) => n < limit);
@@ -372,8 +395,8 @@
  <div class="status">
  ${mascot}
  <div><strong>${rank}</strong><p>${next ? `あと ${next[0] - n} こで 「${next[1]}」だよ！` : "ぜんぶ あつめたね！ おめでとう！"}</p>
- <progress max="27" value="${n}" aria-label="あつめたスタンプ"></progress></div>
- <b>${n}<small> / 27</small></b></div>
+ <progress max="${places.length}" value="${n}" aria-label="あつめたスタンプ"></progress></div>
+ <b>${n}<small> / ${places.length}</small></b></div>
  <div class="book-tabs">${[
    ["stamps", "Stamp", "スタンプ"],
    ["hearts", "Heart", "おきにいり"],
@@ -446,6 +469,7 @@
     sound.scene(page);
     if (page === "home") list();
     if (page === "book") notebook();
+    if (page === "world") window.updateWorldStamps(abroad, has);
     if (page === "theater") theater();
     if (page === "quiz") quizHub();
     if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
@@ -587,7 +611,8 @@
     const f = filmFor(id);
     const site = byId(id);
     const shelf = $$(".film-card [data-go=watch]", root).map((b) => Number(b.dataset.id));
-    const order = shelf.includes(id) && shelf.length > 1 ? shelf : films.map((film) => film.id);
+    const order = shelf.includes(id) && shelf.length > 1 ? shelf
+      : page === "world" ? abroad.map((s) => s.id) : films.map((film) => film.id);
     const nextId = order[(order.indexOf(id) + 1) % order.length];
     sound.scene("theater");
     show(
@@ -655,7 +680,8 @@
   function quizHub() {
     root.innerHTML = `<section class="wrap inner">${header("たんけんクイズ", "えを よく 見て、3つの こたえから えらぼう！", "CircleQuestionMark", "purple")}
  <div class="playground"><div class="quiz-options">${[
-   ["mixed", "Dices", "おまかせ 5もん", "日本じゅうの ひみつに ちょうせん！"],
+   ["world", "Earth", `がいこくの ${travelCount}もん`, "海を こえて クイズの たびへ！"],
+   ["mixed", "Dices", "おまかせ 5もん", "日本と せかいの たからものから 出るよ。"],
    ["nature", "Trees", "しぜんの 5もん", "森や しまの ふしぎを 見つけよう。"],
    [
      "culture",
@@ -670,7 +696,7 @@
        `<button class="course ${key}" data-go="round" data-key="${key}"><span>${icon(i, 32)}</span><div><h2>${name}</h2><p>${sub}</p></div>${icon("ChevronRight")}</button>`,
    )
    .join("")}</div>
- <div class="quiz-side">${mascot}<h2>スタンプ ${record.stamps.length} / 27</h2><p>まちがえても だいじょうぶ。<br>ずかんを よんで、もう一ど！</p>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
+ <div class="quiz-side">${mascot}<h2>スタンプ ${record.stamps.length} / ${places.length}</h2><p>まちがえても だいじょうぶ。<br>ずかんを よんで、もう一ど！</p>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
   }
   function shuffle(arr) {
     const copy = arr.slice();
@@ -686,7 +712,7 @@
       ? [byId(id)]
       : shuffle(
           places.filter((s) =>
-            key === "nature" ? s.nature : key === "culture" ? !s.nature : true,
+            key === "world" ? s.country : key === "nature" ? s.nature : key === "culture" ? !s.nature : true,
           ),
         )
           .sort(
@@ -782,10 +808,10 @@
     show(
       "result",
       `<div class="paper"><div class="winner">${icon("Trophy", 62, "#ffdb44")}</div>
- <h2 id="panelTitle">5もん クリア！</h2>
+ <h2 id="panelTitle">${session.deck.length}もん クリア！</h2>
  <p>1かいで せいかいしたのは <b>${session.score}</b> もん。<br>あたらしい スタンプは <b>${session.earned}</b> こだよ！</p>
  <div class="prizes">${session.deck.map((s) => `<img src="${s.image}" alt="${s.kana}">`).join("")}</div>
- <div class="actions">${button("close", "もう一ど あそぶ", "RotateCw", "outline") + button("book", "スタンプちょう", "Stamp", "sunny")}</div></div>`,
+ <div class="actions">${`<button class="btn outline" data-go="round" data-key="${session.key}">${icon("RotateCw")}もう一ど あそぶ</button>` + button("book", "スタンプちょう", "Stamp", "sunny")}</div></div>`,
     );
     fx.burst($(".winner", panel), 64);
   }
@@ -809,11 +835,11 @@
  <h2 id="panelTitle">おうちの方へ</h2>
  <p>絵を見て「どこが気になる？」と聞いてみてください。図鑑を読み、実景と比べ、クイズで確かめる遊び方がおすすめです。</p>
  <h3>掲載内容</h3>
- <p>2026年12月に確認した日本の全27件です。名称の一部を読みやすく短縮しました。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
  <p>画像生成を使ったイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
- <p>YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全27件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
+ <p>YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録はこのブラウザに保存します。端末間の同期はありません。</p>
  <h3>制作・クレジット</h3>
  <p>オリジナル音楽「ちいさな旅じたく」。アニメのナレーションと図鑑の読み上げには ${out("https://voicevox.hiroshiba.jp/nemo/", "VOICEVOX Nemo")}（女声6）を使用しました。</p>
@@ -883,9 +909,12 @@
         bookTab = "stamps";
         go("book");
         break;
+      case "world":
+        go("world");
+        break;
       case "locate":
         focusPlace = id;
-        go("map");
+        go(byId(id).country ? "world" : "map");
         break;
       case "map":
         go("map");
@@ -911,9 +940,11 @@
         showPlace(id);
         break;
       case "random": {
-        const unseen = places.filter((s) => !has("seen", s.id));
+        const visible = $$(".cards .card-link", root).map((el) => byId(el.dataset.id));
+        const pool = visible.length ? visible : places;
+        const unseen = pool.filter((s) => !has("seen", s.id));
         sound.play("travel");
-        showPlace(shuffle(unseen.length ? unseen : places)[0].id);
+        showPlace(shuffle(unseen.length ? unseen : pool)[0].id);
         break;
       }
       case "zoom":

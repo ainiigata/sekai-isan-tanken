@@ -1,6 +1,6 @@
-# 30秒でわかる日本の世界遺産
+# 30秒でわかる世界遺産
 
-全27本の学習アニメと、図鑑27件の読み上げを作り直すための資料です。完成版をアプリで見るだけなら、以下のインストールは不要です。
+全30本の学習アニメと、図鑑30件の読み上げを作り直すための資料です。完成版をアプリで見るだけなら、以下のインストールは不要です。
 
 動画は1本につき5秒の場面が6つあります。日本語ナレーション、ひらがな中心の字幕、オリジナル音楽を収録しています。地形や建物、動植物の大きさと動きは、子どもが違いを見つけやすいように図解しています。
 
@@ -19,8 +19,11 @@
 | [temples.json](temples.json) | `site1`、`site5`、`site9`、`site10`、`site11`、`site16` | [temples.cjs](temples.cjs) |
 | [history.json](history.json) | `site12`、`site21`、`site22`、`site23`、`site25`、`site27` | [history.cjs](history.cjs) |
 | [industry.json](industry.json) | `site26`、`site14`、`site18`、`site20`、`site19`、`site7` | [industry.cjs](industry.cjs) が [mines.cjs](mines.cjs)、[craft.cjs](craft.cjs)、[peace.cjs](peace.cjs) を読み込みます |
+| [giza.json](giza.json) | `site28` ギザ | [giza.cjs](giza.cjs) |
+| [mont.json](mont.json) | `site29` モン・サン・ミシェル | [mont.cjs](mont.cjs) |
+| [reef.json](reef.json) | `site30` グレート・バリア・リーフ | [reef.cjs](reef.cjs) |
 
-- 数字は[文化庁の日本の世界遺産一覧](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)の番号です。2番は `himeji`、3番は `yakushima`、17番は `fuji` です。
+- 海外の28番以降はこの図鑑の通し番号です。日本編の1〜27番は[文化庁の日本の世界遺産一覧](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)の番号です。2番は `himeji`、3番は `yakushima`、17番は `fuji` です。
 - 各台本の `place` が左上の地名、`captions` の各組が「表示字幕」「読み上げ文」の順です。先頭の問いは1行、残りの字幕は `\n` で2行に分けます。地名と数字の読みは、読み上げ文だけをカタカナにして調整できます。
 - [film.cjs](film.cjs) は共通の作画・字幕・動画の書き出し、[sound.py](sound.py) は音声合成・音楽・字幕ファイルを担当します。[guide.json](guide.json) は図鑑の読み上げ専用で、全件を数字の番号で指定します。
 
@@ -61,14 +64,14 @@ test -f "$VV_RUNTIME" && test -f "$VV_MODEL" && test -f "$VV_DICT/sys.dic" && ec
 
 新しいターミナルで再開するときは、同じ作業フォルダに移動し、上の `export` 3行を再実行します。
 
-### 3. 全27本と図鑑の読み上げを作る
+### 3. 全30本と図鑑の読み上げを作る
 
 ```sh
 .venv/bin/python movies/src/sound.py all guide
 node movies/src/film.cjs all
 ```
 
-最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/27.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
+最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/30.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
 
 次のコマンドで字幕を映像に焼き込み、音声付きの `movies/*.mp4` を作ります。動画は各30秒、1280 × 720、毎秒24コマ、映像 H.264、音声 AAC です。同名の MP4 があると書き出しは停止し、作成済みの図鑑音声はスキップされます。WAV、SRT、WebP、確認画像は再実行時に上書きされます。
 
@@ -90,3 +93,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compa
 - **寺社と庭**　[法隆寺の五重塔](https://www.horyuji.or.jp/garan/gojyunoto/)、[金閣寺の境内](https://www.shokoku-ji.jp/kinkakuji/guide/)、[東大寺の大仏の寸法](https://www.todaiji.or.jp/information/daibutsuden/)、[毛越寺の浄土庭園](https://motsuji.or.jp/keidai/index.html)
 - **暮らしと歴史**　[三内丸山遺跡](https://sannaimaruyama.pref.aomori.jp/about/iseki/)、[飛鳥・藤原の宮都と石舞台古墳](https://asuka-fujiwara.jp/asuka-fujiwara/property/)、[広島市の原爆ドーム解説](https://www.city.hiroshima.lg.jp/atomicbomb-peace/1036664/1021115/1015065.html)
 - **産業と建築**　[新潟県の佐渡島の金山](https://www.pref.niigata.lg.jp/site/sado-goldmine-kids/sg-031.html)、[長崎市の端島炭坑](https://www.city.nagasaki.lg.jp/page/3927.html)、[群馬県の富岡製糸場](https://worldheritage.pref.gunma.jp/tomikinu/index.php/kids-tomiokasilkmill/)、[国立西洋美術館の本館解説](https://www.nmwa.go.jp/jp/about/pdf/Brochure_jp_d.pdf)
+
+- **エジプト**　[ユネスコの登録範囲](https://whc.unesco.org/en/list/86/)、[エジプト観光・考古省のギザ台地の解説](https://egymonuments.gov.eg/archaeological-sites/giza-plateau/)と[大ピラミッドの解説](https://egymonuments.gov.eg/en/monuments/the-great-pyramid)。
+- **フランス**　[ユネスコの登録情報](https://whc.unesco.org/en/list/80/)、[修道院の歴史](https://www.abbaye-mont-saint-michel.fr/en/discover/history-of-the-monument)、[現地観光局の大潮の解説](https://www.ot-montsaintmichel.com/en/tide-schedules/high-tides-and-the-mascaret/)。
+- **オーストラリア**　[ユネスコの登録情報](https://whc.unesco.org/en/list/154/)、[米国海洋大気庁のサンゴの解説](https://oceanservice.noaa.gov/facts/coral.html)。
