@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#fffcf2" />
     <meta
       name="description"
-      content="しば犬のポチと、日本から世界へ！ 地図、絵ずかん、30秒のアニメとクイズで世界遺産をたんけんしよう。"
+      content="しば犬のポチと、日本から世界へ！ 地図、写真ずかん、30秒のアニメとクイズで世界遺産をたんけんしよう。"
     />
     <title>世界遺産たんけん隊 ｜ 日本と世界のたからもの</title>
     <link rel="icon" href="images/emblem.svg" />
@@ -18,10 +18,10 @@
       as="font"
       type="font/woff2"
       crossorigin
-      href="fonts/Pop.woff2?v=4"
+      href="fonts/Pop.woff2?v=6"
     />
     <link rel="preload" as="image" href="images/japan.webp" />
-    <link rel="stylesheet" href="styles/main.css?v=5" />
+    <link rel="stylesheet" href="styles/main.css?v=6" />
     <link rel="stylesheet" href="styles/map.css" />
     <link rel="stylesheet" href="styles/world.css?v=4" />
     <script defer src="scripts/icons.js"></script>
@@ -31,7 +31,10 @@
     <script defer src="scripts/motion.js"></script>
     <script defer src="scripts/films.js?v=4"></script>
     <script defer src="scripts/world.js?v=4"></script>
-    <script defer src="scripts/app.js?v=5"></script>
+    <link rel="stylesheet" href="styles/study.css?v=6" />
+    <script defer src="scripts/study-data.js?v=6"></script>
+    <script defer src="scripts/study.js?v=6"></script>
+    <script defer src="scripts/app.js?v=6"></script>
   </head>
   <body>
     <a class="skip" href="#main">なかみへ すすむ</a>
@@ -59,6 +62,7 @@
       <div class="wrap">
         <button data-go="about">世界遺産って なあに？</button>
         <button data-go="sources">おうちの方へ・出典</button>
+        <a href="photos.html" class="out" target="_blank" rel="noopener">写真の出典</a>
         <button data-go="top" class="to-top">上に もどる ↑</button>
       </div>
     </footer>

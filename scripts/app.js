@@ -79,6 +79,11 @@
   const mascot = `<img class="guide" width="72" height="72" src="images/guide.webp" alt="しば犬のポチ">`;
   const out = (url, label) =>
     `<a class="out" href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(label)} ${icon("ExternalLink", 16)}</a>`;
+  const book = window.makeStudyBook({ all, escaped, title, out, icon, button, show, panel });
+  for (const s of all) {
+    s.art = s.image;
+    s.image = window.STUDY[s.id].photos[0].file;
+  }
   let page = "",
     category = "all",
     query = "",
@@ -131,7 +136,7 @@
     const key = location.hash.substring(1);
     const next = key === "world" ? "world" : key === "world-films" ? "theater"
       : pages.some((p) => p[0] === key) ? key : "home";
-    if (panel.open) dismiss();
+    if (panel.open) dismiss(true);
     if (page) sound.play(["map", "world"].includes(next) ? "travel" : "page");
     page = next;
     nav();
@@ -149,6 +154,11 @@
     view[page]();
     window.scrollTo({ top: 0, behavior: "instant" });
     root.focus({ preventScroll: true });
+    const match = /^study-(\d+)$/.exec(key);
+    if (match && byId(match[1])) {
+      const s = byId(match[1]);
+      book.study(s, () => showPlace(s.id));
+    }
   }
   function go(key) {
     if (key === page && location.hash === "#" + key) navigate();
@@ -268,7 +278,7 @@
         : s.pref;
     return `<article class="card" style="--n:${Math.min(7, i)}">
  <button data-go="site" data-id="${s.id}" class="card-link">
- <div class="art"><img src="${s.image}" width="502" height="329" loading="${i < 8 ? "eager" : "lazy"}" alt="">${siteBadge(s)}
+ <div class="art${window.STUDY[s.id].photos[0].height > window.STUDY[s.id].photos[0].width ? " vertical-photo" : ""}"><img src="${s.image}" width="502" height="329" loading="${i < 8 ? "eager" : "lazy"}" alt="">${siteBadge(s)}
  ${has("stamps", s.id) ? `<span class="collected">${icon("Check", 19)} せいかい</span>` : ""}</div>
  <div class="caption">
  <span class="loc">${icon("MapPin", 17)}${pref}</span>
@@ -458,13 +468,20 @@
  <button aria-label="とじる" autofocus data-go="close" class="circle close">${icon("X", 23)}</button>
  ${back ? `<button aria-label="もどる" data-go="back" class="circle back">${icon("ArrowLeft")}</button>` : ""}
  ${html}</div>`;
+    if (["detail", "study", "zoom"].includes(kind)) {
+      const controls = document.createElement("div");
+      controls.className = "reader-controls";
+      $(".dialog-content", panel).prepend(controls);
+      controls.append(...$$(".circle.close, .circle.back", panel));
+    }
     if (!panel.open) panel.showModal();
     panel.scrollTop = 0;
     $(".close", panel).focus({ preventScroll: true });
     fx.travel($(".dialog-content", panel));
   }
-  function dismiss() {
+  function dismiss(navigating = false) {
     stopMedia();
+    if (!navigating && /^#study-\d+$/.test(location.hash)) history.replaceState(null, "", "#home");
     panel.close();
     panel.innerHTML = "";
     dialogPage = "";
@@ -484,6 +501,10 @@
   }
   panel.addEventListener("cancel", (e) => {
     e.preventDefault();
+    if (dialogPage === "zoom") {
+      dialogBack?.();
+      return;
+    }
     if (panel.classList.contains("movie-wide")) {
       $(".play-wide", panel).click();
       return;
@@ -511,10 +532,13 @@
       "detail",
       `<div class="place">
  <div class="place-art">
- <button data-go="zoom" data-id="${s.id}" aria-label="えを 大きくする"><img src="${s.image}" alt="${s.kana}の イメージ"><span class="circle">${icon("ZoomIn")}</span></button>
+ ${book.gallery(s, "detail")}
  <div class="meta">${siteBadge(s)}<span>${s.year}年 とうろく</span></div>
  <h2 id="panelTitle">${title(s)}</h2>
  <div class="address">${icon("MapPin", 20)}${s.where} ${!back ? `<button class="on-map" data-go="locate" data-id="${s.id}">ちずで見る</button>` : ""}</div>
+ <button class="open-study" data-go="study" data-id="${s.id}">
+   ${icon("NotebookTabs", 28)}<span>もっと くわしく<small>大きさ・広さ・ふしぎを しらべる</small></span>${icon("ChevronRight")}
+ </button>
  <div class="watch-buttons">
  ${f ? button("watch", "30びょう アニメ", "CirclePlay", "tomato-btn", s.id) : ""}
  ${button("youtube", "YouTube で 見る", "ExternalLink", "outline", s.id)}
@@ -524,11 +548,9 @@
  <div class="tools">${heart(s)}${button("speak", "よみあげ", "Volume2", "soft", s.id)}</div>
  <h3>${s.lead}</h3>
  <p class="story">${s.story}</p>
- <div class="tip">${icon("Lightbulb", 26)}<p>${s.hint}</p></div>
+ <div class="tip">${icon("Lightbulb", 26)}<p>${s.hint}${/えの 中|えを 見て/.test(s.hint) ? '<small class="illustration-hint">「イラスト」を おして みよう。</small>' : ""}</p></div>
  ${back ? button("back", "クイズに もどる", "ArrowLeft", "sunny") : button("challenge", already ? "もう一ど クイズ" : "クイズに ちょうせん！", "CircleQuestionMark", "sunny", s.id)}
- <details><summary>もっと くわしく</summary>
- <p>よみあげ　VOICEVOX Nemo（女声6）</p><p>${s.official}</p><p>${s.pref} ・ ${s.year}年</p>
- ${out(s.source, "しらべた しりょう")}</details>
+ <p class="voice-credit">よみあげ　VOICEVOX Nemo（女声6）</p>
  </div>
  </div>`,
       back,
@@ -718,7 +740,7 @@
     );
   }
   function quizHub() {
-    root.innerHTML = `<section class="wrap inner">${header("たんけんクイズ", "えを よく 見て、3つの こたえから えらぼう！", "CircleQuestionMark", "purple")}
+    root.innerHTML = `<section class="wrap inner">${header("たんけんクイズ", "しゃしんを よく 見て、3つの こたえから えらぼう！", "CircleQuestionMark", "purple")}
  <div class="playground"><div class="quiz-options">${[
    ["world", "Earth", `がいこくの ${travelCount}もん`, "海を こえて クイズの たびへ！"],
    ["mixed", "Dices", "おまかせ 5もん", "日本と せかいの たからものから 出るよ。"],
@@ -729,7 +751,7 @@
      "ぶんかの 5もん",
      "むかしの 人の くふうが わかるかな？",
    ],
-   ["photo", "Camera", "えあて 5もん", "えを 見て、なまえを あてよう！"],
+   ["photo", "Camera", "しゃしんあて 5もん", "しゃしんを 見て、なまえを あてよう！"],
  ]
    .map(
      ([key, i, name, sub]) =>
@@ -787,7 +809,7 @@
   <div class="quiz-figure"><img src="${s.image}" alt="${photo ? "この ばしょは どこかな？" : s.kana}">
   <h3>${photo ? "どこかな？" : title(s)}</h3>
   ${button("hint", "ずかんを よむ", "BookOpen", "soft", s.id)}</div>
-  <div class="qa"><h2 id="panelTitle">${photo ? "この えの ばしょは どこ？" : s.question}</h2>
+  <div class="qa"><h2 id="panelTitle">${photo ? "この しゃしんの ばしょは どこ？" : s.question}</h2>
   <div class="options">${session.choices.map((text, k) => `<button data-go="answer" data-id="${k}"><b>${k + 1}</b>${text}</button>`).join("")}</div>
   <div class="feedback" aria-live="polite"></div></div>
  </div>
@@ -874,9 +896,11 @@
       "sources",
       `<div class="paper info">
  <h2 id="panelTitle">おうちの方へ</h2>
- <p>絵を見て「どこが気になる？」と聞いてみてください。図鑑を読み、実景と比べ、クイズで確かめる遊び方がおすすめです。</p>
+ <p>写真を見て「どこが気になる？」と聞いてみてください。「もっと くわしく」で大きさを比べ、クイズで確かめる遊び方がおすすめです。</p>
  <h3>掲載内容</h3>
  <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュは複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <h3>実写写真と広さの比較</h3>
+ <p>世界遺産にゆかりのある実写写真を66点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。タージ・マハルは庭園の概数のみを紹介し、比較から外しました。</p>
  <p>画像生成を使ったイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
@@ -935,7 +959,8 @@
     switch (action) {
       case "close":
         sound.play("close");
-        dismiss();
+        if (dialogPage === "zoom") dialogBack?.();
+        else dismiss();
         break;
       case "back":
         dialogBack?.();
@@ -988,13 +1013,27 @@
         showPlace(shuffle(unseen.length ? unseen : pool)[0].id);
         break;
       }
-      case "zoom":
-        show(
-          "zoom",
-          `<h2 class="sr" id="panelTitle">${byId(id).kana}</h2><img class="large" alt="${byId(id).kana}の イメージ" src="${byId(id).image}">`,
-          detailReturn(id),
-        );
+      case "study":
+        book.study(byId(id), detailReturn(id));
         break;
+      case "photo":
+        book.swap(byId(id), b);
+        break;
+      case "magnify":
+        book.magnify(b);
+        break;
+      case "zoom": {
+        const previous = dialogBack;
+        const scroll = panel.scrollTop;
+        const studying = dialogPage === "study";
+        book.zoom(byId(id), () => {
+          if (studying) book.study(byId(id), previous);
+          else showPlace(id, previous);
+          panel.scrollTop = scroll;
+          $(".photo-view", panel)?.focus({ preventScroll: true });
+        }, studying);
+        break;
+      }
       case "heart":
         favorite(id, b);
         break;

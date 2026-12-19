@@ -280,6 +280,52 @@ for (const id of ids) {
   });
 }
 
+// Check the learner-facing HTML as well as the source records.
+require("./scripts/study-data.js");
+require("./scripts/study.js");
+const credits = text("photos.html");
+const studies = window.STUDY;
+const photos = Object.values(studies).flatMap((d) => d.photos);
+let htmlOut = "";
+const studyBook = window.makeStudyBook({
+  all: sites, escaped: String, title: (s) => s.name,
+  out: (url, label) => label + url, icon: () => "", button: () => "",
+  show: (kind, html) => { htmlOut = html; }, panel: { addEventListener() {} },
+});
+check("study registry", () => {
+  assert.deepEqual(Object.keys(studies).map(Number), ids);
+  assert.equal(photos.length, fs.readdirSync(path.join(__dirname, "photos")).length);
+  assert.equal(photos.length, (credits.match(/<article id=/g) || []).length);
+});
+for (const site of sites) check("study " + site.id, () => {
+  const d = studies[site.id];
+  assert.equal(d.id, site.id);
+  assert.ok(d.stats.length >= 3 && d.lessons.length >= 2);
+  assert.ok([d.compare, d.tryIt, ...d.stats.flat(), ...d.lessons.flat()].every(nonempty));
+  assert.ok(d.sources.length && d.sources.every(([name,url]) => name && url.startsWith("https://")));
+  if (site.id === 34) assert.ok(!d.area);
+  else {
+    assert.ok(d.area.ha > 0 && d.area.label);
+    assert.match(d.area.url, /^https:\/\/whc\.unesco\.org\/en\/list\/\d+\/?$/);
+  }
+  assert.equal(d.photos[0].file, "photos/" + site.id + ".webp");
+  d.photos.forEach((p, i) => {
+    checkImage(p.file);
+    assert.ok([p.artist, p.name, p.license, p.terms, p.caption].every(nonempty));
+    assert.ok(p.url.startsWith("https://commons.wikimedia.org/"));
+    assert.ok(credits.includes('id="p' + site.id + '-' + i + '"'));
+    assert.ok(credits.includes('src="' + p.file + '"'));
+    assert.ok(credits.includes(p.url.replaceAll("&", "&amp;").replaceAll("'", "&#x27;")));
+  });
+  studyBook.study(site, () => {});
+  assert.ok(htmlOut.includes(d.photos[0].file));
+  assert.ok(!/undefined|NaN|\([ぁ-ゖァ-ヶー]+\)/u.test(htmlOut), "Incomplete text or ruby");
+  assert.equal((htmlOut.match(/<dd>/g) || []).length, d.stats.length);
+  assert.equal((htmlOut.match(/<option /g) || []).length, d.area ? ids.length - 2 : 0);
+});
+if (!failures.length) console.log("OK:", ids.length, "study pages,", photos.length, "credited photos, area comparisons and sources.");
+
+
 if (failures.length) {
   console.error("Failed checks (" + failures.length + ")\n" + failures.join("\n"));
   process.exitCode = 1;
