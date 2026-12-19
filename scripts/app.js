@@ -1,0 +1,838 @@
+(() => {
+  "use strict";
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const { TankenMotion: fx, TankenSound: sound, PLACES: all } = window;
+  const root = $("#main"),
+    panel = $("#panel");
+  const byId = (id) => all.find((s) => s.id === Number(id));
+  const places = [
+    17, 2, 3, 8, 13, 6, 5, 26, 15, 10, 23, 1, 24, 9, 4, 7, 27, 18, 19, 11, 25,
+    20, 12, 14, 16, 21, 22,
+  ].map(byId);
+  const films = [
+    { id: 17, file: "fuji", title: "ふじさんは なぜ ぶんかいさん？" },
+    { id: 2, file: "himeji", title: "ひめじじょうは なぜ まっしろ？" },
+    { id: 3, file: "yakushima", title: "やくしまの すぎは なんさい？" },
+  ];
+  const filmFor = (id) => films.find((f) => f.id === Number(id));
+  const pages = [
+    ["home", "BookOpen", "ずかん", "#1388dc"],
+    ["map", "Map", "ちず", "#10a571"],
+    ["theater", "CirclePlay", "どうが", "#f06045"],
+    ["quiz", "CircleQuestionMark", "クイズ", "#8e65ce"],
+    ["book", "Stamp", "スタンプ", "#ec9122"],
+  ];
+
+  const localKey = "tanken.japan.v1";
+  let canSave = true;
+  let record = { hearts: [], seen: [], stamps: [], films: [], wins: 0 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(localKey) || "{}");
+    for (const k of ["hearts", "stamps", "seen", "films"]) {
+      if (Array.isArray(raw[k]))
+        record[k] = [
+          ...new Set(raw[k].filter((i) => Number.isInteger(i) && byId(i))),
+        ];
+    }
+    if (Number.isInteger(raw.wins) && raw.wins >= 0) record.wins = raw.wins;
+  } catch {
+    canSave = false;
+  }
+  function save() {
+    try {
+      localStorage.setItem(localKey, JSON.stringify(record));
+    } catch {
+      canSave = false;
+    }
+  }
+  function earn(k, id) {
+    if (record[k].includes(id)) return false;
+    record[k].push(id);
+    save();
+    return true;
+  }
+  const has = (k, id) => record[k].includes(id);
+  const escaped = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const icon = (name, size = 22, fill = "none") =>
+    `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${window.ICONS[name]}</svg>`;
+  const ruby = (s, y) => `<ruby>${s}<rt>${y}</rt></ruby>`;
+  const title = (s) => ruby(s.name, s.kana);
+  const siteBadge = (s) =>
+    `<span class="type ${s.nature ? "green" : "coral"}">${icon(s.nature ? "Leaf" : "Landmark", 15)}${s.nature ? "自然遺産" : "文化遺産"}</span>`;
+  const button = (action, text, symbol, cls = "primary", id = "") =>
+    `<button class="btn ${cls}" data-go="${action}" data-id="${id}">${symbol ? icon(symbol) : ""}${text}</button>`;
+  const heart = (s) =>
+    `<button class="heart circle" data-go="heart" data-id="${s.id}" aria-label="${s.kana}を おきにいり" aria-pressed="${has("hearts", s.id)}">${icon("Heart", 22)}</button>`;
+  const mascot = `<img class="guide" width="72" height="72" src="images/guide.webp" alt="しば犬のポチ">`;
+  const out = (url, label) =>
+    `<a class="out" href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(label)} ${icon("ExternalLink", 16)}</a>`;
+  let page = "",
+    category = "all",
+    query = "",
+    bookTab = "stamps",
+    noticeTimer,
+    dialogPage = "",
+    session,
+    dialogBack,
+    restoreFocus;
+  function notify(m) {
+    const el = $("#notice");
+    el.textContent = m;
+    el.classList.add("visible");
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => el.classList.remove("visible"), 2300);
+  }
+  function renderAudio() {
+    const b = $("#audio"),
+      on = sound.enabled;
+    b.innerHTML = icon(on ? "Volume2" : "VolumeX", 23);
+    b.title = on ? "おんがくと おとを けす" : "おんがくと おとを つける";
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-pressed", on);
+  }
+  $("#audio").onclick = async () => {
+    try {
+      await sound.toggle();
+      renderAudio();
+      notify(sound.enabled ? "♪ おんがく オン" : "おんがく オフ");
+    } catch {
+      notify("この たんまつでは おとを だせないよ");
+    }
+  };
+  function nav() {
+    $("nav").innerHTML = pages
+      .map(
+        ([key, symbol, label, c]) =>
+          `<a href="#${key}" style="--nav:${c}" ${key === page ? 'aria-current="page"' : ""}>${icon(symbol, 23)}${label}</a>`,
+      )
+      .join("");
+    renderAudio();
+  }
+  const header = (txt, sub, symbol, color = "blue") =>
+    `<div class="heading ${color}"><h1>${icon(symbol, 36)}${txt}</h1><p>${sub}</p></div>`;
+  let focusPlace = 0,
+    unmountMap;
+  function navigate() {
+    unmountMap?.();
+    unmountMap = null;
+    const key = location.hash.substring(1);
+    const next = pages.some((p) => p[0] === key) ? key : "home";
+    if (panel.open) dismiss();
+    if (page) sound.play(next === "map" ? "travel" : "page");
+    page = next;
+    nav();
+    root.innerHTML = "";
+    document.body.dataset.view = page;
+    sound.scene(page);
+    const view = {
+      home: home,
+      map: mapView,
+      theater: theater,
+      quiz: quizHub,
+      book: notebook,
+    };
+    view[page]();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    root.focus({ preventScroll: true });
+  }
+  function go(key) {
+    if (key === page) navigate();
+    else location.hash = key;
+  }
+  window.addEventListener("hashchange", navigate);
+  document.querySelector("nav").addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link?.hash === "#" + page) {
+      e.preventDefault();
+      if (page === "home") {
+        category = "all";
+        query = "";
+      }
+      navigate();
+    }
+  });
+
+  function home() {
+    root.innerHTML = `
+ <section class="hero">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="wrap opening">
+   <div class="headline">
+   <h1><span class="line-one">${ruby("日本", "にほん")}の${ruby("世界遺産", "せかいいさん")}を</span>
+   <span class="line-two">たんけんしよう<span>！</span></span></h1>
+   <p>日本の <b>27</b> の たからものを 見つけよう！</p>
+   <div class="actions">
+   ${button("map", "ちずからさがす", "Map", "sunny")}
+   ${button("random", "おまかせ", "Dices", "milk")}
+   </div></div>
+  </div>
+  <button type="button" class="dog" aria-label="しば犬のポチと はなす" data-go="about"></button>
+  <svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,16Q85,40 183,25T381,25T604,23T837,28T1049,23T1250,23T1440,17V52H0Z"/></svg>
+ </section>
+ <section class="wrap catalogue" id="list">
+  <div class="controls">
+   <h2 class="book-title"><span class="book-ico">${icon("BookOpen", 34, "#54bafd")}</span>${ruby("世界遺産", "せかいいさん")}ずかん</h2>
+   <div class="filters" aria-label="しゅるいを えらぶ"></div>
+  </div>
+  <div class="searchbox" hidden>
+   <label>${icon("Search")}<input type="search" maxlength="40" aria-label="なまえや ばしょを いれてね" placeholder="なまえや ばしょを いれてね" value="${escaped(query)}"></label>
+   <button data-go="clear">とじる ${icon("X", 18)}</button>
+  </div>
+  <div class="results" aria-live="polite"></div>
+  <div class="cards"></div>
+ </section>`;
+    fx.scenery($(".scene"));
+    $(".searchbox").hidden = !query;
+    $(".searchbox input").addEventListener("input", (e) => {
+      query = e.target.value;
+      list();
+    });
+    filters();
+    list();
+  }
+  function filters() {
+    const choices = [
+      ["all", "すべて", "Grid2x2"],
+      ["culture", ruby("文化遺産", "ぶんかいさん"), "Landmark"],
+      ["nature", ruby("自然遺産", "しぜんいさん"), "Leaf"],
+      ["heart", "おきにいり", "Heart"],
+    ];
+    $(".filters").innerHTML =
+      choices
+        .map(
+          ([k, label, i]) =>
+            `<button data-go="filter" data-key="${k}" class="pill ${k}" aria-pressed="${category === k}">${icon(i, 19)}${label}</button>`,
+        )
+        .join("") +
+      `<button class="circle finder" data-go="search" aria-label="なまえで さがす" aria-expanded="${!$(".searchbox").hidden}">${icon("Search")}</button>`;
+  }
+  function normalize(s) {
+    return s
+      .normalize("NFKC")
+      .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
+      .replace(/[・、 　]/g, "")
+      .toLowerCase();
+  }
+  function list() {
+    const term = normalize(query);
+    const filtered = places.filter((s) => {
+      const match =
+        category === "all" ||
+        (category === "nature" && s.nature) ||
+        (category === "culture" && !s.nature) ||
+        (category === "heart" && has("hearts", s.id));
+      return (
+        match &&
+        normalize(
+          [s.name, s.kana, s.official, s.pref, s.where, s.lead, s.story].join(
+            " ",
+          ),
+        ).includes(term)
+      );
+    });
+    $(".results").textContent =
+      term || category !== "all" ? `${filtered.length} けん` : "";
+    $(".cards").innerHTML = filtered.length
+      ? filtered.map(card).join("")
+      : blank(
+          category === "heart" && !term
+            ? "ハートを おすと、ここに あつまるよ！"
+            : "ほかの ことばや しゅるいで さがしてみよう。",
+        );
+  }
+  function blank(msg) {
+    return `<div class="empty">${mascot}<p>${msg}</p>${button("all", "ぜんぶ 見る", "BookOpen")}</div>`;
+  }
+  function card(s, i) {
+    const pref =
+      s.pref.split("・").length > 2
+        ? s.pref.split("・").slice(0, 2).join("・") + " など"
+        : s.pref;
+    return `<article class="card" style="--n:${Math.min(7, i)}">
+ <button data-go="site" data-id="${s.id}" class="card-link">
+ <div class="art"><img src="${s.image}" width="502" height="329" loading="${i < 8 ? "eager" : "lazy"}" alt="">${siteBadge(s)}
+ ${has("stamps", s.id) ? `<span class="collected">${icon("Check", 19)} せいかい</span>` : ""}</div>
+ <div class="caption">
+ <span class="loc">${icon("MapPin", 17)}${pref}</span>
+ <h3 class="${s.name.length > 7 ? "long" : ""}">${title(s)}</h3>
+ <span class="hook">${s.lead}</span>
+ </div></button>
+ ${heart(s)}</article>`;
+  }
+  function mapView() {
+    root.innerHTML = `<section class="wrap inner">${header("日本のたんけんマップ", "行きたい ばしょを えらんでね！", "Map", "mint")}<div id="atlas"></div></section>`;
+    unmountMap = window.mountAtlas(
+      $("#atlas"),
+      places,
+      (id) => {
+        sound.play("travel");
+        showPlace(id);
+      },
+      focusPlace,
+    );
+    focusPlace = 0;
+  }
+  function theater() {
+    root.innerHTML = `<section class="wrap inner">${header("どうがシアター", "ポチと いっしょに 30びょうの たびに 出よう！", "Clapperboard", "tomato")}
+ <div class="movie-grid">${films.map((f) => `<button class="movie" data-go="watch" data-id="${f.id}"><div class="preview"><img src="movies/${f.file}.webp" alt=""><span class="play">${icon("Play", 27, "white")}</span><small>0:30</small></div><h3>${f.title}</h3>${has("films", f.id) ? '<span class="watched">見たよ！</span>' : ""}</button>`).join("")}</div>
+ <h2 class="subtitle">${icon("CirclePlay", 32)}YouTube で 見る</h2>
+ <p>おうちの 人と いっしょに 見よう。どうがを えらぶと、かくにんの がめんが 出るよ。</p>
+ <div class="youtube-list">${places.map((s) => `<button data-go="youtube" data-id="${s.id}"><img loading="lazy" src="${s.image}" alt=""><span>${title(s)}<small>${escaped(s.youtube.channel)}</small></span>${icon("ExternalLink", 20)}</button>`).join("")}</div></section>`;
+  }
+
+  function notebook() {
+    const n = record.stamps.length;
+    const ranks = [
+      [0, "たんけん見ならい"],
+      [1, "たんけんたいの なかま"],
+      [5, "たんけんリーダー"],
+      [10, "たんけんたいちょう"],
+      [20, "たんけんはかせ"],
+      [27, "世界遺産マスター"],
+    ];
+    const rank = ranks.filter(([limit]) => n >= limit).pop()[1],
+      next = ranks.find(([limit]) => n < limit);
+    root.innerHTML = `<section class="wrap inner journal">
+ ${header("スタンプちょう", "クイズに せいかいすると、スタンプが もらえるよ！", "Stamp", "gold")}
+ <div class="status">
+ ${mascot}
+ <div><strong>${rank}</strong><p>${next ? `あと ${next[0] - n} こで 「${next[1]}」だよ！` : "ぜんぶ あつめたね！ おめでとう！"}</p>
+ <progress max="27" value="${n}" aria-label="あつめたスタンプ"></progress></div>
+ <b>${n}<small> / 27</small></b></div>
+ <div class="book-tabs">${[
+   ["stamps", "Stamp", "スタンプ"],
+   ["hearts", "Heart", "おきにいり"],
+   ["seen", "BookOpen", "よんだ ずかん"],
+ ]
+   .map(
+     ([k, ic, t]) =>
+       `<button class="pill" data-go="tab" data-key="${k}" aria-pressed="${k === bookTab}">${icon(ic, 19)}${t} (${record[k].length})</button>`,
+   )
+   .join("")}</div>
+ <div class="collection"></div>
+ <p class="fine">${canSave ? "きろくは、このブラウザの 中に のこるよ。" : "いまは きろくを のこせないよ。ページを とじると きえるよ。"}</p></section>`;
+    if (bookTab === "stamps") {
+      $(".collection").innerHTML = `<div class="stamp-grid">${places
+        .map(
+          (
+            s,
+          ) => `<button class="stamp ${has("stamps", s.id) ? "got" : ""}" data-go="site" data-id="${s.id}">
+  <span>${has("stamps", s.id) ? `<img src="${s.image}" alt="せいかい">${icon("BadgeCheck", 31, "#efa816")}` : icon("Stamp", 36)}</span>
+  ${s.kana}</button>`,
+        )
+        .join("")}</div>`;
+    } else {
+      const seq = record[bookTab].slice().reverse().map(byId);
+      $(".collection").innerHTML = seq.length
+        ? `<div class="cards">${seq.map(card).join("")}</div>`
+        : blank(
+            bookTab === "hearts"
+              ? "おきにいりの えに ハートを つけてね！"
+              : "ずかんを よんでみよう！",
+          );
+    }
+  }
+
+  // A single native modal keeps keyboard focus within the current activity.
+  let speaking = null;
+  function stopMedia() {
+    const v = $("video", panel);
+    if (v) {
+      v.onpause = v.onplay = v.onended = null;
+      v.pause();
+    }
+    if (speaking) {
+      speaking.onend = speaking.onerror = null;
+      window.speechSynthesis?.cancel();
+      speaking = null;
+    }
+    sound.duck(false);
+  }
+  function show(kind, html, back) {
+    stopMedia();
+    if (!panel.open) restoreFocus = document.activeElement;
+    dialogPage = kind;
+    dialogBack = back;
+    panel.className = "panel-" + kind;
+    panel.innerHTML = `<div class="dialog-content">
+ <button aria-label="とじる" autofocus data-go="close" class="circle close">${icon("X", 23)}</button>
+ ${back ? `<button aria-label="もどる" data-go="back" class="circle back">${icon("ArrowLeft")}</button>` : ""}
+ ${html}</div>`;
+    if (!panel.open) panel.showModal();
+    panel.scrollTop = 0;
+    $(".close", panel).focus({ preventScroll: true });
+    fx.travel($(".dialog-content", panel));
+  }
+  function dismiss() {
+    stopMedia();
+    panel.close();
+    panel.innerHTML = "";
+    dialogPage = "";
+    sound.scene(page);
+    if (page === "home") list();
+    if (page === "book") notebook();
+    if (page === "theater") theater();
+    if (page === "quiz") quizHub();
+    if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
+    else if (restoreFocus?.dataset?.id) {
+      const { go, id } = restoreFocus.dataset;
+      $(`[data-go="${go}"][data-id="${id}"]`, root)?.focus({
+        preventScroll: true,
+      });
+    }
+  }
+  panel.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    dismiss();
+  });
+  panel.addEventListener("click", (e) => {
+    if (e.target !== panel) return;
+    const r = panel.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    )
+      dismiss();
+  });
+  function showPlace(id, back) {
+    const s = byId(id),
+      f = filmFor(s.id);
+    earn("seen", s.id);
+    sound.scene(s.nature ? "forest" : "book");
+    const already = has("stamps", s.id);
+    show(
+      "detail",
+      `<div class="place">
+ <div class="place-art">
+ <button data-go="zoom" data-id="${s.id}" aria-label="えを 大きくする"><img src="${s.image}" alt="${s.kana}の イメージ"><span class="circle">${icon("ZoomIn")}</span></button>
+ <div class="meta">${siteBadge(s)}<span>${s.year}年 とうろく</span></div>
+ <h2 id="panelTitle">${title(s)}</h2>
+ <div class="address">${icon("MapPin", 20)}${s.where} ${!back ? `<button class="on-map" data-go="locate" data-id="${s.id}">ちずで見る</button>` : ""}</div>
+ <div class="watch-buttons">
+ ${f ? button("watch", "30びょう アニメ", "CirclePlay", "tomato-btn", s.id) : ""}
+ ${button("youtube", "YouTube で 見る", "ExternalLink", "outline", s.id)}
+ </div>
+ </div>
+ <div class="place-text">
+ <div class="tools">${heart(s)}${window.speechSynthesis ? button("speak", "よみあげ", "Volume2", "soft", s.id) : ""}</div>
+ <h3>${s.lead}</h3>
+ <p class="story">${s.story}</p>
+ <div class="tip">${icon("Lightbulb", 26)}<p>${s.hint}</p></div>
+ ${back ? button("back", "クイズに もどる", "ArrowLeft", "sunny") : button("challenge", already ? "もう一ど クイズ" : "クイズに ちょうせん！", "CircleQuestionMark", "sunny", s.id)}
+ <details><summary>もっと くわしく</summary>
+ <p>${s.official}</p><p>${s.pref} ・ ${s.year}年</p>
+ ${out(s.source, "しらべた しりょう")}</details>
+ </div>
+ </div>`,
+      back,
+    );
+  }
+  function speak(id, b) {
+    const s = byId(id);
+    const label = b.innerHTML;
+    if (speaking) {
+      stopMedia();
+      b.innerHTML = icon("Volume2") + "よみあげ";
+      return;
+    }
+    const msg = new SpeechSynthesisUtterance(
+      [s.kana, s.where, s.lead, s.story, s.hint]
+        .join("。")
+        .replaceAll(" ", "")
+        .replaceAll("一ど", "いちど"),
+    );
+    speaking = msg;
+    msg.lang = "ja-JP";
+    msg.rate = 0.88;
+    const voice = speechSynthesis
+      .getVoices()
+      .find((v) => v.lang.startsWith("ja") && v.localService);
+    if (voice) msg.voice = voice;
+    sound.duck(true);
+    b.innerHTML = icon("Pause") + "とめる";
+    const done = () => {
+      if (speaking !== msg) return;
+      sound.duck(false);
+      b.innerHTML = label;
+      speaking = null;
+    };
+    msg.onend = done;
+    msg.onerror = () => {
+      done();
+      b.textContent = "よみあげ できません";
+    };
+    speechSynthesis.speak(msg);
+  }
+  function watch(id, back) {
+    const f = filmFor(id);
+    sound.scene("theater");
+    show(
+      "movie",
+      `<div class="cinema">
+ <h2 id="panelTitle">${f.title}</h2>
+ <video controls playsinline preload="metadata" poster="movies/${f.file}.webp" src="movies/${f.file}.mp4" aria-label="${f.title}">このブラウザでは さいせいできないよ。</video>
+ <div class="movie-after">${button("site", "ずかんで よむ", "BookOpen", "outline", id)}${button("challenge", "クイズに ちょうせん", "CircleQuestionMark", "sunny", id)}</div>
+ </div>`,
+      back,
+    );
+    const video = $("video", panel);
+    video.onplay = () => sound.duck(true);
+    video.onpause = () => sound.duck(false);
+    video.onended = () => {
+      earn("films", id);
+      sound.duck(false);
+      fx.burst($(".movie-after", panel), 14, "star");
+    };
+    video.play().catch(() => {
+      sound.duck(false);
+    });
+  }
+  function youtube(id, back) {
+    const s = byId(id);
+    show(
+      "confirm",
+      `<div class="paper">
+ ${mascot}
+ <h2 id="panelTitle">YouTube に いくよ</h2>
+ <p>おうちの 人と いっしょに 見よう！<br>こうこくや ほかの どうがも 出るよ。</p>
+ <div class="source-video"><strong>${escaped(s.youtube.title)}</strong><small>${escaped(s.youtube.channel)}</small></div>
+ <div class="actions">${button(back ? "back" : "close", "もどる", "ArrowLeft", "outline")}
+ <a target="_blank" class="btn tomato-btn" rel="noopener noreferrer" href="${s.youtube.url}">${icon("ExternalLink", 19)}どうがをひらく</a></div></div>`,
+      back,
+    );
+  }
+  function quizHub() {
+    root.innerHTML = `<section class="wrap inner">${header("たんけんクイズ", "えを よく 見て、3つの こたえから えらぼう！", "CircleQuestionMark", "purple")}
+ <div class="playground"><div class="quiz-options">${[
+   ["mixed", "Dices", "おまかせ 5もん", "日本じゅうの ひみつに ちょうせん！"],
+   ["nature", "Trees", "しぜんの 5もん", "森や しまの ふしぎを 見つけよう。"],
+   [
+     "culture",
+     "Landmark",
+     "ぶんかの 5もん",
+     "むかしの 人の くふうが わかるかな？",
+   ],
+   ["photo", "Camera", "えあて 5もん", "えを 見て、なまえを あてよう！"],
+ ]
+   .map(
+     ([key, i, name, sub]) =>
+       `<button class="course ${key}" data-go="round" data-key="${key}"><span>${icon(i, 32)}</span><div><h2>${name}</h2><p>${sub}</p></div>${icon("ChevronRight")}</button>`,
+   )
+   .join("")}</div>
+ <div class="quiz-side">${mascot}<h2>スタンプ ${record.stamps.length} / 27</h2><p>まちがえても だいじょうぶ。<br>ずかんを よんで、もう一ど！</p>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
+  }
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function start(key, id) {
+    const single = key === "one";
+    const deck = single
+      ? [byId(id)]
+      : shuffle(
+          places.filter((s) =>
+            key === "nature" ? s.nature : key === "culture" ? !s.nature : true,
+          ),
+        )
+          .sort(
+            (a, b) => Number(has("stamps", a.id)) - Number(has("stamps", b.id)),
+          )
+          .slice(0, 5);
+    session = { key, deck, single, i: 0, score: 0, earned: 0 };
+    ask();
+  }
+  function ask(resume = false) {
+    sound.scene("quiz");
+    const { deck, single, i, key } = session;
+    const s = deck[i];
+    const photo = key === "photo";
+    if (!resume) {
+      session.answered = false;
+      session.wrong = [];
+      const opts = photo
+        ? shuffle([
+            s,
+            ...shuffle(places.filter((o) => o.id !== s.id)).slice(0, 2),
+          ])
+        : s.options;
+      session.choices = photo ? opts.map((o) => o.kana) : opts;
+      session.right = photo ? opts.indexOf(s) : s.correct;
+    }
+    show(
+      "quiz",
+      `<div class="task">
+ <div class="step">${single ? "たんけんクイズ" : `だい ${i + 1} もん / ${deck.length} もん`}</div>
+ <div class="quiz-columns">
+  <div class="quiz-figure"><img src="${s.image}" alt="${photo ? "この ばしょは どこかな？" : s.kana}">
+  <h3>${photo ? "どこかな？" : title(s)}</h3>
+  ${button("hint", "ずかんを よむ", "BookOpen", "soft", s.id)}</div>
+  <div class="qa"><h2 id="panelTitle">${photo ? "この えの ばしょは どこ？" : s.question}</h2>
+  <div class="options">${session.choices.map((text, k) => `<button data-go="answer" data-id="${k}"><b>${k + 1}</b>${text}</button>`).join("")}</div>
+  <div class="feedback" aria-live="polite"></div></div>
+ </div>
+ </div>`,
+      single ? () => showPlace(s.id) : null,
+    );
+    session.wrong.forEach((k) => wrongMark(k));
+  }
+  function wrongMark(k) {
+    const el = $$(".options button", panel)[k];
+    el.disabled = true;
+    el.classList.add("wrong");
+    $("b", el).innerHTML = icon("X", 18);
+  }
+  function answer(k) {
+    const { deck, single, i, key, right } = session;
+    if (session.answered || session.wrong.includes(k)) return;
+    const s = deck[i];
+    const feedback = $(".feedback", panel);
+    if (k !== right) {
+      session.wrong.push(k);
+      wrongMark(k);
+      sound.play("retry");
+      feedback.innerHTML = `<p>おしい！ もう一ど えらんでね。</p>`;
+      return;
+    }
+    session.answered = true;
+    if (!session.wrong.length) session.score++;
+    const fresh = earn("stamps", s.id);
+    if (fresh) session.earned++;
+    sound.play(fresh ? "stamp" : "correct");
+    const b = $$(".options button", panel)[k];
+    b.classList.add("right");
+    $("b", b).innerHTML = icon("Check", 20);
+    $$(".options button", panel).forEach((btn) => (btn.disabled = true));
+    const caption = key === "photo" ? s.lead : s.why;
+    feedback.innerHTML = `<div class="win">${icon("BadgeCheck", 24)}${fresh ? "せいかい！ スタンプ ゲット！" : "せいかい！"}</div><p>${caption}</p>
+ ${single ? button("book", "スタンプを 見る", "Stamp", "sunny") : button("next", i + 1 < deck.length ? "つぎの もんだい" : "けっかを 見る", "ArrowRight", "primary")}`;
+    $("[data-go=hint]", panel).hidden = true;
+    fx.burst(b, s.id === 7 ? 0 : 36);
+    feedback.scrollIntoView({
+      block: "nearest",
+      behavior: fx.reduced.matches ? "instant" : "smooth",
+    });
+    $("button", feedback).focus({ preventScroll: true });
+  }
+  function next() {
+    if (!session.answered) return;
+    session.i++;
+    if (session.i < session.deck.length) {
+      sound.play("page");
+      ask();
+      return;
+    }
+    record.wins++;
+    save();
+    sound.play("finish");
+    show(
+      "result",
+      `<div class="paper"><div class="winner">${icon("Trophy", 62, "#ffdb44")}</div>
+ <h2 id="panelTitle">5もん クリア！</h2>
+ <p>1かいで せいかいしたのは <b>${session.score}</b> もん。<br>あたらしい スタンプは <b>${session.earned}</b> こだよ！</p>
+ <div class="prizes">${session.deck.map((s) => `<img src="${s.image}" alt="${s.kana}">`).join("")}</div>
+ <div class="actions">${button("close", "もう一ど あそぶ", "RotateCw", "outline") + button("book", "スタンプちょう", "Stamp", "sunny")}</div></div>`,
+    );
+    fx.burst($(".winner", panel), 64);
+  }
+
+  function about() {
+    show(
+      "about",
+      `<div class="paper">
+ ${mascot}<h2 id="panelTitle">世界遺産って なあに？</h2>
+ <p>ぼくは しば犬の ポチ！<br>せかいいさんは、せかいのみんなで みらいに のこしたい たからものの ことだよ。</p>
+ <div class="two-types">
+ <div>${siteBadge({ nature: false })}<h3>ぶんかいさん</h3><p>人が つくった おしろや おてら、くらしの あと など。日本には 22けん！</p></div>
+ <div>${siteBadge({ nature: true })}<h3>しぜんいさん</h3><p>めずらしい 生きものが すむ 森や しま など。日本には 5けん！</p></div></div>
+ ${button("random", "一つ 見てみよう！", "Compass", "sunny")}</div>`,
+    );
+  }
+  function sources() {
+    show(
+      "sources",
+      `<div class="paper info">
+ <h2 id="panelTitle">おうちの方へ</h2>
+ <p>絵を見て「どこが気になる？」と聞いてみてください。図鑑を読み、実景と比べ、クイズで確かめる遊び方がおすすめです。</p>
+ <h3>掲載内容</h3>
+ <p>2026年12月に確認した日本の全27件です。名称の一部を読みやすく短縮しました。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>画像生成を使ったイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
+ ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
+ <h3>動画・音声・記録</h3>
+ <p>YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。図鑑の読み上げにはブラウザの音声合成を使います。機種や設定により読み方が異なったり、音声が出なかったりすることがあります。</p>
+ <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録はこのブラウザに保存します。端末間の同期はありません。</p>
+ <h3>制作・クレジット</h3>
+ <p>オリジナル音楽「ちいさな旅じたく」。動画の合成音声は HTS Voice “Mei” （話速・音量を調整）。${out("https://www.mmdagent.jp/", "MMDAgent Project Team")} © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. ${out("https://creativecommons.org/licenses/by/3.0/", "CC BY 3.0")}</p>
+ <p>地図は ${out("https://www.naturalearthdata.com/", "Natural Earth")}、書体は Zen Maru Gothic と Mochiy Pop One、アイコンは Lucide を使用しました。</p>
+ </div>`,
+    );
+  }
+  function favorite(id, b) {
+    const wanted = !has("hearts", id);
+    if (wanted) {
+      earn("hearts", id);
+      sound.play("heart");
+      fx.burst(b, 12, "star");
+    } else {
+      record.hearts = record.hearts.filter((i) => i !== id);
+      save();
+      sound.play("tap");
+    }
+    $$(`[data-go="heart"][data-id="${id}"]`).forEach((el) =>
+      el.setAttribute("aria-pressed", wanted),
+    );
+    if (!panel.open && page === "book") notebook();
+    if (!panel.open && page === "home" && category === "heart") list();
+  }
+  function setSearch(open) {
+    const field = $(".searchbox");
+    field.hidden = !open;
+    if (open) $("input", field).focus();
+    else {
+      query = $("input", field).value = "";
+      list();
+    }
+    filters();
+    if (!open) $(".finder").focus();
+  }
+  function detailReturn(id) {
+    if (dialogPage !== "detail") return null;
+    const previous = dialogBack;
+    return () => showPlace(id, previous);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]");
+    if (!b) return;
+    const { go: action, key } = b.dataset;
+    const id = Number(b.dataset.id);
+    if (
+      !["answer", "heart", "next", "speak", "close", "map", "random"].includes(
+        action,
+      )
+    )
+      sound.play("tap");
+    switch (action) {
+      case "close":
+        sound.play("close");
+        dismiss();
+        break;
+      case "back":
+        dialogBack?.();
+        break;
+      case "top":
+        window.scrollTo({
+          top: 0,
+          behavior: fx.reduced.matches ? "instant" : "smooth",
+        });
+        break;
+      case "book":
+        bookTab = "stamps";
+        go("book");
+        break;
+      case "locate":
+        focusPlace = id;
+        go("map");
+        break;
+      case "map":
+        go("map");
+        break;
+      case "filter":
+        category = key;
+        filters();
+        list();
+        $(`.filters [data-key="${key}"]`).focus({ preventScroll: true });
+        break;
+      case "search":
+        setSearch($(".searchbox").hidden);
+        break;
+      case "clear":
+        setSearch(false);
+        break;
+      case "all":
+        category = "all";
+        query = "";
+        go("home");
+        break;
+      case "site":
+        showPlace(id);
+        break;
+      case "random": {
+        const unseen = places.filter((s) => !has("seen", s.id));
+        sound.play("travel");
+        showPlace(shuffle(unseen.length ? unseen : places)[0].id);
+        break;
+      }
+      case "zoom":
+        show(
+          "zoom",
+          `<h2 class="sr" id="panelTitle">${byId(id).kana}</h2><img class="large" alt="${byId(id).kana}の イメージ" src="${byId(id).image}">`,
+          detailReturn(id),
+        );
+        break;
+      case "heart":
+        favorite(id, b);
+        break;
+      case "tab":
+        bookTab = key;
+        notebook();
+        break;
+      case "youtube":
+        youtube(id, detailReturn(id));
+        break;
+      case "watch":
+        watch(id, detailReturn(id));
+        break;
+      case "speak":
+        speak(id, b);
+        break;
+      case "challenge":
+        start("one", id);
+        break;
+      case "round":
+        start(key);
+        break;
+      case "hint":
+        showPlace(id, () => ask(true));
+        break;
+      case "answer":
+        answer(id);
+        break;
+      case "next":
+        next();
+        break;
+      case "about":
+        about();
+        break;
+      case "sources":
+        sources();
+        break;
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      !panel.open &&
+      page === "home" &&
+      !$(".searchbox").hidden
+    )
+      setSearch(false);
+  });
+  navigate();
+})();

@@ -1,0 +1,631 @@
+/* Scoped, locally rendered map of Japan. */
+.hm-atlas {
+  --hm-navy: #173c55;
+  --hm-yellow: #ffd450;
+  --hm-cream: #fffbef;
+  --hm-green: #19a875;
+  --hm-red: #ed6943;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(32%, min(310px, 45%));
+  column-gap: 20px;
+  row-gap: 14px;
+  color: var(--hm-navy);
+  font: inherit;
+  line-height: 1.5;
+  font-weight: 800;
+  text-align: left;
+  container: hm-wrap / inline-size;
+}
+.hm-atlas *,
+.hm-atlas *::before,
+.hm-atlas *::after {
+  box-sizing: border-box;
+}
+.hm-atlas button {
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: white;
+  color: var(--hm-navy);
+  cursor: pointer;
+  appearance: none;
+  font: inherit;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 0.18s,
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.hm-atlas button:focus-visible {
+  outline: 3px solid #205c91;
+  outline-offset: 3px;
+  z-index: 4;
+}
+.hm-atlas img {
+  display: block;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin: 0;
+}
+.hm-atlas svg {
+  display: block;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.hm-atlas .hm-sea {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  height: 660px;
+  background: radial-gradient(
+    ellipse at 44% 28%,
+    #c8f4fc,
+    #8edfee 85%,
+    #81daeb
+  );
+  box-shadow:
+    0 4px 0 #5abac53b,
+    inset 0 0 0 2px #71cadd;
+  border-radius: 30px;
+  scroll-margin-block-start: 95px;
+  container: hm-ocean / inline-size;
+}
+.hm-atlas .hm-sea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 91'%3E%3Cpath d='M15 14q5 6 10 0 5 6 10 0M86 58q5 6 10 0 5 6 10 0' fill='none' stroke='white' stroke-opacity='.5' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M79 17v8m-4-4h8M40 66v5m-2.5-2.5h5' fill='none' stroke='white' stroke-opacity='.6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 136px 91px;
+}
+.hm-atlas .hm-land,
+.hm-atlas .hm-lines,
+.hm-atlas .hm-labels,
+.hm-atlas .hm-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hm-atlas .hm-lines,
+.hm-atlas .hm-labels {
+  transition: opacity 0.22s ease-out;
+}
+.hm-atlas .hm-moving .hm-lines,
+.hm-atlas .hm-moving .hm-labels {
+  transition: none;
+  opacity: 0;
+}
+.hm-atlas .hm-moving .hm-pin,
+.hm-atlas .hm-moving .hm-lines g {
+  pointer-events: none;
+}
+.hm-atlas .hm-prefectures {
+  stroke-width: 1px;
+  opacity: 0.8;
+}
+.hm-atlas.hm-detail .hm-prefectures {
+  stroke-width: 2px;
+}
+.hm-atlas .hm-lines g {
+  pointer-events: all;
+  cursor: pointer;
+}
+.hm-atlas .hm-lines g.hm-on circle:first-child {
+  fill: var(--hm-yellow);
+  stroke-width: 2px;
+}
+.hm-atlas .hm-line {
+  fill: none;
+  stroke: #225172;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.hm-atlas .hm-art svg {
+  position: absolute;
+}
+.hm-atlas .hm-compass {
+  width: 11%;
+  max-width: 80px;
+  top: 4%;
+  left: 4%;
+  transform: rotate(-0.01deg);
+}
+.hm-atlas .hm-boat {
+  width: 8.5%;
+  top: 60%;
+  right: 9%;
+  animation: hm-bob 4s ease-in-out infinite;
+}
+.hm-atlas .hm-whale {
+  width: 9%;
+  bottom: 6%;
+  left: 45%;
+  animation: hm-bob 4.8s ease-in-out -1s infinite;
+}
+.hm-atlas .hm-cloud {
+  width: 13%;
+  top: 19%;
+  left: 17%;
+  opacity: 0.85;
+}
+.hm-atlas .hm-cloud + .hm-cloud {
+  width: 10%;
+  left: auto;
+  top: 18%;
+  right: 4%;
+  opacity: 0.73;
+}
+.hm-atlas.hm-detail .hm-art {
+  display: none;
+}
+.hm-atlas .hm-nav,
+.hm-atlas .hm-key {
+  display: none;
+}
+.hm-atlas.hm-detail .hm-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  inset: 14px 15px auto;
+  pointer-events: none;
+}
+.hm-atlas .hm-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 5px;
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #31648736;
+  font-size: 15px;
+  pointer-events: auto;
+}
+.hm-atlas .hm-nav .hm-back {
+  padding: 0 15px 0 10px;
+}
+.hm-atlas .hm-nav .hm-back svg,
+.hm-atlas .hm-steps button:first-child svg {
+  transform: rotate(180deg);
+}
+.hm-atlas .hm-steps {
+  display: flex;
+  gap: 8px;
+}
+.hm-atlas.hm-detail .hm-key {
+  position: absolute;
+  inset: auto auto 14px 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  background: #fffffff0;
+  border-radius: 30px;
+  padding: 8px 17px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.hm-atlas .hm-key span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hm-atlas .hm-key span::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hm-red);
+}
+.hm-atlas .hm-key span + span::before {
+  background: var(--hm-green);
+}
+.hm-atlas .hm-green {
+  --hm-kind: var(--hm-green);
+}
+.hm-atlas .hm-red {
+  --hm-kind: var(--hm-red);
+}
+.hm-atlas .hm-pin {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow:
+    0 3px 0 #26516c36,
+    0 4px 13px #3876911f;
+  border: 3px solid white;
+  padding: 0 8px 0 0;
+  min-height: 47px;
+  white-space: nowrap;
+  font-size: clamp(14px, 2.1cqw, 18px);
+  border-radius: 99px;
+}
+.hm-atlas .hm-pin img {
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+}
+.hm-atlas .hm-pin b,
+.hm-atlas .hm-row b,
+.hm-atlas .hm-heading span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  border-radius: 99px;
+  background: var(--hm-yellow);
+}
+.hm-atlas.hm-detail .hm-pin {
+  font-size: clamp(13px, 1.9cqw, 17px);
+  border-color: var(--hm-kind);
+  padding-right: 11px;
+}
+.hm-atlas .hm-pin.hm-on {
+  transform: translate(-50%, -55%);
+  background: #fff3b5;
+  z-index: 2;
+}
+.hm-atlas .hm-pin:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(0.98);
+}
+.hm-atlas .hm-panel {
+  align-self: start;
+  padding: 0 14px 15px;
+  border: 2px solid #efe6ca;
+  background: white;
+  border-radius: 27px;
+  box-shadow: 0 4px 0 #b68d4720;
+  min-width: 0;
+}
+.hm-atlas .hm-heading {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding-inline: 5px;
+}
+.hm-atlas .hm-heading strong {
+  font-size: clamp(20px, 2cqw, 24px);
+  line-height: 1.25;
+  font-weight: 900;
+}
+.hm-atlas .hm-heading span {
+  padding: 0 11px;
+  height: 28px;
+  white-space: nowrap;
+}
+.hm-atlas .hm-list {
+  display: grid;
+  gap: 9px;
+}
+.hm-atlas .hm-inset:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 4px;
+  padding: 5px 8px;
+  color: #225172;
+  background: #c7eff9;
+  border-radius: 18px;
+  margin-top: 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.hm-atlas .hm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  background: var(--hm-cream);
+  border-radius: 15px;
+  padding: 4px 11px 4px 5px;
+  font-size: clamp(15px, 1.55cqw, 18px);
+}
+.hm-atlas .hm-row img {
+  width: 64px;
+  height: 48px;
+  border-radius: 11px;
+}
+.hm-atlas .hm-row span {
+  flex: 1;
+  min-width: 0;
+}
+.hm-atlas .hm-row svg {
+  color: #48728b;
+  width: 18px;
+  height: 18px;
+}
+.hm-atlas.hm-detail .hm-row {
+  min-height: 73px;
+  padding-block: 6px;
+  font-size: clamp(15px, 1.4cqw, 17px);
+}
+.hm-atlas.hm-detail .hm-row img {
+  height: 60px;
+  width: 70px;
+  border-bottom: 4px solid var(--hm-kind);
+}
+.hm-atlas .hm-row ruby {
+  ruby-align: start;
+  display: flex;
+  flex-direction: column-reverse;
+  line-height: 1.3;
+}
+.hm-atlas .hm-row rt,
+.hm-atlas .hm-row small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.42;
+  text-align: left;
+}
+.hm-atlas .hm-row small {
+  color: #507186;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.hm-atlas .hm-row.hm-on,
+.hm-atlas .hm-nav button:hover {
+  background: #ffeb99;
+  transform: translateY(-2px);
+}
+.hm-atlas.hm-smallset .hm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  padding: 5px 5px 11px;
+}
+.hm-atlas.hm-smallset .hm-row img {
+  height: 97px;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+.hm-atlas.hm-smallset .hm-row:only-child img {
+  height: auto;
+  aspect-ratio: 1.45;
+}
+.hm-atlas.hm-smallset .hm-row span {
+  padding-left: 9px;
+}
+.hm-atlas.hm-smallset .hm-row svg {
+  margin-right: 5px;
+}
+.hm-atlas .hm-note {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4d6a78;
+  margin: 0;
+}
+@keyframes hm-bob {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+@container hm-ocean (max-width: 700px) {
+  .hm-atlas .hm-pin {
+    gap: 5px;
+    min-height: 43px;
+    padding-right: 8px;
+    font-size: 14px;
+  }
+  .hm-atlas .hm-pin img {
+    height: 37px;
+    width: 37px;
+  }
+  .hm-atlas .hm-pin b {
+    display: none;
+  }
+  .hm-atlas.hm-detail .hm-pin {
+    font-size: 13px;
+    padding-right: 9px;
+  }
+}
+@container hm-ocean (max-width: 539px) {
+  .hm-atlas .hm-pin {
+    font-size: 13px;
+    padding-right: 8px;
+    min-height: 40px;
+    gap: 4px;
+  }
+  .hm-atlas .hm-pin img {
+    width: 34px;
+    height: 34px;
+  }
+  .hm-atlas .hm-boat {
+    width: 10%;
+    top: auto;
+    bottom: 5%;
+    right: 8%;
+  }
+  .hm-atlas .hm-whale {
+    width: 11%;
+    left: 45%;
+    bottom: 16%;
+  }
+  .hm-atlas .hm-cloud {
+    left: 7%;
+    top: 32%;
+  }
+  .hm-atlas .hm-cloud + .hm-cloud {
+    left: 84%;
+    top: 42%;
+  }
+  .hm-atlas .hm-compass {
+    width: 13%;
+    top: 4%;
+    left: 4%;
+  }
+  .hm-atlas.hm-detail .hm-nav {
+    inset: 8px 8px auto;
+  }
+  .hm-atlas .hm-nav button {
+    min-height: 40px;
+    min-width: 40px;
+    font-size: 13px;
+  }
+  .hm-atlas .hm-nav .hm-back {
+    padding: 0 12px 0 6px;
+    gap: 2px;
+  }
+  .hm-atlas .hm-steps {
+    gap: 6px;
+  }
+  .hm-atlas .hm-key {
+    inset: auto auto 10px 50%;
+    font-size: 12px;
+    gap: 10px;
+    padding: 6px 11px;
+  }
+}
+@container hm-ocean (max-width: 390px) {
+  .hm-atlas:not(.hm-detail) .hm-boat {
+    top: 68%;
+    bottom: auto;
+  }
+  .hm-atlas .hm-pin {
+    font-size: 13px;
+    min-height: 39px;
+    border-width: 2px;
+    gap: 4px;
+  }
+  .hm-atlas .hm-pin img {
+    width: 30px;
+    height: 30px;
+  }
+  .hm-atlas.hm-detail .hm-pin {
+    font-size: 12px;
+    padding-right: 7px;
+  }
+  .hm-atlas.hm-detail .hm-pin img {
+    width: 26px;
+    height: 26px;
+  }
+}
+@container hm-ocean (max-width: 340px) {
+  .hm-atlas .hm-pin {
+    font-size: 12px;
+    padding-inline: 8px;
+    min-height: 38px;
+  }
+  .hm-atlas:not(.hm-detail) .hm-pin[data-hm="7"] {
+    min-height: 34px;
+  }
+  .hm-atlas .hm-pin img {
+    display: none;
+  }
+}
+@container hm-wrap (max-width: 865px) {
+  .hm-atlas .hm-sea,
+  .hm-atlas .hm-panel {
+    grid-column: 1 / -1;
+  }
+  .hm-atlas .hm-inset:not(:empty) {
+    display: none;
+  }
+  .hm-atlas .hm-sea {
+    height: clamp(472px, 100cqw, 615px);
+    border-radius: 23px;
+  }
+  .hm-atlas .hm-panel {
+    padding: 0 10px 10px;
+    border-radius: 20px;
+  }
+  .hm-atlas .hm-heading {
+    min-height: 54px;
+  }
+  .hm-atlas .hm-heading strong {
+    font-size: 19px;
+  }
+  .hm-atlas .hm-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .hm-atlas .hm-row {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .hm-atlas.hm-smallset .hm-row img {
+    height: 120px;
+  }
+}
+@container hm-wrap (max-width: 584px) {
+  .hm-atlas .hm-row {
+    font-size: 13px;
+    gap: 6px;
+    min-height: 47px;
+    padding-right: 7px;
+  }
+  .hm-atlas .hm-row img {
+    width: 41px;
+    height: 39px;
+  }
+  .hm-atlas:not(.hm-detail) .hm-row svg {
+    display: none;
+  }
+  .hm-atlas.hm-detail .hm-list {
+    grid-template-columns: 1fr;
+  }
+  .hm-atlas.hm-smallset .hm-row {
+    display: flex;
+    padding: 6px 9px 6px 6px;
+  }
+  .hm-atlas.hm-smallset .hm-row img,
+  .hm-atlas.hm-smallset .hm-row:only-child img {
+    width: 75px;
+    height: 60px;
+  }
+  .hm-atlas.hm-smallset .hm-row span {
+    padding-left: 0;
+  }
+  .hm-atlas .hm-note {
+    font-size: 12px;
+  }
+}
+@container hm-wrap (max-width: 430px) {
+  .hm-atlas:not(.hm-detail) .hm-row img {
+    display: none;
+  }
+  .hm-atlas:not(.hm-detail) .hm-row {
+    padding-inline: 10px;
+  }
+  .hm-atlas .hm-row b {
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-atlas *,
+  .hm-atlas *::before,
+  .hm-atlas *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<defs>
+<clipPath id="o"><circle cx="37" cy="43" r="30"/></clipPath>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#49ccfb"/><stop offset="1" stop-color="#0988de"/></linearGradient></defs>
+<circle cx="37" cy="43" r="30" fill="url(#sea)" stroke="#135193" stroke-width="2.7"/>
+<g clip-path="url(#o)">
+<path fill="#a2db44" d="M7 35q9 4 16-1l-4-8 11-5 4 3 7-10-6-7L8 17ZM8 40l15 4 6 7-7 12-5-2-1-6-7-5ZM70 26l-12 4-5 7-9-2-6 5 1 7 7 1 5 8 8-1 10-5ZM47 64l4-4 7 6-8 6-7-4Z"/>
+<path d="M5 45Q27 79 72 49V80H0" fill="#164274" opacity=".12"/>
+<path d="M12 34Q18 18 33 17" fill="none" stroke="white" stroke-linecap="round" stroke-width="4" opacity=".8"/>
+</g>
+<path d="M7 49C-15 86 59 41 65 16" stroke="#ffac26" fill="none" stroke-width="5" stroke-linecap="round"/>
+<path d="M42 9l31-6-9 31-8-13z" fill="#ff7249" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path fill="#b73425" d="M57 21l13-15-17 12 1 10z"/></svg>
