@@ -151,6 +151,8 @@
 .world-ocean {width:100%;aspect-ratio:1.93;position:relative;isolation:isolate;container-type:inline-size}
 .world-ocean > img,.pin-lines {position:absolute;pointer-events:none;max-width:none;max-height:none;object-fit:fill}
 .pin-lines {inset:0;width:100%;height:100%}
+.pin-lines .tracing line {stroke-width:3.25;stroke-linecap:round}
+.pin-lines .tracing circle {fill:#ffcf2c;stroke:#173c53;stroke-width:2.5}
 .atlas-pin {
   position:absolute;translate:-50% -50%;display:flex;
   align-items:center;justify-content:center;min-height:38px;min-width:38px;
@@ -179,10 +181,12 @@
 .atlas-region:hover,.atlas-region:focus-visible {background:#fff7ca;z-index:2}
 .world-ocean.detailed .atlas-pin {padding:0;background:transparent}
 .world-ocean.detailed .atlas-pin b {width:36px;height:36px;font-size:16px;border-width:3px}
+/* Keep a comfortable gap between five rows of buttons on the two busiest maps. */
+.world-atlas .world-ocean.many-pins {aspect-ratio:1.68}
 @container(max-width:490px){
   .atlas-region {font-size:clamp(10px,3.1cqw,13px);gap:3px;padding:4px 3px 4px 6px;min-height:35px}
   .atlas-region b {min-width:21px;height:21px;font-size:12px}
-  .world-ocean.detailed .atlas-pin {min-width:33px;min-height:34px}
+  .world-ocean.detailed .atlas-pin {min-width:34px;min-height:36px}
   .world-ocean.detailed .atlas-pin b {width:31px;height:31px;font-size:14px;border-width:2px}
 }
 .zoom-areas {
@@ -240,6 +244,8 @@
 
 @media (max-width:540px) {
   .world-atlas .world-ocean.detailed {aspect-ratio:1.43}
+  .world-atlas .world-ocean.many-pins {aspect-ratio:1.25}
+  .world-atlas .world-ocean.many-pins .atlas-pin.here b {box-shadow:0 0 0 3px #ffbf22,0 3px 7px #825d1460}
 }
 .expedition-filters {
   display:flex;justify-content:center;gap:10px;flex-wrap:wrap;

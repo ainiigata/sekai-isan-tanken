@@ -2177,5 +2177,996 @@ window.PLACES = [
       "channel": "UNESCO"
     },
     "image": "images/70.webp"
+  },
+  {
+    "id": 71,
+    "country": "MN",
+    "pin": [
+      102.831,
+      47.206
+    ],
+    "name": "オルホン渓谷",
+    "kana": "おるほんけいこく",
+    "official": "オルホン渓谷の文化的景観",
+    "year": 2004,
+    "pref": "モンゴル",
+    "where": "モンゴル・カラコルムの あたり",
+    "lead": "家を たたんで おひっこし！",
+    "story": "川の そばの 草原で、ヒツジや ウマが 草を 食べているよ。草や 水を さがして どうぶつと いっしょに うつりすむ 人たちが いるんだ。まるい 家の 名前は ゲル。木の わくを はずして、たたんで はこべるよ。",
+    "hint": "もし 家を はこぶなら、何を いちばん 小さく たたみたい？",
+    "question": "ゲルを たたんで はこべると、どんな ときに べんり？",
+    "options": [
+      "どうぶつと 草を さがして うつる とき",
+      "家の 中で ごはんを 食べる とき",
+      "ウマに 水を のませる とき"
+    ],
+    "correct": 0,
+    "why": "草や 水の ある ところへ うつる とき、家も いっしょに はこべるよ。ついたら また くみ立てるんだ。",
+    "source": "https://whc.unesco.org/en/list/1081/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=IKfJgsVAi-8",
+      "title": "Mongolia | Orkhon Valley",
+      "channel": "Blue Silk Travel"
+    },
+    "image": "images/71.webp"
+  },
+  {
+    "id": 72,
+    "country": "MY",
+    "pin": [
+      116.642,
+      6.147
+    ],
+    "name": "キナバル公園",
+    "kana": "きなばるこうえん",
+    "official": "キナバル公園",
+    "year": 2000,
+    "pref": "マレーシア",
+    "where": "マレーシア・ボルネオとう",
+    "lead": "山を のぼると 木が ちぢむ？",
+    "story": "キナバル山の 下の ほうは、雨が たくさん ふる あたたかい 森。高い ところまで のぼると、せの ひくい 木が 目立つよ。山の てっぺんの 近くは かたい いわだらけ。いわの すきまに 小さな ランの 花が さく ところも あるんだ。",
+    "hint": "木が あまり はえていない ところで、花の たねは どこに おちたら そだつかな？",
+    "question": "高い ところに さく 小さな ランは、どこに ねを はるの？",
+    "options": [
+      "雲の 上",
+      "いわの すきま",
+      "川の まん中"
+    ],
+    "correct": 1,
+    "why": "土が 少ない いわの 山でも、すきまに ねを はって そだつ ランが あるよ。",
+    "source": "https://whc.unesco.org/en/list/1012/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=JAWA6OipsiA",
+      "title": "Kinabalu Park (Malaysia)",
+      "channel": "UNESCO"
+    },
+    "image": "images/72.webp"
+  },
+  {
+    "id": 73,
+    "country": "SG",
+    "pin": [
+      103.81611,
+      1.31528
+    ],
+    "name": "シンガポール植物園",
+    "kana": "しんがぽーるしょくぶつえん",
+    "official": "シンガポール植物園",
+    "year": 2015,
+    "pref": "シンガポール",
+    "where": "シンガポール・まちの 中",
+    "lead": "ゴムの もとは 木の 白い しる！",
+    "story": "ゴムの 木の かわに、あさく きりこみを 入れると、ぽたっ、ぽたっ。白い しるが 出てくるよ。これが てんねんゴムの もと。この しょくぶつえんでは、木を そだてながら 何ども しるを とる くふうを かんがえたんだ。",
+    "hint": "木を 大切に しながら しるを あつめるには、どんな くふうが いるかな？",
+    "question": "この しょくぶつえんで ゴムの もとを あつめたのは、木の どこから？",
+    "options": [
+      "花びら",
+      "はっぱの さき",
+      "木の かわの きりこみ"
+    ],
+    "correct": 2,
+    "why": "木の かわに 入れた きりこみから、白い しるが 出てくるんだ。",
+    "source": "https://whc.unesco.org/en/list/1483/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=iVEQeNjN3h0",
+      "title": "Singapore Botanic Gardens: UNESCO World Heritage Site",
+      "channel": "NParksSG"
+    },
+    "image": "images/73.webp"
+  },
+  {
+    "id": 74,
+    "country": "BD",
+    "pin": [
+      89.779,
+      21.857
+    ],
+    "name": "シュンドルボン",
+    "kana": "しゅんどるぼん",
+    "official": "シュンドルボン",
+    "year": 1997,
+    "pref": "バングラデシュ",
+    "where": "バングラデシュ・ベンガルわんの 近く",
+    "lead": "どろから にょきにょき、木の ねっこ！",
+    "story": "川と 海の 水が まざる ところに、マングローブの 森が あるよ。どろの 中では、木の ねっこが いきを しにくいんだ。そこで、ねっこの 一ぶを 空に むかって のばす 木が あるよ。森の おくには ベンガルトラも すんでいるんだ。",
+    "hint": "水が ひいたら、どろの 中から 何が 見えてくるかな？",
+    "question": "どろから 上に 出た ねっこの やくめは？",
+    "options": [
+      "花を さかせる",
+      "トラを おどろかす",
+      "空気から さんそを とりこむ"
+    ],
+    "correct": 2,
+    "why": "どろの 中には さんそが 少ないよ。木は、上に 出した ねっこから いきを するのに いる さんそを とりこむんだ。",
+    "source": "https://whc.unesco.org/en/list/798/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=5SwFYNfM0Ts",
+      "title": "The Sundarbans",
+      "channel": "UNESCO New Delhi"
+    },
+    "image": "images/74.webp"
+  },
+  {
+    "id": 75,
+    "country": "PK",
+    "pin": [
+      68.13889,
+      27.32917
+    ],
+    "name": "モヘンジョダロ",
+    "kana": "もへんじょだろ",
+    "official": "モヘンジョダロの遺跡群",
+    "year": 1980,
+    "pref": "パキスタン",
+    "where": "パキスタン・インダス川の そば",
+    "lead": "れんがの 下に 水の 通り道！",
+    "story": "大むかし、インダス川の そばに れんがで つくった 町が あったよ。家で つかった 水は、道に そって ほった みぞに ながれこんだんだ。みぞの 上には れんがの ふた。人と 水が 同じ 道を 通れたんだね。",
+    "hint": "家から 出た 水に なって、れんがの 下を たびしてみよう。",
+    "question": "家で つかった 水は どこを ながれたの？",
+    "options": [
+      "道に そった みぞ",
+      "家の やねの 上",
+      "水を くむ いどの 中"
+    ],
+    "correct": 0,
+    "why": "家の 中から 道の わきの みぞへ。水を 町の 中で ながす くふうが あったよ。",
+    "source": "https://whc.unesco.org/en/list/138/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=DbnxPY3D1Pg",
+      "title": "Archaeological Ruins at Moenjodaro (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/75.webp"
+  },
+  {
+    "id": 76,
+    "country": "IR",
+    "pin": [
+      52.89028,
+      29.93444
+    ],
+    "name": "ペルセポリス",
+    "kana": "ぺるせぽりす",
+    "official": "ペルセポリス",
+    "year": 1979,
+    "pref": "イラン",
+    "where": "イラン・シーラーズの 北東",
+    "lead": "石の かべに ラクダが いるよ！",
+    "story": "ペルセポリスには、大むかしの 王さまが きゃくを むかえた 大きな へやが あったよ。かいだんの よこの 石に、王さまへ おくりものを はこぶ 人たちの れつが ほってあるんだ。よく 見ると、ウマや こぶが 二つの ラクダまで いるよ。",
+    "hint": "きみの 町から 王さまに おくりものを もっていくなら、何を えらぶ？",
+    "question": "かいだんの よこの 石に ほられた 人たちは 何を しているの？",
+    "options": [
+      "家を つくっている",
+      "王さまへ おくりものを はこんでいる",
+      "ラクダの きょうそうを している"
+    ],
+    "correct": 1,
+    "why": "おくりものや ふくが ちがう 人たちが、いくつもの くみに 分かれて 王さまの ところへ むかっているよ。",
+    "source": "https://whc.unesco.org/en/list/114/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=FFEE4cTCijs",
+      "title": "Persepolis (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/76.webp"
+  },
+  {
+    "id": 77,
+    "country": "GE",
+    "pin": [
+      44.73365,
+      41.83833
+    ],
+    "name": "ムツヘタの教会",
+    "kana": "むつへたのきょうかい",
+    "official": "ムツヘタの文化財群",
+    "year": 1994,
+    "pref": "ジョージア",
+    "where": "ジョージア・ムツヘタ",
+    "lead": "二つの 川が 出会う 町",
+    "story": "がけの 上の 教会から、下の 町を 見てみよう。大きな 川が 二つ、ちょうど 町の そばで 一つに なるよ。ここは むかし 王さまが いた みやこ。川の 近くの 町にも、がけの 上にも、おいのりを する たてものが のこっているんだ。",
+    "hint": "二つの 川が 出会う ところは、どんな 字の かたちに 見えるかな？",
+    "question": "がけの 上から 見える 二つの 川は、町の そばで どうなる？",
+    "options": [
+      "一つの 川に なる",
+      "二つとも 海に 出る",
+      "二つとも ちかに もぐる"
+    ],
+    "correct": 0,
+    "why": "ムツヘタでは、アラグビ川と ムトゥクバリ川が いっしょに なって、一つの 川に なるよ。",
+    "source": "https://whc.unesco.org/en/list/708/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=Zexgq22KRTw",
+      "title": "ATINATI: THE HISTORICAL MONUMENTS OF MTSKHETA",
+      "channel": "ATINATI"
+    },
+    "image": "images/77.webp"
+  },
+  {
+    "id": 78,
+    "country": "IL",
+    "pin": [
+      35.35361,
+      31.31556
+    ],
+    "name": "マサダ",
+    "kana": "まさだ",
+    "official": "マサダ",
+    "year": 2001,
+    "pref": "イスラエル",
+    "where": "イスラエル・しおの みずうみの そば",
+    "lead": "雨の 少ない 山で、水は どうする？",
+    "story": "かわいた 山の 上に、王さまの おしろが あったよ。たまに 大雨が ふると、たにを 水が いきおいよく ながれるんだ。むかしの 人は 水の 通り道を つくって、山の とちゅうの 大きな あなに その 水を ためたよ。",
+    "hint": "水を ためる あなと おしろの あいだは、どうやって 水を はこんだのかな？",
+    "question": "山の とちゅうに ほった 大きな あなに、どうやって 水を あつめたの？",
+    "options": [
+      "みずうみの 水を すい上げた",
+      "大雨で たにを ながれる 水を ひいた",
+      "あなの 中の ゆきを とかした"
+    ],
+    "correct": 1,
+    "why": "たまに ふる 雨を むだに しないように、たにから 水の 通り道を つくったんだ。",
+    "source": "https://whc.unesco.org/en/list/1040/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=Z3oNtHpthdE",
+      "title": "Masada (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/78.webp"
+  },
+  {
+    "id": 79,
+    "country": "AE",
+    "pin": [
+      55.766,
+      24.215
+    ],
+    "name": "アル・アインのオアシス",
+    "kana": "あるあいんのおあしす",
+    "official": "アル・アインの遺跡群（ハフィート、ヒーリー、ビダー・ビント・サウドとオアシス群）",
+    "year": 2011,
+    "pref": "アラブ首長国連邦",
+    "where": "アラブしゅちょうこくれんぽう・アルアイン",
+    "lead": "さばくの 中に ヤシの 木が いっぱい！",
+    "story": "すなが ひろがる ばしょに、ナツメヤシの 木が ぎっしり。水は どこから 来るのかな？ ひみつの 一つは ファラジと よばれる 水の 道。山の ほうから、土の 下や 地上の みぞを 通って、はたけまで 水が とどくんだ。",
+    "hint": "きみなら ヤシの 木ぜんぶに 水が とどくように、どこで 水の 道を 分ける？",
+    "question": "ナツメヤシの はたけに 水を とどける ファラジって 何？",
+    "options": [
+      "水を はこぶ ラクダ",
+      "土の 下や 地上を 通る 水の 道",
+      "雨の 日だけ ひらく 花"
+    ],
+    "correct": 1,
+    "why": "山の ほうから 水の 道を ひいて、木を そだてる はたけまで 水を とどけたんだ。",
+    "source": "https://whc.unesco.org/en/list/1343/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=Q-kcE-55M9o",
+      "title": "Video: Al Ain's UNESCO cultural sites",
+      "channel": "The National News"
+    },
+    "image": "images/79.webp"
+  },
+  {
+    "id": 80,
+    "country": "FJ",
+    "pin": [
+      178.83453,
+      -17.68338
+    ],
+    "name": "レブカの港町",
+    "kana": "れぶかのみなとまち",
+    "official": "レブカの歴史的港町",
+    "year": 2013,
+    "pref": "フィジー",
+    "where": "フィジー・オバラウとう",
+    "lead": "船から 見える ほそながい 町",
+    "story": "レブカは うしろに けわしい 山、目の 前には 海。山と 海の あいだの せまい 土地に、木の たてものが ずらりと ならぶよ。しまの 人たちの 村の そばに、海の むこうから 来た 人たちも お店や そうこを たてたんだ。",
+    "hint": "船で にもつを はこぶなら、どこに そうこが あると べんりかな？",
+    "question": "レブカで お店や そうこが ならんだのは どこ？",
+    "options": [
+      "山の てっぺん",
+      "海に うかぶ いかだの 上",
+      "海に そった 道の わき"
+    ],
+    "correct": 2,
+    "why": "山と 海に はさまれた 町で、ビーチストリートという 海ぞいの 道に お店や そうこが ならんだよ。",
+    "source": "https://whc.unesco.org/en/list/1399/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=1MP9AuG7geE",
+      "title": "Levuka, Fiji: Exploring the Historical Port and Colonial Past",
+      "channel": "Far and Away Adventures"
+    },
+    "image": "images/80.webp"
+  },
+  {
+    "id": 81,
+    "country": "CH",
+    "pin": [
+      8.033333,
+      46.5
+    ],
+    "name": "ユングフラウ・アレッチ",
+    "kana": "ゆんぐふらう・あれっち",
+    "official": "スイス・アルプスのユングフラウ・アレッチ",
+    "year": 2001,
+    "pref": "スイス",
+    "where": "スイス・アルプスの 山の 中",
+    "lead": "こおりの 川に 黒い 線が 2本！",
+    "story": "アルプスの 山に、ゆっくり ながれる こおりの 川が あるよ。大アレッチひょうがだ。三つの 大きな こおりの ながれが ひとつに なると、はしに あった 石や すなが まん中にも ならぶんだ。上から 見ると 黒い 線が 2本！",
+    "hint": "3本の リボンを ぴったり ならべたら、さかい目は いくつ できるかな？",
+    "question": "ひょうがの 上の 黒い 線の しょうたいは？",
+    "options": [
+      "石や すな",
+      "山の かげ",
+      "れっしゃの 線ろ"
+    ],
+    "correct": 0,
+    "why": "こおりの はしに あった 石や すなが、ながれの 合わさる ところで 長い 線に 見えるんだ。",
+    "source": "https://whc.unesco.org/en/list/1037/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=s2nTpkKKKN4",
+      "title": "Jungfrau-Aletsch-Bietschhorn (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/81.webp"
+  },
+  {
+    "id": 82,
+    "country": "NO",
+    "pin": [
+      7.094,
+      62.107
+    ],
+    "name": "西ノルウェーのフィヨルド",
+    "kana": "にしのるうぇーのふぃよるど",
+    "official": "西ノルウェーフィヨルド群 ― ガイランゲルフィヨルドとネーロイフィヨルド",
+    "year": 2005,
+    "pref": "ノルウェー",
+    "where": "ノルウェー・西の 海ぞい",
+    "lead": "山の あいだを 大きな 船が 通るよ！",
+    "story": "まるで 山の 中の 川みたい。でも、ここは 海なんだ。むかし、ひょうがと よばれる 大きな こおりの ながれが、山の あいだを ふかく けずったよ。その 谷に 海の 水が 入って、ほそ長い 入り江が できたんだ。",
+    "hint": "がけから 海へ、白い 糸みたいに おちる たきを さがそう。",
+    "question": "海の 水が 入る まえに、ふかい 谷を けずったのは？",
+    "options": [
+      "海の なみ",
+      "大きな 船",
+      "ひょうが"
+    ],
+    "correct": 2,
+    "why": "大きな こおりの かたまりが うごいて、山の あいだを けずったんだよ。",
+    "source": "https://whc.unesco.org/en/list/1195/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=toBybiylfGM",
+      "title": "West Norwegian Fjords -- Geirangerfjord and Nærøyfjord (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/82.webp"
+  },
+  {
+    "id": 83,
+    "country": "DK",
+    "pin": [
+      12.62083,
+      56.03889
+    ],
+    "name": "クロンボー城",
+    "kana": "くろんぼーじょう",
+    "official": "クロンボー城",
+    "year": 2000,
+    "pref": "デンマーク",
+    "where": "デンマーク・ヘルシンゲル",
+    "lead": "海に りょう金所が あったの？",
+    "story": "デンマークと スウェーデンの あいだに、船が 行きかう ほそい 海が あるよ。その はばが いちばん せまくなる ところに 立つのが クロンボーじょう。むかしは ここで、通る 船から お金を あつめたんだ。",
+    "hint": "きみが おしろから 見はるなら、どの たかさの まどを えらぶ？",
+    "question": "おしろを この ばしょに つくったのは なぜ？",
+    "options": [
+      "山の 上で 雪が とれるから",
+      "せまい 海を 通る 船を 見はれるから",
+      "川を せきとめられるから"
+    ],
+    "correct": 1,
+    "why": "せまい ところなら、むこうの きしの ちかくを 通る 船も 見つけやすいね。",
+    "source": "https://whc.unesco.org/en/list/696/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=VThHikweLMc",
+      "title": "Kronborg Castle (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/83.webp"
+  },
+  {
+    "id": 84,
+    "country": "FI",
+    "pin": [
+      24.98722,
+      60.14722
+    ],
+    "name": "スオメンリンナの要塞",
+    "kana": "すおめんりんなのようさい",
+    "official": "スオメンリンナの要塞群",
+    "year": 1991,
+    "pref": "フィンランド",
+    "where": "フィンランド・ヘルシンキの みなと",
+    "lead": "船の 下から 水が きえた！",
+    "story": "みなとの 入り口に ならんだ しまに、まちを まもる とりでが あるよ。ここには 船を なおすための ドックも あるんだ。プールみたいな ところに 船を 入れて、水を ぬくよ。すると、いつもは 水の 下に ある 船の そこまで 見えるね。",
+    "hint": "船を もう一ど 海に もどすには、どんな じゅんに すれば いいかな？",
+    "question": "船の そこを なおすために、ドックで することは？",
+    "options": [
+      "船を ひっくりかえす",
+      "中の 水を ぬく",
+      "水を こおらせる"
+    ],
+    "correct": 1,
+    "why": "水を ぬいて 台の 上に 船を のせると、いつも 水に かくれている ところを なおせるよ。",
+    "source": "https://whc.unesco.org/en/list/583/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=il7uLgoJl7g",
+      "title": "Fortress of Suomenlinna (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/84.webp"
+  },
+  {
+    "id": 85,
+    "country": "SE",
+    "pin": [
+      17.88333,
+      59.32306
+    ],
+    "name": "ドロットニングホルム宮殿",
+    "kana": "どろっとにんぐほるむきゅうでん",
+    "official": "ドロットニングホルムの王領地",
+    "year": 1991,
+    "pref": "スウェーデン",
+    "where": "スウェーデン・メーラレンこに うかぶ しま",
+    "lead": "おしばいの とちゅうで あらしが 来た！",
+    "story": "みずうみの しまに、王さまの きゅうでんと おしばいを 見る 小やが あるよ。ぶたいの 上で なみが ゆれ、かみなりが ゴロゴロ。ひみつは 木で できた きかいだよ。むかしの きかいを、今も 人の 手で うごかしているんだ。",
+    "hint": "きみなら、何を つかって かみなりの 音を つくる？",
+    "question": "ぶたいの うらの 木の きかいは、今も どうやって うごかすの？",
+    "options": [
+      "人の 手で",
+      "みずうみの なみで",
+      "太ようの 光で"
+    ],
+    "correct": 0,
+    "why": "むかし つくられた ぶたいの きかいを、人の 手で うごかしているんだ。まくを とじずに けしきを かえられるよ。",
+    "source": "https://whc.unesco.org/en/list/559/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=8g2xrKGaX6k",
+      "title": "Royal Domain of Drottningholm (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/85.webp"
+  },
+  {
+    "id": 86,
+    "country": "RO",
+    "pin": [
+      29.5,
+      45.08333
+    ],
+    "name": "ドナウ川の三角州",
+    "kana": "どなうがわのさんかくす",
+    "official": "ドナウ・デルタ",
+    "year": 1991,
+    "pref": "ルーマニア",
+    "where": "ルーマニア・ドナウ川が 黒海に 入る ところ",
+    "lead": "川の おわりが 水の めいろに！",
+    "story": "長い 長い ドナウ川。海の ちかくで、大きな 三つの ながれに 分かれるよ。その あいだには、ほそい 水の 道や みずうみが いっぱい！ 水べに 草が しげり、大きな くちばしの ペリカンも 子そだてを しているよ。",
+    "hint": "空とぶ ペリカンに なった つもりで、水の めいろを かいてみよう。",
+    "question": "ドナウ川は 海の ちかくで、大きく いくつの ながれに 分かれる？",
+    "options": [
+      "2つ",
+      "3つ",
+      "10こ"
+    ],
+    "correct": 1,
+    "why": "大きな ながれは 三つ。その あいだに、もっと 小さな 水の 道や みずうみが あるんだ。",
+    "source": "https://whc.unesco.org/en/list/588/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=ghgxFvTfRY4",
+      "title": "Danube Delta (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/86.webp"
+  },
+  {
+    "id": 87,
+    "country": "PL",
+    "pin": [
+      20.05528,
+      49.98361
+    ],
+    "name": "ヴィエリチカ岩塩坑",
+    "kana": "ゔぃえりちかがんえんこう",
+    "official": "ヴィエリチカとボフニャの王立岩塩坑",
+    "year": 1978,
+    "pref": "ポーランド",
+    "where": "ポーランド・南の ヴィエリチカ",
+    "lead": "ちかの きらきら、じつは しお！",
+    "story": "むかし、いわの ように かたい しおを ほり出していた ばしょだよ。ちかへ おりていくと、おいのりを する 大きな へやが あるんだ。ゆかも しお。てんじょうから さがる シャンデリアの きらきらした つぶも、しおの けっしょうだよ。",
+    "hint": "きみが しおの かたまりから ほり出してみたい ものは 何かな？",
+    "question": "ちかの シャンデリアで きらきら 光る つぶは？",
+    "options": [
+      "水の しずく",
+      "こおり",
+      "しおの けっしょう"
+    ],
+    "correct": 2,
+    "why": "むかし しおを ほっていた ばしょで、しおの けっしょうを かざりにも つかったんだよ。",
+    "source": "https://whc.unesco.org/en/list/32/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=ClV1As9GYdw",
+      "title": "Wieliczka Salt Mine (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/87.webp"
+  },
+  {
+    "id": 88,
+    "country": "HU",
+    "pin": [
+      19.04361,
+      47.49889
+    ],
+    "name": "ブダペスト",
+    "kana": "ぶだぺすと",
+    "official": "ブダペストのドナウ河岸とブダ城地区およびアンドラーシ通り",
+    "year": 1987,
+    "pref": "ハンガリー",
+    "where": "ハンガリー・ドナウ川の りょうがわ",
+    "lead": "はしを 見まもる 石の ライオン！",
+    "story": "ドナウ川を はさんで、ブダと ペストという まちが あったよ。二つの まちを つないだ くさりばし。はしの はじまりに、石の ライオンが 2とう。わたりきった 先にも 2とう！ 合わせて 4とうが 川を わたる 人を むかえてくれるよ。",
+    "hint": "ライオンの 目の 高さから、はしを わたる 人は どんな ふうに 見えるかな？",
+    "question": "くさりばしの りょうはしに いる どうぶつは？",
+    "options": [
+      "ライオン",
+      "ゾウ",
+      "クマ"
+    ],
+    "correct": 0,
+    "why": "石の ライオンが かたがわに 2とうずつ。どちらから わたっても、ライオンに 会えるんだ。",
+    "source": "https://whc.unesco.org/en/list/400/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=A3eN3r83_hk",
+      "title": "Budapest, including the Banks of the Danube, the Buda  ... (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/88.webp"
+  },
+  {
+    "id": 89,
+    "country": "HR",
+    "pin": [
+      15.61444,
+      44.87778
+    ],
+    "name": "プリトヴィツェ湖群",
+    "kana": "ぷりとゔぃつぇこぐん",
+    "official": "プリトヴィツェ湖群国立公園",
+    "year": 1979,
+    "pref": "クロアチア",
+    "where": "クロアチア・山あいの 森",
+    "lead": "森に 水の かいだんが あるよ！",
+    "story": "森の 中に、みずうみが かいだんみたいに ならんでいるよ。水に とけていた ものが、こけなどに くっついて、少しずつ 石の かべに なったんだ。水が たまって かべを こえると、たきに なって 下の みずうみへ！",
+    "hint": "もしも 小さな 木の はっぱが 水に うかんでいたら、どんな たびを するかな？",
+    "question": "みずうみと みずうみの あいだの 石の かべは、どうやって できたの？",
+    "options": [
+      "人が 石を つみ上げた",
+      "水の 中の ものが 少しずつ かたまった",
+      "木の いたを ならべた"
+    ],
+    "correct": 1,
+    "why": "水に とけていた ものが かたまって、石の かべに なるよ。今も かべは 少しずつ そだっているんだ。",
+    "source": "https://whc.unesco.org/en/list/98/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=zwvKDzAu8Jo",
+      "title": "From water drop to tufa barrier - Plitvice Lakes National Park",
+      "channel": "Plitvice Lakes National Park"
+    },
+    "image": "images/89.webp"
+  },
+  {
+    "id": 90,
+    "country": "BE",
+    "pin": [
+      4.35242,
+      50.84668
+    ],
+    "name": "ブリュッセルのグラン・プラス",
+    "kana": "ぶりゅっせるのぐらん・ぷらす",
+    "official": "ブリュッセルのグラン・プラス",
+    "year": 1998,
+    "pref": "ベルギー",
+    "where": "ベルギー・ブリュッセルの まん中",
+    "lead": "まちの 広場が 花の じゅうたんに！",
+    "story": "石の 広場を ぐるっと かこむのは、まちの 人たちが 大切に たてなおした たてもの。ここでは 2年に 一ど、夏に たくさんの 花を ならべるよ。近くでは 小さな 花も、上から 見ると、ひとつの 大きな もように なるんだ！",
+    "hint": "きみなら 何色の 花で、どんな もようを つくる？",
+    "question": "広場に 大きな もようを つくる 夏の 行じで、ならべる ものは？",
+    "options": [
+      "色えんぴつ",
+      "たくさんの くつ",
+      "色とりどりの 花"
+    ],
+    "correct": 2,
+    "why": "人びとが 広場に 花を しきつめるよ。たてものに かこまれた 広場が、じゅうたんを しいた 大きな へやに 見えるね。",
+    "source": "https://whc.unesco.org/en/list/857/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=gepfkUYMqTo",
+      "title": "La Grand-Place, Brussels (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/90.webp"
+  },
+  {
+    "id": 91,
+    "country": "TN",
+    "pin": [
+      10.70694,
+      35.29639
+    ],
+    "name": "エル・ジェムの円形闘技場",
+    "kana": "えるじぇむのえんけいとうぎじょう",
+    "official": "エル・ジェムの円形闘技場",
+    "year": 1979,
+    "pref": "チュニジア",
+    "where": "チュニジア・エルジェム",
+    "lead": "石の にじが せきを ささえる！",
+    "story": "チュニジアの 町の まん中に、たまごの ような 形の 大きな たてものが あるよ。むかしの ローマの 人たちが、たたかいを 見るために つくったんだ。にじの ように 石を つんだ アーチが、たくさんの 人の すわる せきを ささえていたよ。",
+    "hint": "しゃしんの アーチを ゆびで なぞって、上に 何だん かさなるか 見てみよう。",
+    "question": "エル・ジェムで、せきを 下から ささえていたのは？",
+    "options": [
+      "石の アーチ",
+      "木の えだ",
+      "すなの 山"
+    ],
+    "correct": 0,
+    "why": "たいらな 土地に 石の アーチを いくつも つくり、その 上に せきを ならべたんだ。",
+    "source": "https://whc.unesco.org/en/list/38/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=-4KO4qi9z3M",
+      "title": "Amphitheatre of El Jem (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/91.webp"
+  },
+  {
+    "id": 92,
+    "country": "KE",
+    "pin": [
+      37.308,
+      -0.151
+    ],
+    "name": "ケニア山",
+    "kana": "けにあさん",
+    "official": "ケニア山国立公園と自然林",
+    "year": 1997,
+    "pref": "ケニア",
+    "where": "ケニア・赤道の すぐ そば",
+    "lead": "ゾウの 森から こおりの 山へ！",
+    "story": "ケニア山は、地きゅうの まん中を ぐるりと 一しゅうする 赤道の すぐ そばに あるよ。山の 下の 森では ゾウが くらしているんだ。高い ところへ 行くと、だんだん さむくなって、てっぺんの 近くには 大きな こおりも あるよ。",
+    "hint": "山の えを かいたら、ゾウと こおりを どこに かきこむ？",
+    "question": "ケニア山で、大きな こおりが あるのは どこ？",
+    "options": [
+      "ゾウが あるく 森",
+      "山の てっぺんの 近く",
+      "山の 下の 草はら"
+    ],
+    "correct": 1,
+    "why": "赤道の 近くでも、高い 山の 上は とても さむいんだ。こおりが ゆっくり うごく ひょうがが あるよ。",
+    "source": "https://whc.unesco.org/en/list/800/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=s1xCGAUCn_A",
+      "title": "Mount Kenya National Park/Natural Forest (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/92.webp"
+  },
+  {
+    "id": 93,
+    "country": "UG",
+    "pin": [
+      29.692,
+      -1.047
+    ],
+    "name": "ブウィンディ原生国立公園",
+    "kana": "ぶうぃんでぃげんせいこくりつこうえん",
+    "official": "ブウィンディ原生国立公園",
+    "year": 1994,
+    "pref": "ウガンダ",
+    "where": "ウガンダ・南西の 山の 森",
+    "lead": "ゴリラは 毎ばん ベッドを つくるよ！",
+    "story": "木も 草も びっしり しげる ブウィンディの 森。ここに すむ マウンテンゴリラは、夕がたに なると ねる じゅんびを はじめるよ。木の えだや はっぱを かさねて、まあるい ベッドを つくるんだ。小さな 赤ちゃんは お母さんと いっしょに すやすや。",
+    "hint": "森の 中で ねるなら、きみは どんな はっぱを えらぶ？",
+    "question": "マウンテンゴリラが 毎ばん つくる ものは？",
+    "options": [
+      "木の いす",
+      "草の ぼうし",
+      "えだや はっぱの ベッド"
+    ],
+    "correct": 2,
+    "why": "えだや はっぱを かさねて、ねごこちの いい ねどこを つくるよ。",
+    "source": "https://whc.unesco.org/en/list/682/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=zgEK9HcNu08",
+      "title": "🌏 #TBS世界遺産 30年を裏話 🌏 ブウィンディ原生国立公園 編",
+      "channel": "世界遺産 World Heritage"
+    },
+    "image": "images/93.webp"
+  },
+  {
+    "id": 94,
+    "country": "MG",
+    "pin": [
+      44.76739,
+      -18.66158
+    ],
+    "name": "ツィンギ・デ・ベマラハ",
+    "kana": "つぃんぎでべまらは",
+    "official": "アンドレファナの乾燥林",
+    "year": 1990,
+    "pref": "マダガスカル",
+    "where": "マダガスカル・西の ベマラハ",
+    "lead": "石の はりが ぎっしり！",
+    "story": "マダガスカルの 西に、はりの ように とがった 石が ならぶ ところが あるよ。むかしの 海の そこに できた 石が もり上がり、長い 時間を かけて 雨や 地めんの 下の 水に けずられたんだ。ここでは、シファカという キツネザルが 岩から 岩へ ぴょん！",
+    "hint": "しゃしんで、はいいろの 石の あいだに はえる みどりの 木を さがしてみよう。",
+    "question": "とがった 石の もとに なったのは、どこの 石？",
+    "options": [
+      "海の そこに できた 石",
+      "月から とんできた 石",
+      "人が ならべた 石"
+    ],
+    "correct": 0,
+    "why": "海の そこに できた 石が もり上がって、雨や 地めんの 下の 水に けずられていったんだ。",
+    "source": "https://whc.unesco.org/en/list/494/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=PDYBgUf4NvU",
+      "title": "Tsingy de Bemaraha Strict Nature Reserve (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/94.webp"
+  },
+  {
+    "id": 95,
+    "country": "ZM",
+    "pin": [
+      25.86349,
+      -17.92344
+    ],
+    "name": "ビクトリアの滝",
+    "kana": "びくとりあのたき",
+    "official": "モシ・オ・トゥニャ／ビクトリアの滝",
+    "year": 1989,
+    "pref": "ザンビア",
+    "where": "ザンビアと ジンバブエの さかい",
+    "lead": "たきの 上に 白い けむり？",
+    "story": "アフリカの ザンビアと ジンバブエの さかい。はばの ひろい ザンベジ川の 水が、たにに むかって ドドドッと おちるよ。もくもくと 上がる 白い けむりの しょうたいは、小さな 水の しぶき。お日さまの 光が あたって、にじが かかることも あるんだ。",
+    "hint": "水が 上から 下へ、そして 下から 上へ。しゃしんの 中で 水の うごきを おってみよう。",
+    "question": "たきから もくもくと 上がる 白い ものは？",
+    "options": [
+      "火の けむり",
+      "水の しぶき",
+      "風で とんだ 雪"
+    ],
+    "correct": 1,
+    "why": "高い ところから おちた 水が はねて、小さな つぶに なって まい上がるんだ。",
+    "source": "https://whc.unesco.org/en/list/509/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=LeYAP29-NZE",
+      "title": "Mosi-oa-Tunya / Victoria Falls (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/95.webp"
+  },
+  {
+    "id": 96,
+    "country": "VE",
+    "pin": [
+      -62.53556,
+      5.9675
+    ],
+    "name": "カナイマ国立公園",
+    "kana": "かないまこくりつこうえん",
+    "official": "カナイマ国立公園",
+    "year": 1994,
+    "pref": "ベネズエラ",
+    "where": "ベネズエラ・南東の 山の 中",
+    "lead": "テーブルの 上から 大きな たき？",
+    "story": "ベネズエラには、てっぺんが テーブルの ように たいらな 山が あるよ。まわりは きりたった がけ。その はしから、まっ白な 水の すじが 長く 長く のびているんだ。これが エンジェルフォールという 大きな たきだよ。",
+    "hint": "しゃしんで、たきの はじまりと おわりを さがしてみよう。",
+    "question": "エンジェルフォールの 水が おちる 山は、どんな 形？",
+    "options": [
+      "まんまるの ボールの ような 形",
+      "てっぺんが とがった 三角の 形",
+      "てっぺんが たいらな テーブルの ような 形"
+    ],
+    "correct": 2,
+    "why": "まわりが がけで、てっぺんは たいら。こういう 山を ここでは テプイと よぶよ。",
+    "source": "https://whc.unesco.org/en/list/701/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=uX0_vNqzy2k",
+      "title": "Canaima National Park (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/96.webp"
+  },
+  {
+    "id": 97,
+    "country": "CO",
+    "pin": [
+      -75.55,
+      10.4225
+    ],
+    "name": "カルタヘナの港町",
+    "kana": "かるたへなのみなとまち",
+    "official": "カルタヘナの港、要塞群と建造物群",
+    "year": 1984,
+    "pref": "コロンビア",
+    "where": "コロンビア・カリブ海の 海べ",
+    "lead": "町を ぐるりと 石の かべ！",
+    "story": "カリブ海に めんした カルタヘナには、むかし、にもつを はこぶ ふねが たくさん やってきたよ。ところが、かいぞくも やってきたんだ。人びとは 町の まわりに 長い 石の かべを つくり、みなとの 入り口にも 見はりを する とりでを つくったよ。",
+    "hint": "ふねの 上から 町を 見ると、どんな ものが 目に はいるかな？",
+    "question": "カルタヘナの 人びとが 長い 石の かべを つくった わけは？",
+    "options": [
+      "かいぞくなどから 町を まもるため",
+      "ふねを つくる 木を そだてるため",
+      "しおを つくるため"
+    ],
+    "correct": 0,
+    "why": "ふねが あつまる みなとと 町を まもるために、かべや とりでを つくったんだ。",
+    "source": "https://whc.unesco.org/en/list/285/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=cEnmU5kuxT4",
+      "title": "Fortificaciones de Cartagena de Indias: Patrimonio de la Humanidad.",
+      "channel": "Fortificaciones Cartagena de Indias"
+    },
+    "image": "images/97.webp"
+  },
+  {
+    "id": 98,
+    "country": "BO",
+    "pin": [
+      -68.67328,
+      -16.555
+    ],
+    "name": "ティワナク",
+    "kana": "てぃわなく",
+    "official": "ティワナク　ティワナク文化の宗教的・政治的中心地",
+    "year": 2000,
+    "pref": "ボリビア",
+    "where": "ボリビア・チチカカこの 近く",
+    "lead": "石 たった 一つで 門が できた！",
+    "story": "アンデスの 高い ところに、古い 町、ティワナクの あとが あるよ。そこに たっているのが「太ようの 門」。大きな 一つの 石を くりぬいて、人が 通れる ように したんだ。門の 上には、りょう手に つえを もつ かみさまの すがたが ほってあるよ。",
+    "hint": "きみが 門を つくるなら、上に どんな もようを ほりたい？",
+    "question": "ティワナクの「太ようの 門」は どうやって つくったの？",
+    "options": [
+      "たくさんの 木を くんだ",
+      "一つの 石を くりぬいた",
+      "れんがを つみ上げた"
+    ],
+    "correct": 1,
+    "why": "人の 通る ところも、かみさまの もようも、もとは 同じ 一つの 石だったんだよ。",
+    "source": "https://whc.unesco.org/en/list/567/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=qCF2aUH8MW4",
+      "title": "Tiwanaku: Spiritual and Political Centre of the  ... (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/98.webp"
+  },
+  {
+    "id": 99,
+    "country": "CU",
+    "pin": [
+      -82.35016,
+      23.13741
+    ],
+    "name": "ハバナ旧市街",
+    "kana": "はばなきゅうしがい",
+    "official": "ハバナ旧市街とその要塞群",
+    "year": 1982,
+    "pref": "キューバ",
+    "where": "キューバ・北西の みなと",
+    "lead": "ほそい 道を ぬけると、ぱっと 広場に！",
+    "story": "キューバの みなと町、ハバナ。古い 町の ほそい 道を あるくと、家の 二かいから バルコニーが つき出ているよ。道を ぬけると、空が ぱっと ひらけて 広場に 出た！ 町には 大きな 広場が 五つ あって、それぞれ ちがう たてものに かこまれているんだ。",
+    "hint": "広場に たって ぐるりと 見まわしたら、どの たてものを 目じるしに する？",
+    "question": "ハバナの 古い 町に、大きな 広場は いくつ ある？",
+    "options": [
+      "一つ",
+      "二つ",
+      "五つ"
+    ],
+    "correct": 2,
+    "why": "五つの 大きな 広場が あるよ。大きな 教会の 前にも 広場が あるんだ。",
+    "source": "https://whc.unesco.org/en/list/204/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=jSZzhVozyNI",
+      "title": "Old Havana and its Fortifications (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/99.webp"
+  },
+  {
+    "id": 100,
+    "country": "GT",
+    "pin": [
+      -89.62361,
+      17.2221
+    ],
+    "name": "ティカル国立公園",
+    "kana": "てぃかるこくりつこうえん",
+    "official": "ティカル国立公園",
+    "year": 1979,
+    "pref": "グアテマラ",
+    "where": "グアテマラ・北の ジャングル",
+    "lead": "雨を あつめる 広場の ひみつ！",
+    "story": "グアテマラの ジャングルから、石の ピラミッドが 顔を 出しているよ。むかし、ここに マヤの 人たちの 町が あったんだ。広場の 地めんに すこし かたむきを つけて、ふった 雨を ため池に あつめたよ。雨の 少ない きせつにも 水を つかうための くふうだね。",
+    "hint": "雨の つぶに なった つもりで、広場から ため池までの 道を かいてみよう。",
+    "question": "ティカルで 雨を ため池に あつめる ために、広場を どうした？",
+    "options": [
+      "大きな やねを つけた",
+      "地めんを すこし かたむけた",
+      "ふかい すなを しきつめた"
+    ],
+    "correct": 1,
+    "why": "水は 高い ところから ひくい ところに ながれるよ。広場を すこし かたむけて、水を ため池に あつめたんだ。",
+    "source": "https://whc.unesco.org/en/list/64/",
+    "nature": true,
+    "mixed": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=hDuOnEkpI-I",
+      "title": "Tikal National Park (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/100.webp"
   }
 ];

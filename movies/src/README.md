@@ -1,6 +1,8 @@
 # 30秒でわかる世界遺産
 
-日本27件と海外43件、計70本の学習アニメと、図鑑70件の読み上げを作り直すための資料です。海外編第3弾では、41〜70番の30本を追加しました。新しい台本と作画は expedition.json と expedition.cjs です。新作だけを出力するには sound.py で guide expedition を指定し、film.cjs に expedition --preview、expedition --gallery、expedition の順で指定します。[完成版](../../README.md)で視聴するだけなら、以下のインストールは不要です。
+日本27件と海外73件、計100本の学習アニメと、図鑑100件の読み上げを作り直すための資料です。[完成版のどうがシアター](../../index.html#theater)で視聴するだけなら、以下のインストールは不要です。
+
+海外編第4弾で、モンゴルのオルホン渓谷からグアテマラのティカル国立公園までの30本を加えました。新作の台本は [voyage.json](voyage.json)、作画は [voyage.cjs](voyage.cjs) です。図鑑の内部ID 71〜100、世界地図の44〜73番に対応します。
 
 動画は1本につき5秒の場面が6つあります。日本語ナレーション、ひらがな中心の字幕、オリジナル音楽を収録しています。地形や建物、動植物の大きさと動きは、子どもが違いを見つけやすいように図解しています。
 
@@ -27,12 +29,13 @@
 | [wild.json](wild.json) | `site37` セレンゲティ国立公園、`site38` イグアスの滝、`site39` ガラパゴス諸島 | [wild.cjs](wild.cjs) |
 | [venice.json](venice.json) | `site40` ベネチア | [venice.cjs](venice.cjs) |
 | [expedition.json](expedition.json) | `site41` 〜 `site70` 海外編第3弾 | [expedition.cjs](expedition.cjs) |
+| [voyage.json](voyage.json) | `site71` 〜 `site100` 海外編第4弾 | [voyage.cjs](voyage.cjs) |
 
 - 海外の28番以降はこの図鑑の通し番号です。日本編の1〜27番は[文化庁の日本の世界遺産一覧](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)の番号です。2番は `himeji`、3番は `yakushima`、17番は `fuji` です。
 - 各台本の `place` が左上の地名、`captions` の各組が「表示字幕」「読み上げ文」の順です。先頭の問いは1行、残りの字幕は `\n` で2行に分けます。地名と数字の読みは、読み上げ文だけをカタカナにして調整できます。
 - [film.cjs](film.cjs) は共通の作画・字幕・動画の書き出し、[sound.py](sound.py) は音声合成・音楽・字幕ファイルを担当します。[guide.json](guide.json) は図鑑の読み上げ専用で、全件を数字の番号で指定します。
 - 台本と描画を新しい組で追加する場合は、同名の `.json` と `.cjs` を用意し、拡張子を除いた名前を `film.cjs` の `packs` と `sound.py` の `for pack in` のリストに追加します。既存の組に作品を足す場合は、その組の台本と描画の両方に同じ識別名を加えます。
-- [作品一覧](../../scripts/films.js)の `file` は動画の識別名、`title` は最初の問いとそろえます。制作には[図鑑データ](../../scripts/places.js)の `id` を使います。地図の1番は万里の長城で、制作上は `site31` です。地図の番号と登録方法は[図鑑の手順](../../README.md#海外の世界遺産を追加するとき)にあります。
+- [作品一覧](../../scripts/films.js)の `file` は動画の識別名、`title` は最初の字幕とそろえます。制作には[図鑑データ](../../scripts/places.js)の `id` を使います。たとえば地図44番のオルホン渓谷なら、動画は `movies/site71.mp4`、図鑑の音声は `voices/71.m4a`、ミッションは [#mission-71](../../index.html#mission-71) です。[地図の番号と内部IDの対応表](../../README.md#せかいの-たび)も参照してください。
 
 ## 再制作の準備
 
@@ -71,20 +74,34 @@ test -f "$VV_RUNTIME" && test -f "$VV_MODEL" && test -f "$VV_DICT/sys.dic" && ec
 
 新しいターミナルで再開するときは、同じ作業フォルダに移動し、上の `export` 3行を再実行します。
 
-### 3. 全70本と図鑑の読み上げを作る
+### 3. 全100本と図鑑の読み上げを作る
 
 ```sh
 .venv/bin/python movies/src/sound.py all guide
 node movies/src/film.cjs all
 ```
 
-最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/70.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
+最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/100.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
 
 次のコマンドで字幕を映像に焼き込み、音声付きの `movies/*.mp4` を作ります。動画は各30秒、1280 × 720、毎秒24コマ、映像 H.264、音声 AAC です。同名の MP4 があると書き出しは停止し、作成済みの図鑑音声はスキップされます。WAV、SRT、WebP、確認画像は再実行時に上書きされます。
 
+### 海外編第4弾の30本だけを作る場合
+
+音声合成の準備が済んだら、全件を作るコマンドの代わりに以下を実行します。`--preview` はサムネイルと確認画像、`--gallery` は図鑑用の字幕のない絵を作ります。図鑑用の絵は作業フォルダの `images/71.webp` 〜 `images/100.webp` に保存されます。
+
+```sh
+mkdir -p images
+node movies/src/film.cjs voyage --preview
+node movies/src/film.cjs voyage --gallery
+.venv/bin/python movies/src/sound.py voyage
+node movies/src/film.cjs voyage
+```
+
+第3弾の30本を作るときは `voyage` を `expedition` に置き換えます。図鑑の読み上げも作る場合は、音声合成時に `guide` を追加します。`guide` は組の指定にかかわらず、図鑑全体のうち作業フォルダに音声がまだないものを作ります。たとえば1〜70番の音声を作業フォルダの `voices/` にコピーしてから `.venv/bin/python movies/src/sound.py guide voyage` を実行すると、図鑑の読み上げも新作30件だけを合成できます。
+
 ### 海外編第2弾の10本だけを作る場合
 
-全件を作るコマンドの代わりに、今回加わった4組の名前を指定します。図鑑の読み上げも必要な場合は `sound.py` の引数に `guide` を追加します。`guide` は組の指定にかかわらず、図鑑全体のうち音声ファイルがまだないものを作ります。
+第2弾は4組の名前を指定します。
 
 ```sh
 node movies/src/film.cjs wonders palaces wild venice --preview
@@ -103,7 +120,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compa
 
 ### アプリでの確認
 
-作業用フォルダで確認した動画（MP4）、字幕（SRT）、サムネイル（WebP）をアプリの `movies/` に、図鑑の読み上げ（M4A）を `voices/` に反映します。アプリ直下で `node check.cjs` を実行し、台本・作品名・映像・音声・字幕の対応を確認します。各アニメを実際に再生し、ナレーションの読み方や区切り、字幕と絵の重なり、音量を確かめてください。
+作業用フォルダで確認した動画（MP4）、字幕（SRT）、サムネイル（WebP）をアプリの `movies/` に、図鑑の読み上げ（M4A）を `voices/` に、図鑑用の絵（WebP）を `images/` に反映します。アプリ直下で `node check.cjs` を実行し、台本・作品名・映像・音声・字幕の対応を確認します。各アニメを実際に再生し、ナレーションの読み方や区切り、字幕と絵の重なり、音量を確かめてください。
 
 ## 主な参考資料
 
@@ -143,3 +160,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compa
 ### 海外編 第3弾の出典
 
 [30件の一覧と世界遺産センターへのリンク](../../README.md#海外編-第3弾)を参照してください。各作品の地名・数値と学習用解説の資料は [study-data.js](../../scripts/study-data.js) の 41〜70 番にまとめています。アニメは地形や仕組みを説明する模式図です。実物は図鑑の写真で確認できます。
+
+### 海外編 第4弾の出典
+
+[新作30件の一覧](../../README.md#海外編-第4弾)からユネスコ世界遺産センターの各登録ページを開けます。[study-data.js](../../scripts/study-data.js) の内部ID 71〜100に、各作品の資料と実写写真を2点ずつ収録しています。たとえば `site95` の[ビクトリアの滝](../../index.html#study-95)では、ザンビアとジンバブエにまたがる滝の水しぶきを、動画の絵と写真で見比べられます。

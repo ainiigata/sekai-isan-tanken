@@ -9,7 +9,7 @@
   const films = window.FILMS;
   // A missing or stale catalogue must not leave a blank page on a slow connection.
   if (!all || !films || !fx || !sound || !window.ICONS || !window.makeStudyBook ||
-      !window.mountAtlas || !window.showWorld || all.length !== films.length ||
+      !window.makeTrails || !window.tripRegions || !window.mountAtlas || !window.showWorld || all.length !== films.length ||
       films.some(({id}) => !byId(id) || !window.STUDY?.[id]?.photos?.length)) {
     root.innerHTML = `<section class="wrap inner" role="alert">
       <h1>ずかんが ひらけなかったよ</h1>
@@ -21,7 +21,7 @@
   }
   const places = films.map(({ id }) => byId(id));
   const abroad = places.filter((s) => s.country);
-  const newSite = (s) => s.id >= 41 && s.id <= 70;
+  const newSite = (s) => s.id >= 71 && s.id <= 100;
   const japan = places.filter((s) => !s.country);
   const countryCount = new Set(abroad.map((s) => s.country)).size;
   const travelCount = Math.min(5, abroad.length);
@@ -37,7 +37,7 @@
 
   const localKey = "tanken.japan.v1";
   let canSave = true;
-  let record = { hearts: [], seen: [], stamps: [], films: [], wins: 0 };
+  let record = { hearts: [], seen: [], stamps: [], films: [], wins: 0, trails: {} };
   try {
     const raw = JSON.parse(localStorage.getItem(localKey) || "{}");
     for (const k of ["hearts", "stamps", "seen", "films"]) {
@@ -45,6 +45,10 @@
         record[k] = [
           ...new Set(raw[k].filter((i) => Number.isInteger(i) && byId(i))),
         ];
+    }
+    for (const { id } of all) {
+      const level = raw.trails?.[id];
+      if (Number.isInteger(level) && level > 0 && level <= 3) record.trails[id] = level;
     }
     if (Number.isInteger(raw.wins) && raw.wins >= 0) record.wins = raw.wins;
   } catch {
@@ -106,6 +110,10 @@
     session,
     dialogBack,
     restoreFocus;
+  const explore = window.makeTrails({
+    root, places, icon, showPlace, byId, title, book, escaped, shuffle,
+    save, record, earn, fx, sound, canSave: () => canSave,
+  });
   function notify(m) {
     const el = $("#notice");
     el.textContent = m;
@@ -134,7 +142,7 @@
     $("nav").innerHTML = pages
       .map(
         ([key, symbol, label, c]) =>
-          `<a href="#${key}" style="--nav:${c}" ${key === (page === "world" ? "map" : page) ? 'aria-current="page"' : ""}>${icon(symbol, 23)}${label}</a>`,
+          `<a href="#${key}" style="--nav:${c}" ${key === (page === "world" ? "map" : page === "ranking" ? "home" : page.startsWith("mission") ? "quiz" : page) ? 'aria-current="page"' : ""}>${icon(symbol, 23)}${label}</a>`,
       )
       .join("");
     renderAudio();
@@ -147,7 +155,8 @@
     unmountMap?.();
     unmountMap = null;
     const key = location.hash.substring(1);
-    const next = key === "world" ? "world" : key === "world-films" ? "theater"
+    const next = ["ranking", "missions", "world"].includes(key) ? key
+      : /^mission-[0-9]+$/.test(key) ? (byId(key.slice(8)) ? "mission" : "missions") : key === "world-films" ? "theater"
       : pages.some((p) => p[0] === key) ? key : "home";
     if (panel.open) dismiss(true);
     if (page) sound.play(["map", "world"].includes(next) ? "travel" : "page");
@@ -155,7 +164,7 @@
     nav();
     root.innerHTML = "";
     document.body.dataset.view = page;
-    sound.scene(page);
+    sound.scene(page.startsWith("mission") ? "quiz" : page === "ranking" ? "world" : page);
     const view = {
       home: home,
       map: mapView,
@@ -163,6 +172,9 @@
       theater: () => key === "world-films" ? theater("film-filter", "world") : theater(),
       quiz: quizHub,
       book: notebook,
+      ranking: explore.ranking,
+      missions: explore.missions,
+      mission: () => explore.play(byId(key.slice(8))),
     };
     view[page]();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -208,6 +220,7 @@
   <svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,16Q85,40 183,25T381,25T604,23T837,28T1049,23T1250,23T1440,17V52H0Z"/></svg>
  </section>
  <section class="wrap catalogue" id="list">
+  ${explore.links()}
   <div class="controls">
    <h2 class="book-title"><span class="book-ico">${icon("BookOpen", 34, "#54bafd")}</span>${ruby("世界遺産", "せかいいさん")}ずかん</h2>
    <div class="filters" aria-label="しゅるいを えらぶ"></div>
@@ -429,6 +442,7 @@
  <div><strong>${rank}</strong><p>${next ? `あと ${next[0] - n} こで 「${next[1]}」だよ！` : "ぜんぶ あつめたね！ おめでとう！"}</p>
  <progress max="${places.length}" value="${n}" aria-label="あつめたスタンプ"></progress></div>
  <b>${n}<small> / ${places.length}</small></b></div>
+ ${explore.links(true)}
  <div class="book-tabs">${[
    ["stamps", "Stamp", "スタンプ"],
    ["hearts", "Heart", "おきにいり"],
@@ -505,7 +519,7 @@
     panel.close();
     panel.innerHTML = "";
     dialogPage = "";
-    sound.scene(page);
+    sound.scene(page.startsWith("mission") ? "quiz" : page === "ranking" ? "world" : page);
     if (page === "home") list();
     if (page === "book") notebook();
     if (page === "world") window.updateWorldStamps(abroad, has);
@@ -570,6 +584,7 @@
  <p class="story">${s.story}</p>
  <div class="tip">${icon("Lightbulb", 26)}<p>${s.hint}${/えの 中|えを 見て/.test(s.hint) ? '<small class="illustration-hint">「イラスト」を おして みよう。</small>' : ""}</p></div>
  ${back ? button("back", "クイズに もどる", "ArrowLeft", "sunny") : button("challenge", already ? "もう一ど クイズ" : "クイズに ちょうせん！", "CircleQuestionMark", "sunny", s.id)}
+ ${!back && page !== "mission" ? `<a class="trail-extra" href="#mission-${s.id}">${icon("Flag",18)}ここで ミッションに ちょうせん${icon("ChevronRight",16)}</a>` : ""}
  <p class="voice-credit">よみあげ　VOICEVOX Nemo（女声6）</p>
  </div>
  </div>`,
@@ -761,6 +776,7 @@
   }
   function quizHub() {
     root.innerHTML = `<section class="wrap inner">${header("たんけんクイズ", "しゃしんを よく 見て、3つの こたえから えらぼう！", "CircleQuestionMark", "purple")}
+ ${explore.links(true)}
  <div class="playground"><div class="quiz-options">${[
    ["world", "Earth", `がいこくの ${travelCount}もん`, "海を こえて クイズの たびへ！"],
    ["mixed", "Dices", "おまかせ 5もん", "日本と せかいの たからものから 出るよ。"],
@@ -918,14 +934,14 @@
  <h2 id="panelTitle">おうちの方へ</h2>
  <p>写真を見て「どこが気になる？」と聞いてみてください。「もっと くわしく」で大きさを比べ、クイズで確かめる遊び方がおすすめです。</p>
  <h3>掲載内容</h3>
- <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキアは複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキア、ティカル国立公園は複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。ビクトリアの滝はザンビアとジンバブエで共有する遺産で、地図とミッションではザンビアから訪れます。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
  <h3>実写写真と広さの比較</h3>
- <p>世界遺産にゆかりのある実写写真を126点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。登録面積が確認できた64件を比較できます。タージ・マハルは庭園の概数を紹介し、水原華城やシギリヤなどとともに比較から外しました。</p>
+ <p>世界遺産にゆかりのある実写写真を186点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。登録面積が確認できた93件を比較できます。タージ・マハルは庭園の概数を紹介し、水原華城やシギリヤなどとともに比較から外しました。</p>
  <p>画像生成やプログラムによるイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
  <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
- <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録はこのブラウザに保存します。端末間の同期はありません。</p>
+ <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録、ミッションの星はこのブラウザに保存します。端末間の同期はありません。</p>
  <h3>制作・クレジット</h3>
  <p>オリジナル音楽「ちいさな旅じたく」。アニメのナレーションと図鑑の読み上げには ${out("https://voicevox.hiroshiba.jp/nemo/", "VOICEVOX Nemo")}（女声6）を使用しました。</p>
  <p>地図は ${out("https://www.naturalearthdata.com/", "Natural Earth")}、書体は Zen Maru Gothic と Mochiy Pop One、アイコンは Lucide を使用しました。</p>
