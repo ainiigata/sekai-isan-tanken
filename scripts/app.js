@@ -484,6 +484,10 @@
   }
   panel.addEventListener("cancel", (e) => {
     e.preventDefault();
+    if (panel.classList.contains("movie-wide")) {
+      $(".play-wide", panel).click();
+      return;
+    }
     dismiss();
   });
   panel.addEventListener("click", (e) => {
@@ -559,6 +563,7 @@
     const play = $(".play-toggle", screen);
     const volume = $(".play-volume", screen);
     const wide = $(".play-wide", screen);
+    const close = $(".play-close", screen);
     const slider = $("input", screen);
     const clock = $(".play-time", screen);
     const stamp = (t) => "0:" + String(Math.floor(t)).padStart(2, "0");
@@ -574,13 +579,11 @@
       play.setAttribute("aria-label", video.ended ? "もう一ど 見る" : stopped ? "さいせい" : "とめる");
       volume.innerHTML = icon(video.muted ? "VolumeX" : "Volume2", 21);
       volume.setAttribute("aria-label", video.muted ? "音を 出す" : "音を けす");
-      wide.setAttribute("aria-label", document.fullscreenElement === screen || screen.classList.contains("expanded") ? "小さく する" : "大きく 見る");
     };
     for (const event of ["play", "pause", "ended", "volumechange"]) {
       video.addEventListener(event, refresh);
     }
     video.ontimeupdate = update;
-    screen.addEventListener("fullscreenchange", refresh);
     play.onclick = video.onclick = () => {
       if (video.paused || video.ended) video.play().catch(refresh);
       else video.pause();
@@ -590,20 +593,50 @@
       update();
     };
     volume.onclick = () => { video.muted = !video.muted; };
-    wide.onclick = async () => {
-      if (screen.classList.contains("expanded")) {
-        screen.classList.remove("expanded");
-      } else if (document.fullscreenElement === screen) {
-        await document.exitFullscreen();
-      } else {
+    // A native fullscreen element only shows its own descendants. Keep the
+    // same exits inside it for phones that expand the dialog in-page, too.
+    const isWide = () => document.fullscreenElement === screen || screen.classList.contains("expanded");
+    function syncSize() {
+      if (!screen.isConnected) return;
+      const big = isWide();
+      if (big === panel.classList.contains("movie-wide")) return;
+      panel.classList.toggle("movie-wide", big);
+      wide.setAttribute("aria-label", big ? "小さく する" : "大きく 見る");
+      panel.scrollTop = 0;
+      wide.focus({ preventScroll: true });
+    }
+    screen.addEventListener("fullscreenchange", syncSize);
+    async function shrink() {
+      screen.classList.remove("expanded");
+      if (document.fullscreenElement === screen) {
         try {
-          await screen.requestFullscreen();
+          await document.exitFullscreen();
         } catch {
-          // In embedded browsers the platform may decline native full screen.
-          screen.classList.add("expanded");
+          // The browser may already be handling an exit or a rotation.
+          // The close button must still be able to dismiss this player.
         }
       }
-      refresh();
+      syncSize();
+    }
+    wide.onclick = async () => {
+      if (isWide()) return shrink();
+      if (document.fullscreenEnabled && screen.requestFullscreen) {
+        try {
+          await screen.requestFullscreen();
+          syncSize();
+          return;
+        } catch {
+          // The same full-viewport layout works without the Fullscreen API.
+        }
+      }
+      if (!screen.isConnected) return;
+      screen.classList.add("expanded");
+      syncSize();
+    };
+    close.onclick = async () => {
+      video.pause();
+      await shrink();
+      if (screen.isConnected) dismiss();
     };
     video.controls = false;
     refresh();
@@ -622,6 +655,7 @@
       `<div class="cinema">
  <h2 id="panelTitle"><span>${title(site)}</span>${escaped(f.title)}</h2>
  <div class="film-screen">
+ <button type="button" class="play-close">${icon("X", 24)}とじる</button>
  <video controls playsinline preload="metadata" poster="movies/${f.file}.webp" src="movies/${f.file}.mp4?v=4" aria-label="${escaped(f.title)}">このブラウザでは さいせいできないよ。</video>
  <div class="play-strip" role="group" aria-label="アニメの そうさ">
    <button class="play-toggle" aria-label="さいせい">${icon("Play",21)}</button>
@@ -629,7 +663,11 @@
    <span class="play-time">0:00 / 0:30</span>
    <button class="play-volume" aria-label="音を けす">${icon("Volume2",21)}</button>
    <button class="play-wide" aria-label="大きく 見る">
-     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" aria-hidden="true">
+       <path class="enlarge" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+       <path class="reduce" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+     </svg>
+     <span>小さく</span>
    </button>
  </div>
  </div>

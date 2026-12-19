@@ -2639,9 +2639,7 @@ progress::-webkit-progress-value {
 .play-strip .play-toggle:hover { background: #ffe683 }
 .play-strip input { flex: 1; min-width: 36px; height: 38px; accent-color: #ffda53; cursor: pointer }
 .play-time { font: 700 13px/1.3 var(--body); white-space: nowrap; font-variant-numeric: tabular-nums }
-.film-screen:is(:fullscreen, .expanded) { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-radius: 0; background: #05172c }
-.panel-movie .cinema .film-screen:is(:fullscreen, .expanded) video { max-height: none; height: 100%; min-height: 0 }
-.film-screen:is(:fullscreen, .expanded) .play-strip { padding-bottom: max(4px, env(safe-area-inset-bottom)) }
+.play-close, .play-wide .reduce, .play-wide span { display: none }
 @media (max-width: 440px) {
   .play-strip { gap: 1px; padding-inline: 4px }
   .play-time { font-size: 11px; padding-inline: 3px }
@@ -2651,6 +2649,86 @@ progress::-webkit-progress-value {
   .play-time { display: none }
 }
 
-.panel-movie:has(.film-screen.expanded) { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; overflow: hidden }
-.film-screen.expanded { position: fixed; inset: 0; z-index: 5 }
-.panel-movie:has(.film-screen.expanded) :is(.close, .back, .film-details, .movie-after) { visibility: hidden }
+/* Use the dialog itself for in-page fullscreen. The video never determines
+   the width of the grid or pushes the controls below the visible area. */
+.panel-movie.movie-wide {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: #05172c;
+}
+.panel-movie.movie-wide :is(.close, .back, .film-details, .movie-after, h2, .enlarge) {
+  display: none;
+}
+.panel-movie.movie-wide :is(.dialog-content, .cinema) { height: 100%; padding: 0 }
+.movie-wide .film-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: #05172c;
+  padding: 8px 10px 4px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-right: max(10px, env(safe-area-inset-right));
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+  padding-left: max(10px, env(safe-area-inset-left));
+}
+.panel-movie.movie-wide .film-screen video {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: transparent;
+}
+.movie-wide .play-close {
+  z-index: 1;
+  place-self: start end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 98px;
+  min-height: 46px;
+  margin-bottom: 6px;
+  border-radius: 24px;
+  color: #153453;
+  background: #fffef9;
+  font: 400 16px/1.3 var(--pop);
+}
+.movie-wide .play-close svg { color: #c73b25 }
+.movie-wide .play-close:hover { background: #ffecae }
+.movie-wide .play-strip { min-width: 0; padding-inline: 0 }
+.movie-wide .play-strip button { width: 44px; height: 44px }
+.movie-wide .play-strip .play-wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  gap: 5px;
+  padding-inline: 10px;
+  font-size: 14px;
+  border-radius: 22px;
+  background: #ffffff21;
+}
+.movie-wide .play-wide :is(.reduce, span) { display: block }
+@media (max-width: 389px) {
+  .movie-wide .play-time { display: none }
+}
+/* On a wide phone the close button sits beside the picture, out of the
+   subtitles. A single row is reserved for playback controls below it. */
+@media (min-aspect-ratio: 16/9) and (max-height: 600px) {
+  .movie-wide .film-screen { grid-template-rows: minmax(0, 1fr) auto }
+  .movie-wide .play-close, .movie-wide .film-screen video { grid-area: 1 / 1 }
+  .movie-wide .film-screen video { padding-inline: 102px }
+}
