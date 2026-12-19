@@ -9,11 +9,11 @@
 ## あそびかた
 
 1. 「ちずからさがす」で地方を選ぶか、図鑑で気になる絵を選びます。「おまかせ」はまだ読んでいない場所を優先します。
-2. 解説を読んだら、絵を大きくしたり、県名の横の「ちずで見る」で場所を確かめたりしてみましょう。端末が対応していれば、本文の読み上げもできます。
-3. 富士山、姫路城、屋久島には各30秒のオリジナルアニメがあります。YouTube は全27件に関連動画のリンクを設けました。確認画面の先は外部サイトです。保護者の方と一緒にご覧ください。
+2. 解説を読んだら、絵を大きくしたり、県名の横の「ちずで見る」で場所を確かめたりしてみましょう。「よみあげ」で解説を声で聞けます。
+3. [どうがシアター](https://ainiigata.github.io/sekai-isan-tanken/#theater)には全27件、各30秒の字幕付きオリジナルアニメがあります。種類や「まだ見ていない」作品で絞り込めます。YouTube は全27件に関連動画のリンクを設けました。確認画面の先は外部サイトです。保護者の方と一緒にご覧ください。
 4. 3択問題に正解すると、スタンプが1個もらえます。5問ずつのコースや絵当てにも挑戦できます。音楽と効果音は最初オフです。上のスピーカーで切り替えます。動画音声と読み上げは別に操作できます。
 
-ブラウザ内に、読んだ場所・ハート・スタンプ・視聴済みのアニメ・クリアした回数を保存します。会員登録は不要です。端末間の同期はありません。ブラウザの保存データが消えると記録もなくなります。読み上げの声や通信の有無は端末の音声合成機能によります。
+ブラウザ内に、読んだ場所・ハート・スタンプ・視聴済みのアニメ・クリアした回数を保存します。会員登録は不要です。端末間の同期はありません。ブラウザの保存データが消えると記録もなくなります。読み上げはあらかじめ用意した音声ファイルを再生します。聞きやすいよう図鑑の文章を一部言いかえています。
 
 ## 手元で動かす
 
@@ -25,6 +25,7 @@
 | `scripts/app.js` | 画面、移動、絞り込み、読み上げ、クイズ、記録 |
 | `scripts/map.js` と `styles/map.css` | 9エリアの地図と代表地点 |
 | `scripts/motion.js` と `scripts/sound.js` | 花びらや光、紙吹雪、6場面の音楽と10種類の効果音 |
+| `scripts/films.js` と `voices/` | 作品の一覧と図鑑の読み上げ音声 |
 | `movies/` | 動画、字幕、サムネイル。[再制作の手順と出典](movies/src/README.md) |
 | `styles/main.css` | 画面とアニメーション。端末の「視差効果を減らす」に対応 |
 | `check.cjs` | `node check.cjs` でデータ・画像・動画・地図の対応を検査 |
@@ -40,4 +41,4 @@
 - 地図は Natural Earth の [Admin 0](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) と [Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) を加工しました（[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/)）。
 - 書体は [Zen Maru Gothic](fonts/Maru-LICENSE.txt)、[Mochiy Pop One](fonts/Mochiy-LICENSE.txt) の文字を絞った版です。新しい漢字を追加する場合、収録されていない文字には端末の書体が使われます。
 - アイコンは [Lucide](scripts/icons-LICENSE.txt) とオリジナルの図案です。
-- 動画音声は [MMDAgent Project Team](https://www.mmdagent.jp/) の HTS Voice “Mei” を使用し、話速と音量を調整しました。© 2009–2013 Nagoya Institute of Technology, Department of Computer Science. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ・ [表示文](movies/src/MEI-LICENSE.txt)。
+- 動画のナレーションと図鑑の読み上げには [VOICEVOX Nemo](https://voicevox.hiroshiba.jp/nemo/)（女声6）を使用しました。[利用規約](https://voicevox.hiroshiba.jp/nemo/term/) に従い、音声を含む動画などを別の場所で使用する際にも「VOICEVOX Nemo」の表記を添えてください。

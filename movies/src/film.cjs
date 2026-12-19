@@ -2,6 +2,9 @@
 const { createCanvas, GlobalFonts, Path2D } = require('@napi-rs/canvas')
 const fs=require('node:fs'), path=require('node:path'), {spawn}=require('node:child_process'), {once}=require('node:events')
 const data = require('./scenes.json')
+const packs = ['nature','temples','history','industry']
+const cartoons = {}
+fs.mkdirSync(path.join(__dirname,'../study'),{recursive:true})
 process.chdir(path.resolve(__dirname,'..'))
 const font=process.env.JP_FONT||'/System/Library/Fonts/ヒラギノ丸ゴ ProN W4.ttc'
 if (!GlobalFonts.registerFromPath(font,'Maru')) throw Error('Set JP_FONT to an installed Japanese font file.')
@@ -48,7 +51,7 @@ function caption(name,i,t){
   let w=captions[i][0].length*61
   pathD('M'+(640-w/2)+' 669q380 7 '+w+' -4',null,yellow,20)
   text(captions[i][0],640,634,66,navy,1100,.056)
-  spark(85,635,21,t,coral);spark(1195,635,21,t,coral)
+  if(name!=='site7'){spark(85,635,21,t,coral);spark(1195,635,21,t,coral)}
  }else{
   captions[i][0].split('\n').forEach((s,k)=>text(s,640,602+k*62,49,navy,1200,.044))
  }
@@ -548,6 +551,18 @@ function filmYaku(i,t){
   badge('あぶら',469,176,(t-.94)*2)
  }
 }
+const palette = {c,W,H,PI,sin,cos,abs,max,min,navy,cream,yellow,pink,coral,ink,forest,clamp,ease,pop,rand,save,end,paint,box,oval,dot,pathD,line,grad,text,spark,badge,sky,ridge,pine,thicket,blossom,blossoms,birds,water}
+for (const pack of packs) {
+ const captions = path.join(__dirname, pack+'.json')
+ if(!fs.existsSync(captions)) continue
+ const set = require(captions)
+ if (!Object.keys(set).some(name=>process.argv.includes(name)) && !process.argv.includes('all') && !process.argv.includes(pack)) continue
+ const draw = require('./'+pack+'.cjs')(palette)
+ for (const [name,film] of Object.entries(set)) {
+   data[name]={...film,pack}
+   cartoons[name]=draw[name]
+ }
+}
 /* Scene dispatch, paper texture and video output. */
 const grain=createCanvas(W,H), gctx=grain.getContext('2d'), map=gctx.createImageData(W,H)
 for(let i=0;i<map.data.length;i+=4) {
@@ -560,12 +575,16 @@ function render(name,f){
  let t=f/FPS,i=Math.floor(t/5);t%=5
  c.lineCap=c.lineJoin='round'
  save()
+ if(name.startsWith('site')) {
+   if (!cartoons[name]) throw Error('Missing '+name)
+   cartoons[name](i,t)
+ }
  if(name==='fuji') filmFuji(i,t)
  if(name==='himeji') filmHimeji(i,t)
  if(name==='yakushima') filmYaku(i,t)
  end()
  caption(name,i,t)
- c.drawImage(grain,0,0)
+ if(!name.startsWith('site')) c.drawImage(grain,0,0)
  let w=i>0&&t<.25?1-ease(t*4):i<5&&t>4.75?ease((t-4.75)*4):0
  if(w>0){
   const x=t>4?(W+768)*(1-w)-384:(W+768)*w-384
@@ -575,14 +594,19 @@ function render(name,f){
  }
 }
 async function output(name){
- if(process.argv.includes('--preview')){
-  const sheet=createCanvas(1280,1080),p=sheet.getContext('2d')
+ if(process.argv.includes('--preview') || process.argv.includes('--poster')){
+  const poster = createCanvas(800,450)
+  render(name, 2*FPS+12)
+  poster.getContext('2d').drawImage(stage,0,0,800,450)
+  fs.writeFileSync(name+'.webp',poster.toBuffer('image/webp',85))
+  if(process.argv.includes('--poster'))return
+  const sheet=createCanvas(960,810),p=sheet.getContext('2d')
   for(let j=0;j<6;j++){
-   render(name,j*5*FPS+100);p.drawImage(stage,j%2*640,Math.floor(j/2)*360,640,360)
+   render(name,j*5*FPS+100);p.drawImage(stage,j%2*480,Math.floor(j/2)*270,480,270)
   }
-  fs.writeFileSync('study/'+name+'.jpg',sheet.toBuffer('image/jpeg',96));return
+  fs.writeFileSync('study/'+name+'.jpg',sheet.toBuffer('image/jpeg',88));return
  }
- const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-n','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-framerate',String(FPS),'-i','pipe:0','-i','study/'+name+'.wav','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-c:v','libx264','-threads','4','-preset','fast','-crf','23','-g','48','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','48000','-c:a','aac','-b:a','112k','-movflags','+faststart','-metadata','title='+data[name].captions[0][0],'-metadata','comment=Synthesized narration with HTS Voice "Mei", MMDAgent Project Team (https://www.mmdagent.jp/), Copyright 2009-2013 Nagoya Institute of Technology, Department of Computer Science. CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Speech rate and volume adjusted.',name+'.mp4'],{stdio:['pipe','inherit','inherit']})
+ const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-n','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-framerate',String(FPS),'-i','pipe:0','-i','study/'+name+'.wav','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-c:v','libx264','-threads','3','-preset','veryfast','-crf','22','-g','48','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','48000','-c:a','aac','-b:a','112k','-movflags','+faststart','-metadata','title='+data[name].captions[0][0],'-metadata','comment=VOICEVOX Nemo (https://voicevox.hiroshiba.jp/nemo/)',name+'.mp4'],{stdio:['pipe','inherit','inherit']})
  let done=once(ff,'exit')
  for(let f=0;f<30*FPS;f++){
   render(name,f)
@@ -592,5 +616,5 @@ async function output(name){
  if(code!==0)throw Error('FFmpeg '+code)
  console.log(name,'OK')
 }
-async function main(){for(const name of Object.keys(data)) if(process.argv.includes(name)||process.argv.includes('all'))await output(name)}
+async function main(){for(const name of Object.keys(data)) if(process.argv.includes(name)||process.argv.includes('all') || (data[name].pack && process.argv.includes(data[name].pack)))await output(name)}
 main().catch(e=>{console.error(e);process.exitCode=1})

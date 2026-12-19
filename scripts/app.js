@@ -10,11 +10,7 @@
     17, 2, 3, 8, 13, 6, 5, 26, 15, 10, 23, 1, 24, 9, 4, 7, 27, 18, 19, 11, 25,
     20, 12, 14, 16, 21, 22,
   ].map(byId);
-  const films = [
-    { id: 17, file: "fuji", title: "ふじさんは なぜ ぶんかいさん？" },
-    { id: 2, file: "himeji", title: "ひめじじょうは なぜ まっしろ？" },
-    { id: 3, file: "yakushima", title: "やくしまの すぎは なんさい？" },
-  ];
+  const films = window.FILMS;
   const filmFor = (id) => films.find((f) => f.id === Number(id));
   const pages = [
     ["home", "BookOpen", "ずかん", "#1388dc"],
@@ -284,12 +280,79 @@
     );
     focusPlace = 0;
   }
-  function theater() {
-    root.innerHTML = `<section class="wrap inner">${header("どうがシアター", "ポチと いっしょに 30びょうの たびに 出よう！", "Clapperboard", "tomato")}
- <div class="movie-grid">${films.map((f) => `<button class="movie" data-go="watch" data-id="${f.id}"><div class="preview"><img src="movies/${f.file}.webp" alt=""><span class="play">${icon("Play", 27, "white")}</span><small>0:30</small></div><h3>${f.title}</h3>${has("films", f.id) ? '<span class="watched">見たよ！</span>' : ""}</button>`).join("")}</div>
- <h2 class="subtitle">${icon("CirclePlay", 32)}YouTube で 見る</h2>
- <p>おうちの 人と いっしょに 見よう。どうがを えらぶと、かくにんの がめんが 出るよ。</p>
- <div class="youtube-list">${places.map((s) => `<button data-go="youtube" data-id="${s.id}"><img loading="lazy" src="${s.image}" alt=""><span>${title(s)}<small>${escaped(s.youtube.channel)}</small></span>${icon("ExternalLink", 20)}</button>`).join("")}</div></section>`;
+  function theater(action, key) {
+    // The current shelf stays selected when a dialog closes. A fresh visit starts at all films.
+    const previous = $(".film-hall", root)?.dataset;
+    const source = action === "film-source" ? key : previous?.source || "anime";
+    const local = source === "anime";
+    let filter = action === "film-filter" ? key : previous?.filter || "all";
+    if (!local && filter === "new") filter = "all";
+    const choices = [
+      ["all", "ぜんぶ", "Grid2x2"],
+      ["culture", "ぶんか", "Landmark"],
+      ["nature", "しぜん", "Leaf"],
+    ];
+    if (local) choices.push(["new", "まだ見てない", "Eye"]);
+    const shown = places.filter((s) =>
+      filter === "nature" ? s.nature :
+      filter === "culture" ? !s.nature :
+      filter === "new" ? !has("films", s.id) : true,
+    );
+    const count = record.films.length;
+    const types = [
+      ["anime", "30びょう アニメ", "Clapperboard", films.length],
+      ["youtube", "YouTube", "ExternalLink", places.length],
+    ];
+    const tabs = types.map(([value, label, symbol, total]) =>
+      `<button data-go="film-source" data-key="${value}" aria-pressed="${value === source}">
+        ${icon(symbol, 22)}${label}<b>${total}</b></button>`,
+    ).join("");
+    const pills = choices.map(([value, label, symbol]) =>
+      `<button data-go="film-filter" class="pill ${value}" data-key="${value}" aria-pressed="${value === filter}">
+        ${icon(symbol, 18)}${label}</button>`,
+    ).join("");
+    const cards = shown.map((s, i) => {
+      if (!local) return `<button data-go="youtube" data-id="${s.id}">
+        <img loading="lazy" src="${s.image}" alt="">
+        <span>${title(s)}<small>${escaped(s.youtube.channel)}</small></span>
+        ${icon("ExternalLink", 20)}</button>`;
+      const f = filmFor(s.id);
+      return `<article class="film-card">
+        <button class="movie" data-go="watch" data-id="${s.id}">
+          <span class="preview">
+            <img src="movies/${f.file}.webp" loading="${i < 6 ? "eager" : "lazy"}" alt="">
+            <span class="play">${icon("Play", 22, "white")}</span>
+            <small>0:30</small>
+          </span>
+          <span class="film-name ${s.nature ? "natural" : ""}">
+            ${icon(s.nature ? "Leaf" : "Landmark", 18)}${title(s)}
+            ${has("films", s.id) ? `<span class="watched">${icon("Check", 15)}見たよ</span>` : ""}
+          </span>
+          <h3>${escaped(f.title)}</h3>
+        </button>
+        ${heart(s)}
+      </article>`;
+    }).join("");
+    const help = local
+      ? "ポチと いっしょに 30びょうの たびに 出よう！"
+      : "おうちの 人と いっしょに 見よう。えらぶと かくにんの がめんが 出るよ。";
+    root.innerHTML = `<section class="wrap inner film-hall" data-filter="${filter}" data-source="${source}">
+      ${header("どうがシアター", help, "Clapperboard", "tomato")}
+      <div class="film-tabs" role="group" aria-label="どうがを えらぶ">${tabs}</div>
+      <div class="film-tools">
+        <div class="film-filters" role="group" aria-label="しゅるいを えらぶ">${pills}</div>
+        ${local ? `<div class="film-score">${icon("CircleCheck", 20)}見たアニメ
+          <b>${count} / ${films.length}</b>
+          <progress aria-label="さいごまで 見たアニメ" max="${films.length}" value="${count}"></progress>
+        </div>` : ""}
+      </div>
+      <p class="sr" aria-live="polite">${shown.length}ほんの どうが</p>
+      <div class="${local ? "movie-grid" : "youtube-list"}">${cards || `
+        <div class="empty">${mascot}<p>ぜんぶ 見たね！ おめでとう！</p>
+          <button data-go="film-filter" data-key="all" class="btn primary">${icon("RotateCw")}もう一ど えらぶ</button>
+        </div>`}</div>
+    </section>`;
+    if (action) $(`[data-go="${action}"][data-key="${key}"]`, root)?.focus({ preventScroll: true });
   }
 
   function notebook() {
@@ -354,8 +417,8 @@
       v.pause();
     }
     if (speaking) {
-      speaking.onend = speaking.onerror = null;
-      window.speechSynthesis?.cancel();
+      speaking.onended = speaking.onerror = null;
+      speaking.pause();
       speaking = null;
     }
     sound.duck(false);
@@ -428,13 +491,13 @@
  </div>
  </div>
  <div class="place-text">
- <div class="tools">${heart(s)}${window.speechSynthesis ? button("speak", "よみあげ", "Volume2", "soft", s.id) : ""}</div>
+ <div class="tools">${heart(s)}${button("speak", "よみあげ", "Volume2", "soft", s.id)}</div>
  <h3>${s.lead}</h3>
  <p class="story">${s.story}</p>
  <div class="tip">${icon("Lightbulb", 26)}<p>${s.hint}</p></div>
  ${back ? button("back", "クイズに もどる", "ArrowLeft", "sunny") : button("challenge", already ? "もう一ど クイズ" : "クイズに ちょうせん！", "CircleQuestionMark", "sunny", s.id)}
  <details><summary>もっと くわしく</summary>
- <p>${s.official}</p><p>${s.pref} ・ ${s.year}年</p>
+ <p>よみあげ　VOICEVOX Nemo（女声6）</p><p>${s.official}</p><p>${s.pref} ・ ${s.year}年</p>
  ${out(s.source, "しらべた しりょう")}</details>
  </div>
  </div>`,
@@ -442,63 +505,137 @@
     );
   }
   function speak(id, b) {
-    const s = byId(id);
-    const label = b.innerHTML;
+    const initialLabel = icon("Volume2") + "よみあげ";
     if (speaking) {
       stopMedia();
-      b.innerHTML = icon("Volume2") + "よみあげ";
+      b.innerHTML = initialLabel;
       return;
     }
-    const msg = new SpeechSynthesisUtterance(
-      [s.kana, s.where, s.lead, s.story, s.hint]
-        .join("。")
-        .replaceAll(" ", "")
-        .replaceAll("一ど", "いちど"),
-    );
-    speaking = msg;
-    msg.lang = "ja-JP";
-    msg.rate = 0.88;
-    const voice = speechSynthesis
-      .getVoices()
-      .find((v) => v.lang.startsWith("ja") && v.localService);
-    if (voice) msg.voice = voice;
+    // Use the same checked pronunciations on phones and computers.
+    const clip = new Audio("voices/" + id + ".m4a");
+    speaking = clip;
     sound.duck(true);
     b.innerHTML = icon("Pause") + "とめる";
-    const done = () => {
-      if (speaking !== msg) return;
-      sound.duck(false);
-      b.innerHTML = label;
+    const done = (failed = false) => {
+      if (speaking !== clip) return;
+      clip.onended = clip.onerror = null;
       speaking = null;
+      sound.duck(false);
+      b.innerHTML = failed ? icon("Volume2") + "もう一ど きく" : initialLabel;
     };
-    msg.onend = done;
-    msg.onerror = () => {
-      done();
-      b.textContent = "よみあげ できません";
-    };
-    speechSynthesis.speak(msg);
+    clip.onended = () => done();
+    clip.onerror = () => done(true);
+    clip.play().catch(() => done(true));
   }
-  function watch(id, back) {
+  // Keep the controls below the image. Even a paused frame should be readable.
+  function movieControls(video) {
+    const screen = video.parentElement;
+    const play = $(".play-toggle", screen);
+    const volume = $(".play-volume", screen);
+    const wide = $(".play-wide", screen);
+    const slider = $("input", screen);
+    const clock = $(".play-time", screen);
+    const stamp = (t) => "0:" + String(Math.floor(t)).padStart(2, "0");
+    const update = () => {
+      const t = video.currentTime;
+      slider.value = t;
+      slider.setAttribute("aria-valuetext", Math.floor(t) + "びょう");
+      clock.textContent = stamp(t) + " / 0:30";
+    };
+    const refresh = () => {
+      const stopped = video.paused || video.ended;
+      play.innerHTML = icon(stopped ? "Play" : "Pause", 21);
+      play.setAttribute("aria-label", video.ended ? "もう一ど 見る" : stopped ? "さいせい" : "とめる");
+      volume.innerHTML = icon(video.muted ? "VolumeX" : "Volume2", 21);
+      volume.setAttribute("aria-label", video.muted ? "音を 出す" : "音を けす");
+      wide.setAttribute("aria-label", document.fullscreenElement === screen || screen.classList.contains("expanded") ? "小さく する" : "大きく 見る");
+    };
+    for (const event of ["play", "pause", "ended", "volumechange"]) {
+      video.addEventListener(event, refresh);
+    }
+    video.ontimeupdate = update;
+    screen.addEventListener("fullscreenchange", refresh);
+    play.onclick = video.onclick = () => {
+      if (video.paused || video.ended) video.play().catch(refresh);
+      else video.pause();
+    };
+    slider.oninput = () => {
+      video.currentTime = Number(slider.value);
+      update();
+    };
+    volume.onclick = () => { video.muted = !video.muted; };
+    wide.onclick = async () => {
+      if (screen.classList.contains("expanded")) {
+        screen.classList.remove("expanded");
+      } else if (document.fullscreenElement === screen) {
+        await document.exitFullscreen();
+      } else {
+        try {
+          await screen.requestFullscreen();
+        } catch {
+          // In embedded browsers the platform may decline native full screen.
+          screen.classList.add("expanded");
+        }
+      }
+      refresh();
+    };
+    video.controls = false;
+    refresh();
+    update();
+  }
+  function watch(id, back, playNow = true) {
     const f = filmFor(id);
+    const site = byId(id);
+    const shelf = $$(".film-card [data-go=watch]", root).map((b) => Number(b.dataset.id));
+    const order = shelf.includes(id) && shelf.length > 1 ? shelf : films.map((film) => film.id);
+    const nextId = order[(order.indexOf(id) + 1) % order.length];
     sound.scene("theater");
     show(
       "movie",
       `<div class="cinema">
- <h2 id="panelTitle">${f.title}</h2>
- <video controls playsinline preload="metadata" poster="movies/${f.file}.webp" src="movies/${f.file}.mp4" aria-label="${f.title}">このブラウザでは さいせいできないよ。</video>
- <div class="movie-after">${button("site", "ずかんで よむ", "BookOpen", "outline", id)}${button("challenge", "クイズに ちょうせん", "CircleQuestionMark", "sunny", id)}</div>
+ <h2 id="panelTitle"><span>${title(site)}</span>${escaped(f.title)}</h2>
+ <div class="film-screen">
+ <video controls playsinline preload="metadata" poster="movies/${f.file}.webp" src="movies/${f.file}.mp4?v=2" aria-label="${escaped(f.title)}">このブラウザでは さいせいできないよ。</video>
+ <div class="play-strip" role="group" aria-label="アニメの そうさ">
+   <button class="play-toggle" aria-label="さいせい">${icon("Play",21)}</button>
+   <input type="range" min="0" max="30" step="0.1" value="0" aria-label="見る ところ">
+   <span class="play-time">0:00 / 0:30</span>
+   <button class="play-volume" aria-label="音を けす">${icon("Volume2",21)}</button>
+   <button class="play-wide" aria-label="大きく 見る">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+   </button>
+ </div>
+ </div>
+ <div class="film-details">
+   <small>声　VOICEVOX Nemo</small>
+   <span class="film-state" role="status">${has("films", id) ? "見たよ！" : ""}</span>
+   ${heart(site)}
+ </div>
+ <div class="movie-after">
+   ${button("site", "ずかんで よむ", "BookOpen", "outline", id)}
+   ${button("challenge", "クイズに ちょうせん", "CircleQuestionMark", "sunny", id)}
+   <button class="btn tomato-btn" data-go="film-next" data-id="${nextId}" aria-label="つぎの どうが　${byId(nextId).kana}">つぎの どうが${icon("ArrowRight", 21)}</button>
+ </div>
  </div>`,
       back,
     );
     const video = $("video", panel);
+    movieControls(video);
     video.onplay = () => sound.duck(true);
     video.onpause = () => sound.duck(false);
     video.onended = () => {
       earn("films", id);
       sound.duck(false);
+      $(".film-state", panel).textContent = "さいごまで 見たよ！";
       fx.burst($(".movie-after", panel), 14, "star");
     };
-    video.play().catch(() => {
+    video.onerror = () => {
+      if (!video.isConnected) return;
       sound.duck(false);
+      $(".film-state", panel).textContent = "どうがを よみこめなかったよ。";
+    };
+    if (playNow) video.play().catch(() => {
+      if (video.isConnected) sound.duck(false);
     });
   }
   function youtube(id, back) {
@@ -676,10 +813,10 @@
  <p>画像生成を使ったイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
- <p>YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。図鑑の読み上げにはブラウザの音声合成を使います。機種や設定により読み方が異なったり、音声が出なかったりすることがあります。</p>
+ <p>YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全27件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録はこのブラウザに保存します。端末間の同期はありません。</p>
  <h3>制作・クレジット</h3>
- <p>オリジナル音楽「ちいさな旅じたく」。動画の合成音声は HTS Voice “Mei” （話速・音量を調整）。${out("https://www.mmdagent.jp/", "MMDAgent Project Team")} © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. ${out("https://creativecommons.org/licenses/by/3.0/", "CC BY 3.0")}</p>
+ <p>オリジナル音楽「ちいさな旅じたく」。アニメのナレーションと図鑑の読み上げには ${out("https://voicevox.hiroshiba.jp/nemo/", "VOICEVOX Nemo")}（女声6）を使用しました。</p>
  <p>地図は ${out("https://www.naturalearthdata.com/", "Natural Earth")}、書体は Zen Maru Gothic と Mochiy Pop One、アイコンは Lucide を使用しました。</p>
  </div>`,
     );
@@ -798,6 +935,13 @@
         break;
       case "watch":
         watch(id, detailReturn(id));
+        break;
+      case "film-source":
+      case "film-filter":
+        theater(action, key);
+        break;
+      case "film-next":
+        watch(id, dialogBack, false);
         break;
       case "speak":
         speak(id, b);

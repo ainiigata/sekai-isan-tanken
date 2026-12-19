@@ -1,38 +1,92 @@
 # 30秒でわかる日本の世界遺産
 
-3本とも日本語の音声とひらがなの字幕を収録しました。各場面は5秒です。イラストと音楽はこのアプリ用に制作しました。絵は学習用に特徴を強調した図で、実際の地形や縮尺、建物の細部、版画の構図や年輪の数を忠実に再現したものではありません。
+全27本の学習アニメと、図鑑27件の読み上げを作り直すための資料です。完成版をアプリで見るだけなら、以下のインストールは不要です。
 
-## 内容の確認に使った資料
+動画は1本につき5秒の場面が6つあります。日本語ナレーション、ひらがな中心の字幕、オリジナル音楽を収録しています。地形や建物、動植物の大きさと動きは、子どもが違いを見つけやすいように図解しています。
 
-- **富士山**　[山梨県立富士山世界遺産センター](https://www.fujisan-whc.jp/about/feature.html)と[国際連合教育科学文化機関の世界遺産センター](https://whc.unesco.org/ja/list/1418)をもとに、山を神聖な場所と考えて登った人々と、葛飾北斎の版画が海外の画家に与えた影響を紹介しています。
-- **姫路城**　[姫路市の子ども向け解説](https://www.city.himeji.lg.jp/himejikids/0000007105.html)と[姫路市の資料](https://www.city.himeji.lg.jp/kanko/cmsfiles/contents/0000030/30274/chapter3.pdf)をもとに、白鷺城の呼び名、壁や屋根瓦の継ぎ目に使われる漆喰の防火機能を紹介しています。
-- **屋久島**　[環境省の世界自然遺産解説](https://www.env.go.jp/nature/isan/worldheritage/yakushima/uiversal/index.html)と[鹿児島県立博物館の自然だより](https://www.pref.kagoshima.jp/bc05/hakubutsukan/iimono/documents/105550_20231101104225-1.pdf)をもとに、年輪、樹脂と樹齢の関係を紹介しています。動画では樹脂を子どもに伝わる「あぶら」と表現しています。
+## クレジット
 
-## 音声のクレジット
+**動画のナレーション・図鑑の読み上げ　[VOICEVOX Nemo](https://voicevox.hiroshiba.jp/nemo/)**
 
-音声合成には [MMDAgent Project Team](https://www.mmdagent.jp/) が提供する HTS Voice “Mei” を使用しました。話速と音量を調整しています。
+公式サイトの「女性6」、[音声モデルの対応表](https://github.com/VOICEVOX/voicevox_vvm#nemo-トーク)で「女声6・ノーマル」と表記される声です。モデルは `n0.vvm`、スタイル番号は `10006` です。話速、抑揚、音量を調整しています。動画や音声を単体で紹介するときも、[公式の利用規約](https://voicevox.hiroshiba.jp/nemo/term/)に従い、説明欄などに **VOICEVOX Nemo** と明記してください。
 
-Copyright © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). 音声モデルに付属する表示文は [MEI-LICENSE.txt](MEI-LICENSE.txt) です。動画を紹介するときはこのクレジットも添えてください。
+## 変更するファイル
 
-## 手元で作り直す
+| 台本 | 動画の識別名 | 描画 |
+| --- | --- | --- |
+| [scenes.json](scenes.json) | `fuji` 富士山、`himeji` 姫路城、`yakushima` 屋久島 | [film.cjs](film.cjs) |
+| [nature.json](nature.json) | `site4`、`site13`、`site15`、`site24`、`site6`、`site8` | [nature.cjs](nature.cjs) |
+| [temples.json](temples.json) | `site1`、`site5`、`site9`、`site10`、`site11`、`site16` | [temples.cjs](temples.cjs) |
+| [history.json](history.json) | `site12`、`site21`、`site22`、`site23`、`site25`、`site27` | [history.cjs](history.cjs) |
+| [industry.json](industry.json) | `site26`、`site14`、`site18`、`site20`、`site19`、`site7` | [industry.cjs](industry.cjs) が [mines.cjs](mines.cjs)、[craft.cjs](craft.cjs)、[peace.cjs](peace.cjs) を読み込みます |
 
-再生には準備は不要です。映像を変更したい場合だけ、下の手順で再生成できます。
+- 数字は[文化庁の日本の世界遺産一覧](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)の番号です。2番は `himeji`、3番は `yakushima`、17番は `fuji` です。
+- 各台本の `place` が左上の地名、`captions` の各組が「表示字幕」「読み上げ文」の順です。先頭の問いは1行、残りの字幕は `\n` で2行に分けます。地名と数字の読みは、読み上げ文だけをカタカナにして調整できます。
+- [film.cjs](film.cjs) は共通の作画・字幕・動画の書き出し、[sound.py](sound.py) は音声合成・音楽・字幕ファイルを担当します。[guide.json](guide.json) は図鑑の読み上げ専用で、全件を数字の番号で指定します。
 
-1. 新しい空の作業フォルダを作り、その中にこのフォルダを `src` という名前でコピーします。以下は作業フォルダを起点に実行します。動画と同名のファイルがある場合、書き出しは停止します。
-2. FFmpeg（libx264、AACが有効なもの）、Python 3.12、Node.js 24 を用意します。macOS ではヒラギノ丸ゴを使用します。ほかの環境では手元にある日本語フォントの絶対パスを環境変数 `JP_FONT` に指定してください。
-3. `src/scenes.json` の各組の先頭は表示字幕、後ろは読み上げ用の文です。描画は `src/film.cjs`、音楽とナレーションは `src/sound.py` で変更できます。以下は macOS または Linux 向けの例です。
+## 再制作の準備
+
+完成版のファイルを保つため、空の作業フォルダに `movies/src/` の構成でこのフォルダをコピーします。以降は新しい作業フォルダの直下から実行してください。動画やサムネイルを作り直すたびに別の作業フォルダを使うと、旧版と比較できます。
+
+制作時の環境は Apple シリコン搭載の Mac、Python 3.12、Node.js 24、FFmpeg です。FFmpeg は `libx264`、`aac`、`loudnorm` を利用します。字幕用フォントは macOS のヒラギノ丸ゴです。ほかのフォントを使うときは、日本語フォントファイルの絶対パスを環境変数 `JP_FONT` に設定します。
+
+### 1. 映像とプレビュー
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install 'pyopenjtalk-plus==0.4.1.post11' 'numpy==2.5.5'
 npm install --no-save @napi-rs/canvas@0.1.100
-.venv/bin/python src/sound.py
-node src/film.cjs all --preview
-node src/film.cjs all
+node movies/src/film.cjs all --preview
 ```
 
-最初の依存ライブラリ取得後、音声合成と映像生成は手元だけで実行できます。字幕ファイル（SRT）と動画ファイル（MP4）は作業フォルダ、音声と確認用の画像は `study` に出力します。特定の1本だけを描画するには `all` を `fuji`、`himeji`、`yakushima` のいずれかに置き換えます。動画は1280 × 720、毎秒24コマ、H.264、AAC、30秒です。サムネイルが必要な場合は次の例で書き出せます。
+音声モデルの準備前でも実行できます。`movies/` にサムネイル（WebP、800 × 450）、`movies/study/` に各動画の6場面を並べた確認画像（JPEG）を出力します。`--poster` ではサムネイルだけを作れます。
+
+### 2. 音声合成
+
+以下の3点を公式配布元から取得し、作業フォルダの直下に置きます。配布条件は各リンク先で確認してください。モデル本体や実行ライブラリはアプリの再生に使いません。
+
+1. [VOICEVOX CORE 0.17.1](https://github.com/VOICEVOX/voicevox_core/releases/tag/0.17.1) の Python 用パッケージ `voicevox_core-0.17.1-cp310-abi3-macosx_11_0_arm64.whl`
+2. [VOICEVOX 用 ONNX Runtime 1.17.3](https://github.com/VOICEVOX/onnxruntime-builder/releases/tag/voicevox_onnxruntime-1.17.3) の `voicevox_onnxruntime-osx-arm64-1.17.3.tgz`
+3. [VOICEVOX Nemo 音声モデル n0.vvm](https://github.com/VOICEVOX/voicevox_vvm/blob/main/vvms/n0.vvm) のバイナリ。制作時のモデルは 75,175,864 バイトで、SHA-256 は `f9793559a0ecad1622c15e68674860d7d00ce2736cf02b3f46b083e989c74ec7` です。
+
+次の例は Apple シリコン向けです。別の環境では、OSとプロセッサーに合ったパッケージを選び、ライブラリのパスを変更します。Open JTalk の辞書は [pyopenjtalk-plus 0.4.1.post11](https://pypi.org/project/pyopenjtalk-plus/0.4.1.post11/) に同梱されたものを使用します。
 
 ```sh
-ffmpeg -ss 1.8 -i fuji.mp4 -vf scale=960:540 -frames:v 1 -c:v libwebp -q:v 84 -n fuji.webp
+python3.12 -m venv .venv
+.venv/bin/python -m pip install 'pyopenjtalk-plus==0.4.1.post11' 'numpy==2.5.5' ./voicevox_core-0.17.1-cp310-abi3-macosx_11_0_arm64.whl
+tar -xzf voicevox_onnxruntime-osx-arm64-1.17.3.tgz
+export VV_RUNTIME="$PWD/voicevox_onnxruntime-osx-arm64-1.17.3/lib/libvoicevox_onnxruntime.1.17.3.dylib"
+export VV_MODEL="$PWD/n0.vvm"
+export VV_DICT="$(.venv/bin/python -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("pyopenjtalk").origin).parent / "dictionary")')"
+test -f "$VV_RUNTIME" && test -f "$VV_MODEL" && test -f "$VV_DICT/sys.dic" && echo "音声合成の準備ができました"
 ```
+
+新しいターミナルで再開するときは、同じ作業フォルダに移動し、上の `export` 3行を再実行します。
+
+### 3. 全27本と図鑑の読み上げを作る
+
+```sh
+.venv/bin/python movies/src/sound.py all guide
+node movies/src/film.cjs all
+```
+
+最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/27.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
+
+次のコマンドで字幕を映像に焼き込み、音声付きの `movies/*.mp4` を作ります。動画は各30秒、1280 × 720、毎秒24コマ、映像 H.264、音声 AAC です。同名の MP4 があると書き出しは停止し、作成済みの図鑑音声はスキップされます。WAV、SRT、WebP、確認画像は再実行時に上書きされます。
+
+**1本だけ作る場合**は、全件のコマンドの代わりに次のように指定します。例は佐渡島の金山です。
+
+```sh
+.venv/bin/python movies/src/sound.py site26
+node movies/src/film.cjs site26 --preview
+node movies/src/film.cjs site26
+ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact movies/site26.mp4
+```
+
+## 主な参考資料
+
+全件の登録名と所在地は[文化庁の一覧と各資産の解説](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)で確認できます。動画では次の資料も参考にしました。
+
+- **自然と生き物**　環境省の[白神山地](https://www.env.go.jp/nature/isan/worldheritage/shirakami/uiversal/index.html)、[知床](https://www.env.go.jp/nature/isan/worldheritage/shiretoko/uiversal/index.html)、[小笠原諸島](https://www.env.go.jp/nature/isan/worldheritage/ogasawara/uiversal/index.html)、[屋久島](https://www.env.go.jp/nature/isan/worldheritage/yakushima/uiversal/index.html)、[奄美・沖縄](https://www.env.go.jp/nature/isan/worldheritage/amami/uiversal/index.html)、[鹿児島県立博物館の屋久杉資料](https://www.pref.kagoshima.jp/bc05/hakubutsukan/iimono/documents/105550_20231101104225-1.pdf)
+- **富士山とお城**　[山梨県立富士山世界遺産センター](https://www.fujisan-whc.jp/about/feature.html)、[姫路市の白漆喰に関する資料](https://www.city.himeji.lg.jp/kanko/cmsfiles/contents/0000030/30274/chapter3.pdf#page=11)、[首里城公園の龍頭棟飾](https://oki-park.jp/shurijo/about/3798/3834)
+- **寺社と庭**　[法隆寺の五重塔](https://www.horyuji.or.jp/garan/gojyunoto/)、[金閣寺の境内](https://www.shokoku-ji.jp/kinkakuji/guide/)、[東大寺の大仏の寸法](https://www.todaiji.or.jp/information/daibutsuden/)、[毛越寺の浄土庭園](https://motsuji.or.jp/keidai/index.html)
+- **暮らしと歴史**　[三内丸山遺跡](https://sannaimaruyama.pref.aomori.jp/about/iseki/)、[飛鳥・藤原の宮都と石舞台古墳](https://asuka-fujiwara.jp/asuka-fujiwara/property/)、[広島市の原爆ドーム解説](https://www.city.hiroshima.lg.jp/atomicbomb-peace/1036664/1021115/1015065.html)
+- **産業と建築**　[新潟県の佐渡島の金山](https://www.pref.niigata.lg.jp/site/sado-goldmine-kids/sg-031.html)、[長崎市の端島炭坑](https://www.city.nagasaki.lg.jp/page/3927.html)、[群馬県の富岡製糸場](https://worldheritage.pref.gunma.jp/tomikinu/index.php/kids-tomiokasilkmill/)、[国立西洋美術館の本館解説](https://www.nmwa.go.jp/jp/about/pdf/Brochure_jp_d.pdf)
