@@ -66,10 +66,11 @@
   const icon = (name, size = 22, fill = "none") =>
     `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${window.ICONS[name]}</svg>`;
   const ruby = (s, y) => `<ruby>${s}<rt>${y}</rt></ruby>`;
-  const title = (s) => s.country
+  const title = (s) => s.country && !/[一-龥]/.test(s.name)
     ? '<span class="abroad-name">' + s.name.replaceAll("・", "・<wbr>") + "</span>"
     : ruby(s.name, s.kana);
-  const siteBadge = (s) =>
+  const siteBadge = (s) => s.mixed
+    ? `<span class="type mixed">${icon("Earth",15)}複合遺産</span>` :
     `<span class="type ${s.nature ? "green" : "coral"}">${icon(s.nature ? "Leaf" : "Landmark", 15)}${s.nature ? "自然遺産" : "文化遺産"}</span>`;
   const button = (action, text, symbol, cls = "primary", id = "") =>
     `<button class="btn ${cls}" data-go="${action}" data-id="${id}">${symbol ? icon(symbol) : ""}${text}</button>`;
@@ -235,8 +236,8 @@
       const match =
         category === "all" ||
         (category === "world" && s.country) ||
-        (category === "nature" && s.nature) ||
-        (category === "culture" && !s.nature) ||
+        (category === "nature" && (s.nature || s.mixed)) ||
+        (category === "culture" && (!s.nature || s.mixed)) ||
         (category === "heart" && has("hearts", s.id));
       return (
         match &&
@@ -315,8 +316,8 @@
     if (local) choices.push(["new", "まだ見てない", "Eye"]);
     const shown = places.filter((s) =>
       filter === "world" ? s.country :
-      filter === "nature" ? s.nature :
-      filter === "culture" ? !s.nature :
+      filter === "nature" ? (s.nature || s.mixed) :
+      filter === "culture" ? (!s.nature || s.mixed) :
       filter === "new" ? !has("films", s.id) : true,
     );
     const count = record.films.length;
@@ -346,7 +347,7 @@
             <small>0:30</small>
           </span>
           <span class="film-name ${s.nature ? "natural" : ""}">
-            ${icon(s.nature ? "Leaf" : "Landmark", 18)}${title(s)}
+            ${icon(s.mixed ? "Earth" : s.nature ? "Leaf" : "Landmark", 18)}${title(s)}
             ${has("films", s.id) ? `<span class="watched">${icon("Check", 15)}見たよ</span>` : ""}
           </span>
           <h3>${escaped(f.title)}</h3>
@@ -386,7 +387,8 @@
       [10, "たんけんたいちょう"],
       [20, "たんけんはかせ"],
       [27, "世界遺産マスター"],
-      [places.length, "せかいの たんけん王"],
+      [30, "せかいの たんけん王"],
+      [places.length, "せかいの たんけん大王"],
     ];
     const rank = ranks.filter(([limit]) => n >= limit).pop()[1],
       next = ranks.find(([limit]) => n < limit);
@@ -620,7 +622,7 @@
       `<div class="cinema">
  <h2 id="panelTitle"><span>${title(site)}</span>${escaped(f.title)}</h2>
  <div class="film-screen">
- <video controls playsinline preload="metadata" poster="movies/${f.file}.webp" src="movies/${f.file}.mp4?v=2" aria-label="${escaped(f.title)}">このブラウザでは さいせいできないよ。</video>
+ <video controls playsinline preload="metadata" poster="movies/${f.file}.webp" src="movies/${f.file}.mp4?v=4" aria-label="${escaped(f.title)}">このブラウザでは さいせいできないよ。</video>
  <div class="play-strip" role="group" aria-label="アニメの そうさ">
    <button class="play-toggle" aria-label="さいせい">${icon("Play",21)}</button>
    <input type="range" min="0" max="30" step="0.1" value="0" aria-label="見る ところ">
@@ -712,7 +714,7 @@
       ? [byId(id)]
       : shuffle(
           places.filter((s) =>
-            key === "world" ? s.country : key === "nature" ? s.nature : key === "culture" ? !s.nature : true,
+            key === "world" ? s.country : key === "nature" ? (s.nature || s.mixed) : key === "culture" ? (!s.nature || s.mixed) : true,
           ),
         )
           .sort(
@@ -825,6 +827,7 @@
  <div class="two-types">
  <div>${siteBadge({ nature: false })}<h3>ぶんかいさん</h3><p>人が つくった おしろや おてら、くらしの あと など。日本には 22けん！</p></div>
  <div>${siteBadge({ nature: true })}<h3>しぜんいさん</h3><p>めずらしい 生きものが すむ 森や しま など。日本には 5けん！</p></div></div>
+ <p class="about-mixed">${siteBadge({mixed:true})} ぶんか と しぜん、りょうほうが すごい ばしょを「ふくごういさん」と いうよ。ペルーの マチュ・ピチュを 見てみよう！</p>
  ${button("random", "一つ 見てみよう！", "Compass", "sunny")}</div>`,
     );
   }
@@ -835,7 +838,7 @@
  <h2 id="panelTitle">おうちの方へ</h2>
  <p>絵を見て「どこが気になる？」と聞いてみてください。図鑑を読み、実景と比べ、クイズで確かめる遊び方がおすすめです。</p>
  <h3>掲載内容</h3>
- <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュは複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
  <p>画像生成を使ったイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>

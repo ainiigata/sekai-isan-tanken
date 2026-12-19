@@ -2,7 +2,7 @@
 const { createCanvas, GlobalFonts, Path2D } = require('@napi-rs/canvas')
 const fs=require('node:fs'), path=require('node:path'), {spawn}=require('node:child_process'), {once}=require('node:events')
 const data = require('./scenes.json')
-const packs = ['nature','temples','history','industry','giza','mont','reef']
+const packs = ['nature','temples','history','industry','giza','mont','reef','wonders','palaces','wild','venice']
 const cartoons = {}
 fs.mkdirSync(path.join(__dirname,'../study'),{recursive:true})
 process.chdir(path.resolve(__dirname,'..'))

@@ -17,12 +17,22 @@ const japanOrder = [
 ];
 const ascending = (values) => [...values].sort((a, b) => a - b);
 const japanIds = ascending(japanOrder);
-// Regression checks for the first three world pins, including swapped coordinates.
+// Regression checks for the international pins, including swapped coordinates.
 // Further sites automatically get the country, pin, order and full asset checks.
 const worldExamples = new Map([
   [28, { country: "EG", nature: false, year: 1979, lon: 31.13, lat: 29.98, radius: 0.15 }],
   [29, { country: "FR", nature: false, year: 1979, lon: -1.51, lat: 48.64, radius: 0.15 }],
   [30, { country: "AU", nature: true, year: 1981, lon: 146.8, lat: -18.3, radius: 6 }],
+  [31, { country: "CN", nature: false, year: 1987, lon: 116.01, lat: 40.35, radius: 0.15 }],
+  [32, { country: "PE", nature: false, year: 1983, lon: -72.53, lat: -13.18, radius: 0.15 }],
+  [33, { country: "US", nature: false, year: 1984, lon: -74.04, lat: 40.69, radius: 0.15 }],
+  [34, { country: "IN", nature: false, year: 1983, lon: 78.04, lat: 27.18, radius: 0.15 }],
+  [35, { country: "KH", nature: false, year: 1992, lon: 103.87, lat: 13.41, radius: 0.15 }],
+  [36, { country: "JO", nature: false, year: 1985, lon: 35.45, lat: 30.32, radius: 0.15 }],
+  [37, { country: "TZ", nature: true, year: 1981, lon: 34.57, lat: -2.33, radius: 0.15 }],
+  [38, { country: "AR", nature: true, year: 1984, lon: -54.44, lat: -25.70, radius: 0.15 }],
+  [39, { country: "EC", nature: true, year: 1978, lon: -90.50, lat: -0.69, radius: 0.15 }],
+  [40, { country: "IT", nature: false, year: 1987, lon: 12.34, lat: 45.44, radius: 0.15 }],
 ]);
 
 function check(label, run) {
@@ -220,6 +230,7 @@ for (const id of worldIds) {
       "Expected numeric [longitude, latitude]");
     const [lon, lat] = site.pin;
     assert.ok(Math.abs(lon) <= 180 && Math.abs(lat) <= 90, "Coordinate out of range");
+    if (id === 32) assert.equal(site.mixed, true, "Machu Picchu is mixed heritage");
     const expected = worldExamples.get(id);
     if (!expected) return;
     for (const field of ["country", "year", "nature"]) assert.equal(site[field], expected[field], field);
