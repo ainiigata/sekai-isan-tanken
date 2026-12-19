@@ -2,7 +2,7 @@
 const { createCanvas, GlobalFonts, Path2D } = require('@napi-rs/canvas')
 const fs=require('node:fs'), path=require('node:path'), {spawn}=require('node:child_process'), {once}=require('node:events')
 const data = require('./scenes.json')
-const packs = ['nature','temples','history','industry','giza','mont','reef','wonders','palaces','wild','venice']
+const packs = ['nature','temples','history','industry','giza','mont','reef','wonders','palaces','wild','venice','expedition']
 const cartoons = {}
 fs.mkdirSync(path.join(__dirname,'../study'),{recursive:true})
 process.chdir(path.resolve(__dirname,'..'))
@@ -41,7 +41,7 @@ function badge(s,x,y,p,fill=yellow,size=44){
 }
 function caption(name,i,t){
  let {place,captions}=data[name]
- save(32,27)
+ save(name==="site64"&&(i===2||i===3)?1020:32,27)
  let w=place.length*27+78
  box(0,0,w,54,'#173753ef',27)
  dot(29,24,12,yellow);pathD('M18 28L29 43L40 28Z',yellow);dot(29,24,5,navy)
@@ -583,7 +583,7 @@ function render(name,f){
  if(name==='himeji') filmHimeji(i,t)
  if(name==='yakushima') filmYaku(i,t)
  end()
- caption(name,i,t)
+ if(!process.argv.includes('--gallery'))caption(name,i,t)
  if(!name.startsWith('site')) c.drawImage(grain,0,0)
  let w=i>0&&t<.25?1-ease(t*4):i<5&&t>4.75?ease((t-4.75)*4):0
  if(w>0){
@@ -594,6 +594,13 @@ function render(name,f){
  }
 }
 async function output(name){
+ if (process.argv.includes('--gallery')) {
+   const art=createCanvas(1100,470);
+   render(name,60);
+   art.getContext('2d').drawImage(stage,0,0,1280,547,0,0,1100,470)
+   fs.writeFileSync('../images/'+name.slice(4)+'.webp',art.toBuffer('image/webp',89))
+   return
+ }
  if(process.argv.includes('--preview') || process.argv.includes('--poster')){
   const poster = createCanvas(800,450)
   render(name, 2*FPS+12)

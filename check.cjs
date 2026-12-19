@@ -221,6 +221,31 @@ check("Japan map", () => {
       lon >= 122 && lon <= 154 && lat >= 20 && lat <= 46, "Pin " + id);
   }
 });
+check("World regions and label positions", () => {
+  // Region records are a literal array with two-letter country keys.
+  const source = text("scripts/world.js").replace(/\b([A-Z]{2}):\s*\[/g, '"$1":[')
+    .replace(/,\s*}/g, "}");
+  const regions = dataArray(source, "areas");
+  const overview = dataArray(source, "overview");
+  assert.equal(regions.length, overview.length);
+  const countries = sites.filter(s => s.country);
+  const codes = regions.flatMap(([, , , labels]) => Object.keys(labels));
+  assert.deepEqual(codes.sort(), ["JP", ...countries.map(s => s.country)].sort());
+  for (const [i, [, , [west,north,width,height], labels]] of regions.entries()) {
+    const pins = i ? Object.values(labels) : overview.slice(1);
+    for (const [index, [x,y]] of pins.entries()) {
+      assert.ok(x > 0 && x < 100 && y > 0 && y < 100, "Label outside region " + i);
+      for (const [u,v] of pins.slice(index+1)) {
+        const dx = Math.abs(x-u), dy = Math.abs(y-v);
+        assert.ok(dx >= (i ? 12 : 32) || dy >= (i ? 18 : 23), "Crowded map " + i);
+      }
+    }
+    for (const {country, pin:[lon,lat]} of countries) {
+      if (i && !labels[country]) continue;
+      assert.ok(lon >= west && lon <= west+width && lat <= north && lat >= north-height, country);
+    }
+  }
+});
 for (const id of worldIds) {
   check("World pin " + id, () => {
     const site = sites.find((s) => s.id === id);
@@ -294,6 +319,8 @@ const studyBook = window.makeStudyBook({
 });
 check("study registry", () => {
   assert.deepEqual(Object.keys(studies).map(Number), ids);
+  assert.equal(new Set(sites.filter((s) => s.country).map((s) => s.country)).size, worldIds.length);
+  assert.equal(Object.values(studies).filter((s) => s.area).length, 64);
   assert.equal(photos.length, fs.readdirSync(path.join(__dirname, "photos")).length);
   assert.equal(photos.length, (credits.match(/<article id=/g) || []).length);
 });
@@ -303,7 +330,7 @@ for (const site of sites) check("study " + site.id, () => {
   assert.ok(d.stats.length >= 3 && d.lessons.length >= 2);
   assert.ok([d.compare, d.tryIt, ...d.stats.flat(), ...d.lessons.flat()].every(nonempty));
   assert.ok(d.sources.length && d.sources.every(([name,url]) => name && url.startsWith("https://")));
-  if (site.id === 34) assert.ok(!d.area);
+  if ([34,41,45,47,62,67].includes(site.id)) assert.ok(!d.area);
   else {
     assert.ok(d.area.ha > 0 && d.area.label);
     assert.match(d.area.url, /^https:\/\/whc\.unesco\.org\/en\/list\/\d+\/?$/);
@@ -321,7 +348,7 @@ for (const site of sites) check("study " + site.id, () => {
   assert.ok(htmlOut.includes(d.photos[0].file));
   assert.ok(!/undefined|NaN|\([ぁ-ゖァ-ヶー]+\)/u.test(htmlOut), "Incomplete text or ruby");
   assert.equal((htmlOut.match(/<dd>/g) || []).length, d.stats.length);
-  assert.equal((htmlOut.match(/<option /g) || []).length, d.area ? ids.length - 2 : 0);
+  assert.equal((htmlOut.match(/<option /g) || []).length, d.area ? Object.values(studies).filter((d) => d.area).length - 1 : 0);
 });
 if (!failures.length) console.log("OK:", ids.length, "study pages,", photos.length, "credited photos, area comparisons and sources.");
 

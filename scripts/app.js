@@ -7,8 +7,21 @@
     panel = $("#panel");
   const byId = (id) => all.find((s) => s.id === Number(id));
   const films = window.FILMS;
+  // A missing or stale catalogue must not leave a blank page on a slow connection.
+  if (!all || !films || !fx || !sound || !window.ICONS || !window.makeStudyBook ||
+      !window.mountAtlas || !window.showWorld || all.length !== films.length ||
+      films.some(({id}) => !byId(id) || !window.STUDY?.[id]?.photos?.length)) {
+    root.innerHTML = `<section class="wrap inner" role="alert">
+      <h1>ずかんが ひらけなかったよ</h1>
+      <p>インターネットを たしかめてから、もう一ど おしてね。</p>
+      <button class="btn sunny" type="button">もう一ど よみこむ</button>
+    </section>`;
+    root.querySelector("button").addEventListener("click", () => location.reload());
+    return;
+  }
   const places = films.map(({ id }) => byId(id));
   const abroad = places.filter((s) => s.country);
+  const newSite = (s) => s.id >= 41 && s.id <= 70;
   const japan = places.filter((s) => !s.country);
   const countryCount = new Set(abroad.map((s) => s.country)).size;
   const travelCount = Math.min(5, abroad.length);
@@ -199,6 +212,10 @@
    <h2 class="book-title"><span class="book-ico">${icon("BookOpen", 34, "#54bafd")}</span>${ruby("世界遺産", "せかいいさん")}ずかん</h2>
    <div class="filters" aria-label="しゅるいを えらぶ"></div>
   </div>
+  <div class="expedition-filters" aria-label="たびさきを えらぶ">
+    <button data-go="filter" data-key="new">${icon("Sparkles",18)}こんどの 30けん</button>
+    <button data-go="filter" data-key="japan">${icon("Map",18)}日本の 27けん</button>
+  </div>
   <div class="searchbox" hidden>
    <label>${icon("Search")}<input type="search" maxlength="40" aria-label="なまえや ばしょを いれてね" placeholder="なまえや ばしょを いれてね" value="${escaped(query)}"></label>
    <button data-go="clear">とじる ${icon("X", 18)}</button>
@@ -216,6 +233,7 @@
     list();
   }
   function filters() {
+    $$(".expedition-filters button",root).forEach((b)=>b.setAttribute("aria-pressed", String(b.dataset.key===category)));
     const choices = [
       ["all", "すべて", "Grid2x2"],
       ["world", "がいこく", "Earth"],
@@ -245,6 +263,8 @@
     const filtered = places.filter((s) => {
       const match =
         category === "all" ||
+        (category === "new" && newSite(s)) ||
+        (category === "japan" && !s.country) ||
         (category === "world" && s.country) ||
         (category === "nature" && (s.nature || s.mixed)) ||
         (category === "culture" && (!s.nature || s.mixed)) ||
@@ -898,13 +918,13 @@
  <h2 id="panelTitle">おうちの方へ</h2>
  <p>写真を見て「どこが気になる？」と聞いてみてください。「もっと くわしく」で大きさを比べ、クイズで確かめる遊び方がおすすめです。</p>
  <h3>掲載内容</h3>
- <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュは複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキアは複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
  <h3>実写写真と広さの比較</h3>
- <p>世界遺産にゆかりのある実写写真を66点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。タージ・マハルは庭園の概数のみを紹介し、比較から外しました。</p>
- <p>画像生成を使ったイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
+ <p>世界遺産にゆかりのある実写写真を126点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。登録面積が確認できた64件を比較できます。タージ・マハルは庭園の概数を紹介し、水原華城やシギリヤなどとともに比較から外しました。</p>
+ <p>画像生成やプログラムによるイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
- <p>YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
+ <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録はこのブラウザに保存します。端末間の同期はありません。</p>
  <h3>制作・クレジット</h3>
  <p>オリジナル音楽「ちいさな旅じたく」。アニメのナレーションと図鑑の読み上げには ${out("https://voicevox.hiroshiba.jp/nemo/", "VOICEVOX Nemo")}（女声6）を使用しました。</p>
@@ -989,7 +1009,7 @@
         category = key;
         filters();
         list();
-        $(`.filters [data-key="${key}"]`).focus({ preventScroll: true });
+        (b.isConnected ? b : $(".filters [aria-pressed=true]"))?.focus({ preventScroll: true });
         break;
       case "search":
         setSearch($(".searchbox").hidden);

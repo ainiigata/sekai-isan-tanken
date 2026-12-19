@@ -1,6 +1,6 @@
 # 30秒でわかる世界遺産
 
-日本27件と海外13件、計40本の学習アニメと、図鑑40件の読み上げを作り直すための資料です。海外編第2弾では、31〜40番の10本を追加しました。[完成版](../../README.md)で視聴するだけなら、以下のインストールは不要です。
+日本27件と海外43件、計70本の学習アニメと、図鑑70件の読み上げを作り直すための資料です。海外編第3弾では、41〜70番の30本を追加しました。新しい台本と作画は expedition.json と expedition.cjs です。新作だけを出力するには sound.py で guide expedition を指定し、film.cjs に expedition --preview、expedition --gallery、expedition の順で指定します。[完成版](../../README.md)で視聴するだけなら、以下のインストールは不要です。
 
 動画は1本につき5秒の場面が6つあります。日本語ナレーション、ひらがな中心の字幕、オリジナル音楽を収録しています。地形や建物、動植物の大きさと動きは、子どもが違いを見つけやすいように図解しています。
 
@@ -26,12 +26,13 @@
 | [palaces.json](palaces.json) | `site34` タージ・マハル、`site35` アンコール・ワット、`site36` ペトラ | [palaces.cjs](palaces.cjs) |
 | [wild.json](wild.json) | `site37` セレンゲティ国立公園、`site38` イグアスの滝、`site39` ガラパゴス諸島 | [wild.cjs](wild.cjs) |
 | [venice.json](venice.json) | `site40` ベネチア | [venice.cjs](venice.cjs) |
+| [expedition.json](expedition.json) | `site41` 〜 `site70` 海外編第3弾 | [expedition.cjs](expedition.cjs) |
 
 - 海外の28番以降はこの図鑑の通し番号です。日本編の1〜27番は[文化庁の日本の世界遺産一覧](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)の番号です。2番は `himeji`、3番は `yakushima`、17番は `fuji` です。
 - 各台本の `place` が左上の地名、`captions` の各組が「表示字幕」「読み上げ文」の順です。先頭の問いは1行、残りの字幕は `\n` で2行に分けます。地名と数字の読みは、読み上げ文だけをカタカナにして調整できます。
 - [film.cjs](film.cjs) は共通の作画・字幕・動画の書き出し、[sound.py](sound.py) は音声合成・音楽・字幕ファイルを担当します。[guide.json](guide.json) は図鑑の読み上げ専用で、全件を数字の番号で指定します。
 - 台本と描画を新しい組で追加する場合は、同名の `.json` と `.cjs` を用意し、拡張子を除いた名前を `film.cjs` の `packs` と `sound.py` の `for pack in` のリストに追加します。既存の組に作品を足す場合は、その組の台本と描画の両方に同じ識別名を加えます。
-- [作品一覧](../../scripts/films.js)の `file` は動画の識別名、`title` は最初の問いとそろえます。海外編の地図に出る番号は表示順で決まります。制作には[図鑑データ](../../scripts/places.js)の `id` を使います。たとえば地図の1番は万里の長城で、制作上は `site31` です。地図の `areas` と `overview` への追加方法は[図鑑の手順](../../README.md#海外の世界遺産を追加するとき)にあります。
+- [作品一覧](../../scripts/films.js)の `file` は動画の識別名、`title` は最初の問いとそろえます。制作には[図鑑データ](../../scripts/places.js)の `id` を使います。地図の1番は万里の長城で、制作上は `site31` です。地図の番号と登録方法は[図鑑の手順](../../README.md#海外の世界遺産を追加するとき)にあります。
 
 ## 再制作の準備
 
@@ -70,14 +71,14 @@ test -f "$VV_RUNTIME" && test -f "$VV_MODEL" && test -f "$VV_DICT/sys.dic" && ec
 
 新しいターミナルで再開するときは、同じ作業フォルダに移動し、上の `export` 3行を再実行します。
 
-### 3. 全40本と図鑑の読み上げを作る
+### 3. 全70本と図鑑の読み上げを作る
 
 ```sh
 .venv/bin/python movies/src/sound.py all guide
 node movies/src/film.cjs all
 ```
 
-最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/40.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
+最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/70.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
 
 次のコマンドで字幕を映像に焼き込み、音声付きの `movies/*.mp4` を作ります。動画は各30秒、1280 × 720、毎秒24コマ、映像 H.264、音声 AAC です。同名の MP4 があると書き出しは停止し、作成済みの図鑑音声はスキップされます。WAV、SRT、WebP、確認画像は再実行時に上書きされます。
 
@@ -138,3 +139,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compa
 - **エジプト**　[ユネスコの登録範囲](https://whc.unesco.org/en/list/86/)、[エジプト観光・考古省のギザ台地の解説](https://egymonuments.gov.eg/archaeological-sites/giza-plateau/)と[大ピラミッドの解説](https://egymonuments.gov.eg/en/monuments/the-great-pyramid)。
 - **フランス**　[ユネスコの登録情報](https://whc.unesco.org/en/list/80/)、[修道院の歴史](https://www.abbaye-mont-saint-michel.fr/en/discover/history-of-the-monument)、[現地観光局の大潮の解説](https://www.ot-montsaintmichel.com/en/tide-schedules/high-tides-and-the-mascaret/)。
 - **オーストラリア**　[ユネスコの登録情報](https://whc.unesco.org/en/list/154/)、[米国海洋大気庁のサンゴの解説](https://oceanservice.noaa.gov/facts/coral.html)。
+
+### 海外編 第3弾の出典
+
+[30件の一覧と世界遺産センターへのリンク](../../README.md#海外編-第3弾)を参照してください。各作品の地名・数値と学習用解説の資料は [study-data.js](../../scripts/study-data.js) の 41〜70 番にまとめています。アニメは地形や仕組みを説明する模式図です。実物は図鑑の写真で確認できます。

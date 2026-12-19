@@ -85,6 +85,7 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
   }
   function area(s) {
     const a = data[s.id].area;
+    if (!a && s.id !== 34) return "";
     const hectares = a?.ha ?? 17;
     const label = a ? "世界遺産(せかいいさん)に とうろくされた 広さ" : "タージ・マハルの 庭園(ていえん)の 広さ";
     const size = hectares >= 100 ? number(hectares / 100) + " km²" : number(hectares * 10000) + " m²";
@@ -119,7 +120,7 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
   function sources(s) {
     const d = data[s.id];
     const unique = new Map(d.sources.map(([label, url]) => [url, label]));
-    if (d.area) unique.set(d.area.url, "ユネスコ世界遺産センター（登録面積）");
+    if (d.area && s.id !== 65) unique.set(d.area.url, "ユネスコ世界遺産センター（登録面積）");
     if (!unique.has(s.source)) unique.set(s.source, "世界遺産の登録情報");
     return `<details class="study-sources">
       <summary>正式な 名前と しらべた しりょう ${icon("ChevronDown", 18)}</summary>

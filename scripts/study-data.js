@@ -1099,8 +1099,8 @@ window.STUDY = {
         "https://fujinomiya.gr.jp/guide/170/"
       ],
       [
-        "国土地理院「富士山の標高」（PDF）",
-        "https://www.gsi.go.jp/common/000268065.pdf#page=3"
+        "静岡県「富士山」",
+        "https://www.pref.shizuoka.jp/kensei/information/myshizuoka/1040975/1011196.html"
       ]
     ],
     "area": {
@@ -2665,6 +2665,2213 @@ window.STUDY = {
         "width": 1280,
         "height": 895,
         "file": "photos/40b.webp"
+      }
+    ]
+  },
+  "41": {
+    "id": 41,
+    "stats": [
+      [
+        "まちを かこむ かべの 長さ",
+        "5.74 km"
+      ],
+      [
+        "かべの 内がわの 広さ",
+        "130 ha"
+      ],
+      [
+        "東西南北(とうざいなんぼく)の 大きな 門の 数",
+        "4つ"
+      ]
+    ],
+    "compare": "かべの 長さは 5,740 m。1 kmの 道を 5回(かい) あるいて、あと 740 m すすむ 長さだよ。",
+    "lessons": [
+      [
+        "北の 水の 門の 上に 何が あるの？",
+        "アーチの 上は 石の はしで、その 上には 木の たてものが あるよ。はしの 両(りょう)はしの 石の 柱(はしら)には、りゅうに にた「イムギ」という ふしぎな 生きものの ぞうが のっているんだ。"
+      ],
+      [
+        "こわれた 門を どうやって もとに もどしたの？",
+        "1801年に、たてものの つくり方を くわしく のこした 本が 出たよ。ずっと あとに せんそうで 門が こわれた とき、その 本を 手がかりに して、むかしの すがたを とりもどしたんだ。"
+      ]
+    ],
+    "tryIt": "まちを 丸く かこむ かべを かこう。北から 南へ 川を かくと、水の 通り道が いるのは どこと どこかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/817/"
+      ],
+      [
+        "水原文化財団「北水門・華虹門」（韓国語・英語）",
+        "https://www.swcf.or.kr/?idx=39&listGubun=list&p=59&page=5&viewMode=view"
+      ]
+    ],
+    "photos": [
+      {
+        "name": "Hwahongmun 20240929 003.jpg",
+        "artist": "Mobius6",
+        "caption": "水原華城(スウォンファソン)の 北の 水門(すいもん)と 七つの アーチ",
+        "url": "https://commons.wikimedia.org/wiki/File:Hwahongmun_20240929_003.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/41.webp"
+      },
+      {
+        "name": "Hwahongmun 02.jpg",
+        "artist": "Bernard Gagnon",
+        "caption": "ななめから 見た 水門(すいもん)の やねと 石がき",
+        "url": "https://commons.wikimedia.org/wiki/File:Hwahongmun_02.jpg",
+        "license": "CC0",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/41b.webp"
+      }
+    ]
+  },
+  "42": {
+    "id": 42,
+    "stats": [
+      [
+        "とうろくされた 海に ある 島(しま)の 数",
+        "1,133こ"
+      ],
+      [
+        "ハロン湾(わん)の 石灰岩(せっかいがん)の 島(しま)の 高さ",
+        "50〜200 m"
+      ],
+      [
+        "ハロン湾(わん)の 海の 平均(へいきん)の ふかさ",
+        "5〜10 m"
+      ]
+    ],
+    "compare": "高さ 200 mの 島(しま)なら、25 mプールを たてに 8こ ならべた 高さだよ。",
+    "lessons": [
+      [
+        "どうして 海の 上に 石の とうが たっているの？",
+        "水に 少しずつ とける 石灰岩(せっかいがん)の 山が ならんでいたよ。そこへ 海の 水が 入ったんだ。海の 水に けずられて、島(しま)の 足もとに くぼみや どうくつが できた ところも あるよ。"
+      ],
+      [
+        "みずうみでも しおが みちたり ひいたり するの？",
+        "海と つながっていると、海の 水が 高く なったり ひくく なったり するのに 合わせて、みずうみの 水も 上がったり 下がったり するよ。中には サンゴや ナマコも くらしているんだ。"
+      ]
+    ],
+    "tryIt": "ねんどで 大小の 山を つくり、おさらに ならべよう。少しずつ 水を そそぐと、どの 山が さいごまで 島(しま)に なるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/672/"
+      ],
+      [
+        "ハロン湾管理委員会「自然条件」（英語）",
+        "https://halongbay.com.vn/en/p/77-dieu-kien-tu-nhien"
+      ],
+      [
+        "ハロン湾管理委員会「塩水湖」（英語）",
+        "https://halongbay.com.vn/en/p/294-cac-ho-nuoc-man-tren-vinh-ha-long"
+      ],
+      [
+        "ハロン湾管理委員会「地形と地質」（英語）",
+        "https://halongbay.com.vn/en/p/66-gia-tri-dia-chat-dia-mao"
+      ]
+    ],
+    "area": {
+      "ha": 65650,
+      "url": "https://whc.unesco.org/en/list/672/",
+      "label": "ハロン湾とカットバ諸島の島や海を含む登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Halong ensemble (colour corrected).jpg",
+        "artist": "Thierry Borie ／ 色調整 Lycaon",
+        "caption": "ハロン湾(わん)に ならぶ 緑(みどり)の しま",
+        "url": "https://commons.wikimedia.org/wiki/File:Halong_ensemble_(colour_corrected).jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Halong_ensemble_(colour_corrected).jpg",
+        "width": 1024,
+        "height": 768,
+        "file": "photos/42.webp"
+      },
+      {
+        "name": "Ha Long Bay in 2019.jpg",
+        "artist": "Taewangkorea",
+        "caption": "上から 見ると、しまの あいだに ふねが ぽつぽつ",
+        "url": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 898,
+        "file": "photos/42b.webp"
+      }
+    ]
+  },
+  "43": {
+    "id": 43,
+    "stats": [
+      [
+        "お寺の 底(そこ)の たてと よこ",
+        "それぞれ 123 m"
+      ],
+      [
+        "丸い だんの あなの あいた とう",
+        "72こ"
+      ],
+      [
+        "かべなどに ほった 絵の 広さ",
+        "約(やく)2,500 m²"
+      ]
+    ],
+    "compare": "お寺の はばは、25 mプールを 5つ つないだ 長さより、2 mだけ みじかいよ。",
+    "lessons": [
+      [
+        "どうして 四角い だんと 丸い だんが あるの？",
+        "この お寺は、仏教(ぶっきょう)で 考えられた 三つの 世界(せかい)を あらわしているよ。土台(どだい)と 四角い だんと 丸い だんに 分かれていて、のぼりながら 世界(せかい)を めぐるように できているんだ。"
+      ],
+      [
+        "石に ほった 絵で、何が わかるの？",
+        "かべには、おしゃかさまの お話を 石に ほった ところが あるよ。絵の まわりの 石を けずると、人や ものが 前に うき出て 見えるんだ。こんな ほり方を 浮(う)きぼりと いうよ。"
+      ]
+    ],
+    "tryIt": "大きな 四角の 中に、少しずつ 小さい 四角を かいて、ぜんぶで 5つに しよう。その 中に 丸を 3つ 入れられるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/592/"
+      ],
+      [
+        "インドネシア政府「ボロブドゥール寺院遺跡群管理計画」（英語・PDF）",
+        "https://whc.unesco.org/document/186919#page=25"
+      ],
+      [
+        "インドネシア政府観光案内「ボロブドゥールの秘密」（英語）",
+        "https://www.indonesia.travel/gb/en/destination/java/central-java/magelang---regency-borobudur"
+      ]
+    ],
+    "area": {
+      "ha": 25.51,
+      "url": "https://whc.unesco.org/en/list/592/",
+      "label": "ボロブドゥール、ムンドゥット、パウォンの三つの寺院の登録範囲の合計"
+    },
+    "photos": [
+      {
+        "name": "Borobudur-Nothwest-view.jpg",
+        "artist": "Gunawan Kartapranata",
+        "caption": "ボロブドゥールの 石の だんと まん中の とう",
+        "url": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg",
+        "width": 1280,
+        "height": 504,
+        "file": "photos/43.webp"
+      },
+      {
+        "name": "Borobudur mural.jpg",
+        "artist": "frank wouters from antwerpen, belgium",
+        "caption": "石の かべに ほられた もよう",
+        "url": "https://commons.wikimedia.org/wiki/File:Borobudur_mural.jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "width": 960,
+        "height": 1280,
+        "file": "photos/43b.webp"
+      }
+    ]
+  },
+  "44": {
+    "id": 44,
+    "stats": [
+      [
+        "みやこが できた 年",
+        "1350年"
+      ],
+      [
+        "みやこを かこんだ かべの 長さ",
+        "約(やく)12.5 km"
+      ],
+      [
+        "王宮(おうきゅう)の お寺に ならぶ 大きな とう",
+        "3つ"
+      ]
+    ],
+    "compare": "かべに そって 一回(いっかい) まわる 長さは、1しゅう 400 mの トラックを 30しゅうして、あと 500 mほど 歩く 長さだよ。",
+    "lessons": [
+      [
+        "船は まちの 中にも 入れたの？",
+        "三つの 川の あいだに、人が 水の 道を ほったよ。こうした 水の 道を 運河(うんが)と いうんだ。運河(うんが)と りくの 道は、たてと よこに きちんと ならぶように 考えて つくったんだよ。"
+      ],
+      [
+        "お寺の とうが 3つ ならぶのは どうして？",
+        "王さまの すまいの 中に、ワット・プラシーサンペットという お寺が あったよ。東から 西に ならぶ 三つの とうには、王さまと 二人の 王子(おうじ)の おほねを おさめたと いわれているよ。"
+      ]
+    ],
+    "tryIt": "川で かこんだ まちを かこう。船で お米を はこぶと したら、市場(いちば)や そうこは どこに つくると べんりかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/576/"
+      ],
+      [
+        "タイ国政府観光庁「アユタヤ」",
+        "https://www.thailandtravel.or.jp/areainfo/ayutthaya/"
+      ],
+      [
+        "タイ国政府観光庁「タイと日本の交流」（PDF）",
+        "https://www.thailandtravel.or.jp/common/pdf/thai_book.pdf#page=11"
+      ],
+      [
+        "アユタヤ県「城壁について」（タイ語）",
+        "https://go.ayutthaya.go.th/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/%E0%B8%AA%E0%B8%81%E0%B8%B9%E0%B9%8A%E0%B8%9B%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9/%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B3%E0%B9%81%E0%B8%9E%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD/"
+      ],
+      [
+        "タイ国政府観光庁「ワット・プラシーサンペット」",
+        "https://www.thailandtravel.or.jp/wat-pra-srisanpet/"
+      ]
+    ],
+    "area": {
+      "ha": 289,
+      "url": "https://whc.unesco.org/en/list/576/",
+      "label": "三つの川に囲まれた島にある古都アユタヤの登録範囲"
+    },
+    "photos": [
+      {
+        "name": "วัดพระศรีสรรเพชญ์ 004.jpg",
+        "artist": "Jidapa Tansutat",
+        "caption": "アユタヤの ワット・プラシーサンペットに ならぶ とう",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%A3%E0%B8%A3%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%8D%E0%B9%8C_004.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 848,
+        "file": "photos/44.webp"
+      },
+      {
+        "name": "เศียรพระพุทธรูปในรากโพธิ์.jpg",
+        "artist": "Siripatwongpin",
+        "caption": "木の ねに つつまれた ほとけさま",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%A8%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B9%83%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B9%82%E0%B8%9E%E0%B8%98%E0%B8%B4%E0%B9%8C.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/44b.webp"
+      }
+    ]
+  },
+  "45": {
+    "id": 45,
+    "stats": [
+      [
+        "大きな 岩(いわ)の 高さ（ユネスコの しりょう）",
+        "約(やく)180 m"
+      ],
+      [
+        "岩(いわ)の てっぺんの 広さ",
+        "約(やく)1.6 ha"
+      ],
+      [
+        "ライオンの 前足 一つの 長さ",
+        "約(やく)3 m"
+      ]
+    ],
+    "compare": "ライオンの 前足 一つの 長さは、30 cmの ものさしを 10本 つないだ くらいだよ。",
+    "lessons": [
+      [
+        "岩(いわ)の 下の 庭(にわ)では、水で どんな くふうを したの？",
+        "たくさんの 池や 水の 道を つないで、水が ふき出す ふん水を つくったよ。土の 下に 水を おくる しくみが あって、いまも 雨の 多い きせつに 水が ふき出す ことが あるんだ。"
+      ],
+      [
+        "かがみみたいな かべに、何が のこっているの？",
+        "かがみの ように ぴかぴかに みがいた かべが あるよ。むかし ここに 来た 人が、心に うかんだ ことを うたに して きざんだんだ。いまは その 文字(もじ)も たいせつに まもられているよ。"
+      ]
+    ],
+    "tryIt": "入り口に する どうぶつを 一つ えらぼう。かいだんが どこから どこへ つづくか、絵に して みよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/202/"
+      ],
+      [
+        "スリランカ中央文化基金「シギリヤの岩の要塞」（英語）",
+        "https://ccf.gov.lk/heritage-sites/sigiriya-rock-fortress/"
+      ]
+    ],
+    "photos": [
+      {
+        "name": "Beauty of Sigiriya by Binuka.jpg",
+        "artist": "Binuka poojan",
+        "caption": "空から 見た シギリヤの いわの てっぺん",
+        "url": "https://commons.wikimedia.org/wiki/File:Beauty_of_Sigiriya_by_Binuka.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 700,
+        "height": 466,
+        "file": "photos/45.webp"
+      },
+      {
+        "name": "Sigiriya (141688197).jpeg",
+        "artist": "Wrobell",
+        "caption": "下から 見上げた シギリヤの 大きな いわ",
+        "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/45b.webp"
+      }
+    ]
+  },
+  "46": {
+    "id": 46,
+    "stats": [
+      [
+        "エベレストの 海からの 高さ",
+        "8,848.86 m"
+      ],
+      [
+        "ほかに 7,000 mを こえる 山",
+        "7つ"
+      ],
+      [
+        "ユキヒョウの しっぽの 長さ",
+        "約(やく)1 m"
+      ]
+    ],
+    "compare": "富士山(ふじさん)の 高さは 3,776 m。エベレストの 高さは、その 2ばいよりも、さらに 約(やく)1,300 m 高いよ。",
+    "lessons": [
+      [
+        "とても 高い 山を どうやって はかるの？",
+        "ネパールの 人たちは、山の てっぺんで 人工衛星(じんこうえいせい)からの 電波(でんぱ)を うけとって、ばしょを しらべたよ。地球(ちきゅう)が ものを ひっぱる 力も しらべて、海の 水めんからの 高さを もとめたんだ。"
+      ],
+      [
+        "長い しっぽは 何の ため？",
+        "ユキヒョウは 岩(いわ)から 岩(いわ)へ とびうつる ときに、長い しっぽで バランスを とるよ。さむい ときには ふさふさの しっぽを 体に まきつけると、あたたかいんだ。"
+      ]
+    ],
+    "tryIt": "やわらかい ねんどを、ゆび 1本と 手のひらで、同じ くらいの 力で おしてみよう。ユキヒョウの 足に にているのは どっち？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/120/"
+      ],
+      [
+        "ネパール地理情報学誌「エベレストの標高測定」（英語）",
+        "https://www.nepjol.info/index.php/NJG/article/view/39479"
+      ],
+      [
+        "ユキヒョウ保護団体 Snow Leopard Trust「体の特徴」（英語）",
+        "https://snowleopard.org/snow-leopard-facts/physical-features/"
+      ],
+      [
+        "静岡県「富士山」",
+        "https://www.pref.shizuoka.jp/kensei/information/myshizuoka/1040975/1011196.html"
+      ]
+    ],
+    "area": {
+      "ha": 124400,
+      "url": "https://whc.unesco.org/en/list/120/",
+      "label": "ネパール側のエベレスト、氷河、谷などを含む国立公園の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Everest, Nuptse, Khumbu Glacier, Nepal, Himalayas.jpg",
+        "artist": "© Vyacheslav Argenberg",
+        "caption": "ネパールから 見た エベレストと 雪の 山々(やまやま)",
+        "url": "https://commons.wikimedia.org/wiki/File:Everest,_Nuptse,_Khumbu_Glacier,_Nepal,_Himalayas.jpg",
+        "license": "CC BY 4.0",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "width": 1280,
+        "height": 904,
+        "file": "photos/46.webp"
+      },
+      {
+        "name": "Valley, Tengboche, Mountains of Nepal.jpg",
+        "artist": "© Vyacheslav Argenberg",
+        "caption": "サガルマータ国立公園(こくりつこうえん)の たに",
+        "url": "https://commons.wikimedia.org/wiki/File:Valley,_Tengboche,_Mountains_of_Nepal.jpg",
+        "license": "CC BY 4.0",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/46b.webp"
+      }
+    ]
+  },
+  "47": {
+    "id": 47,
+    "stats": [
+      [
+        "イフガオの 棚田(たなだ)が ある 山の 海からの 高さ",
+        "800〜1,500 m"
+      ],
+      [
+        "世界遺産(せかいいさん)に なった 棚田(たなだ)の まとまり",
+        "5か所(しょ)"
+      ],
+      [
+        "五つの まとまりが ある 町の 数",
+        "4つ"
+      ]
+    ],
+    "compare": "海からの 高さが 800 mの ところと、1,500 mの ところ。高さの ちがいは 700 m。100 mの 道を たてに 7本 つないだ 長さだよ。",
+    "lessons": [
+      [
+        "田んぼの 上に 森が あると、何が いいの？",
+        "山の 上に ふった 雨を、森が いったん たくわえるよ。それから 少しずつ 下へ 水を おくり出してくれるんだ。人は 水の 通り道を つくって、田んぼへ 水を ひいているよ。"
+      ],
+      [
+        "どこでも 同じ かたちの 棚田(たなだ)なの？",
+        "山の かたちに 合わせて つくるから、上から 見た もようが ちがうよ。バタッドでは 村を かこむように 半円(はんえん)に ならび、フンドゥアンには クモの すの ように 見える ところも あるんだ。"
+      ]
+    ],
+    "tryIt": "ねんどで 山を つくり、ゆびで おして たいらな 田んぼを つくろう。水を とめる かべは、だんの どちらに いるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/722/"
+      ],
+      [
+        "国際連合食糧農業機関「イフガオの棚田」（英語）",
+        "https://www.fao.org/giahs/giahs-around-the-world/philippines-ifugao-rice-terraces-system/en"
+      ],
+      [
+        "イフガオ州「棚田の保全計画」（英語・PDF）",
+        "https://whc.unesco.org/document/191062#page=35"
+      ]
+    ],
+    "photos": [
+      {
+        "name": "Banaue Philippines Batad-Rice-Terraces-02.jpg",
+        "artist": "© CEphoto, Uwe Aranas",
+        "caption": "バタッドの いえを かこむ たな田(だ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Banaue_Philippines_Batad-Rice-Terraces-02.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/47.webp"
+      },
+      {
+        "name": "Batad Rice Terraces, Ifugao Province, Philippines.jpg",
+        "artist": "Seventide",
+        "caption": "山の しゃめんに ひろがる バタッドの たな田(だ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Batad_Rice_Terraces,_Ifugao_Province,_Philippines.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/47b.webp"
+      }
+    ]
+  },
+  "48": {
+    "id": 48,
+    "stats": [
+      [
+        "レギスタン広場(ひろば)の 学校の 数",
+        "3つ"
+      ],
+      [
+        "丸い 天文台(てんもんだい)の たてものの 直径(ちょっけい)",
+        "46.4 m"
+      ],
+      [
+        "星の ひょうに のせた 星の 数",
+        "約(やく)1,000こ"
+      ]
+    ],
+    "compare": "丸い 天文台(てんもんだい)の まん中を 通って、はしから はしまで あるくと、50 m走(そう)の コースより 3 m 60 cm みじかいよ。",
+    "lessons": [
+      [
+        "星の いちを 何で はかったの？",
+        "空を 見上げる 角度(かくど)を はかる、大きな 道具(どうぐ)を つくったよ。おかを ほって、その 中に 道具(どうぐ)の 下の ほうを うめこんだんだ。ぐらぐら すると、正しく はかれないからね。"
+      ],
+      [
+        "三つの 学校は、いっぺんに できたの？",
+        "ウルグ・ベクの 学校が できたのは 1420年。ここでは 算数(さんすう)の なかまの 数学(すうがく)も おしえたよ。ほかの 二つの 学校は、それから 200年ほど たった ころに つくられたんだ。"
+      ]
+    ],
+    "tryIt": "紙の 上に 星を いくつか かいて、二つの 星を 線で むすんで みよう。友だちも 同じ 星を 見つけられるように、ばしょを どう つたえる？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/603/"
+      ],
+      [
+        "ユネスコ世界遺産センター「サマルカンドの推薦資料」（英語・PDF）",
+        "https://whc.unesco.org/uploads/nominations/603rev.pdf#page=66"
+      ],
+      [
+        "国際記念物遺跡会議と国際天文学連合「ウルグ・ベクの天文台」（英語・PDF）",
+        "https://whc.unesco.org/uploads/activities/documents/activity-631-1.pdf#page=177"
+      ],
+      [
+        "ウズベキスタン政府観光案内「ウルグ・ベク天文台」（英語）",
+        "https://app.uzbekistan.travel/en/o/ulugbek-observatory/"
+      ]
+    ],
+    "area": {
+      "ha": 1123,
+      "url": "https://whc.unesco.org/en/list/603/",
+      "label": "サマルカンドの古代のまちの跡、旧市街、天文台跡などを含む登録範囲の合計"
+    },
+    "photos": [
+      {
+        "name": "RegistanSquare Samarkand.jpg",
+        "artist": "Gustavo Jeronimo ／ 加工 MrPanyGoff",
+        "caption": "サマルカンドの レギスタン広場(ひろば)",
+        "url": "https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/48.webp"
+      },
+      {
+        "name": "Sher-Dor Madrasa 02.jpg",
+        "artist": "Bgag",
+        "caption": "大きな 入り口を かざる タイルの もよう",
+        "url": "https://commons.wikimedia.org/wiki/File:Sher-Dor_Madrasa_02.jpg",
+        "license": "CC0",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 1280,
+        "height": 914,
+        "file": "photos/48b.webp"
+      }
+    ]
+  },
+  "49": {
+    "id": 49,
+    "stats": [
+      [
+        "山を こえる 道の いちばん 高い ところ",
+        "海から 1,868 m"
+      ],
+      [
+        "エメラルドレイクスの 湖(みずうみ)の 数",
+        "3つ"
+      ],
+      [
+        "文化(ぶんか)の ねうちも みとめられた 年",
+        "1993年"
+      ]
+    ],
+    "compare": "道の いちばん 高い ところは レッドクレーター。海からの 高さを 2ばいに して、あと 40 m たすと、ちょうど 富士山(ふじさん)の 高さ 3,776 mだよ。",
+    "lessons": [
+      [
+        "だれが みずうみに 色を つけたの？",
+        "レッドクレーターは「赤い 火口(かこう)」という いみ。そこの 地面(じめん)が あつくなっている ところから、石などの 中に ある ミネラルが 水に まじって ながれこんで、あざやかな 色に なるんだよ。"
+      ],
+      [
+        "山と 人は どう つながっているの？",
+        "山は この 土地の マオリの 人たちが うやまい、まもってきた ところ。山の みずうみの 水には 手を ふれず、そっと 見よう。1990年に 自然(しぜん)の ねうちで とうろくされ、3年後に 文化(ぶんか)の ねうちも くわわったよ。"
+      ]
+    ],
+    "tryIt": "紙を 二つに 分けて、左に ふん火した あとの くぼみ、右に 水が たまった あとの すがたを かいてみよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/421/"
+      ],
+      [
+        "ニュージーランド自然保護局「トンガリロの山道」（英語）",
+        "https://www.doc.govt.nz/tongariroalpinecrossing"
+      ],
+      [
+        "ニュージーランド自然保護局「トンガリロ北部周回路」（英語）",
+        "https://www.doc.govt.nz/tongarironortherncircuit"
+      ],
+      [
+        "ワイカト地方議会「エメラルドレイクスの三つの湖」（英語・PDF）",
+        "https://www.waikatoregion.govt.nz/assets/WRC/WRC-2019/TR201827-Appendix1-part6.pdf#page=7"
+      ],
+      [
+        "ユネスコ世界遺産委員会「1993年の決定」（英語）",
+        "https://whc.unesco.org/en/decisions/3344/"
+      ],
+      [
+        "静岡県「富士山」",
+        "https://www.pref.shizuoka.jp/kensei/information/myshizuoka/1040975/1011196.html"
+      ]
+    ],
+    "area": {
+      "ha": 79596,
+      "url": "https://whc.unesco.org/en/list/421/",
+      "label": "トンガリロ山と周辺の火山や湖などを含む国立公園の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Mt. Ngauruhoe and South Crater.jpg",
+        "artist": "peterhallwright",
+        "caption": "トンガリロ国立公園(こくりつこうえん)の ナウルホエ山(さん)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mt._Ngauruhoe_and_South_Crater.jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "width": 1024,
+        "height": 768,
+        "file": "photos/49.webp"
+      },
+      {
+        "name": "Emerald Lakes.jpg",
+        "artist": "Bdsuler",
+        "caption": "火山(かざん)に できた エメラルド色の みずうみ",
+        "url": "https://commons.wikimedia.org/wiki/File:Emerald_Lakes.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 867,
+        "height": 573,
+        "file": "photos/49b.webp"
+      }
+    ]
+  },
+  "50": {
+    "id": 50,
+    "stats": [
+      [
+        "とうろくされた 島(しま)の 数",
+        "445こ"
+      ],
+      [
+        "海の 水が たまった 湖(みずうみ)の 数",
+        "52こ"
+      ],
+      [
+        "クラゲの 湖(みずうみ)の 長さ",
+        "400 m"
+      ],
+      [
+        "クラゲの 湖(みずうみ)の ふかさ",
+        "30 m"
+      ]
+    ],
+    "compare": "クラゲの 湖(みずうみ)の はしから はしまでの 長さは、25 mプールを 16こ つないだ くらいだよ。",
+    "lessons": [
+      [
+        "クラゲと 小さな 生きものは、どんな なかま？",
+        "金色の クラゲの 体には、小さな 藻(も)の なかまが すんでいるよ。クラゲが くるくる 回りながら およぐと、光が よく あたるんだ。藻(も)は 光を つかって えいようを つくり、クラゲにも 分けるよ。"
+      ],
+      [
+        "人が すんでいない 島(しま)に、むかしの 村が あったの？",
+        "石の かべや 家の 土台(どだい)の あとが のこっている 島(しま)が あるよ。大きな 島(しま)へ うつりすんだ 人たちの 子どもや まごに、もとの 島(しま)の お話や おどりが つたわっているんだ。"
+      ]
+    ],
+    "tryIt": "紙に 東と 西を かいて、晴れた 日の クラゲの うごきを ゆびで まねしよう。くもりで 日が ささない 日は、どうなると 思う？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/1386/"
+      ],
+      [
+        "パラオ・サンゴ礁研究財団「クラゲの湖」（英語）",
+        "https://coralreefpalau.org/research/marine-lakes/jellyfish-lake/"
+      ],
+      [
+        "パラオ・サンゴ礁研究財団「天気とクラゲの移動」（英語）",
+        "https://coralreefpalau.org/research/marine-lakes/jellyfish-lake-conditions-and-forecast/"
+      ]
+    ],
+    "area": {
+      "ha": 100200,
+      "url": "https://whc.unesco.org/en/list/1386/",
+      "label": "ロックアイランド群の島々と南ラグーンの海を含む登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Ngerukewid-2016-aerial-view-Luka-Peternel.jpg",
+        "artist": "Luka Peternel",
+        "caption": "空から 見た パラオの しまじま",
+        "url": "https://commons.wikimedia.org/wiki/File:Ngerukewid-2016-aerial-view-Luka-Peternel.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/50.webp"
+      },
+      {
+        "name": "1907 aquaimages.jpg",
+        "artist": "Original uploader was Aquaimages at en.wikipedia",
+        "caption": "いわの 下に ぽっかり あいた 海の アーチ",
+        "url": "https://commons.wikimedia.org/wiki/File:1907_aquaimages.jpg",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5",
+        "width": 600,
+        "height": 401,
+        "file": "photos/50b.webp"
+      }
+    ]
+  },
+  "51": {
+    "id": 51,
+    "stats": [
+      [
+        "外がわの 石の わの 直径(ちょっけい)",
+        "約(やく)30 m"
+      ],
+      [
+        "外がわで 今も 上に のる 石",
+        "6こ"
+      ],
+      [
+        "大きな 石を たてた ころ",
+        "約(やく)4,500年前"
+      ]
+    ],
+    "compare": "石の わの まん中を とおって、はしから はしまで 歩くと、25 mプールより 5 mほど 長いよ。",
+    "lessons": [
+      [
+        "石の 上にも つなぎ目が あるの？",
+        "よこに わたした 石の はしにも みぞを ほり、となりの 石の でっぱりと 合わせたよ。木を くみ合わせる ときの わざを、かたい 石にも つかったんだ。"
+      ],
+      [
+        "夏と 冬に 何が おきるの？",
+        "1年で いちばん 昼が 長い 日を 夏至(げし)と いうよ。この 日の 朝、わの 中から 見ると、ヒール・ストーンという 大きな 石の そばから 日が のぼるんだ。いちばん 昼が 短い 冬至(とうじ)には、はんたいの 方に 日が しずむよ。"
+      ]
+    ],
+    "tryIt": "ねんどで でっぱりと あなを つくろう。たいらな ままの ねんどと くらべて、どっちが よこに ずれにくいかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/373/"
+      ],
+      [
+        "イングリッシュ・ヘリテージ「石の種類と配置」（英語）",
+        "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge"
+      ],
+      [
+        "イングリッシュ・ヘリテージ「石を組む技術」（英語）",
+        "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge"
+      ],
+      [
+        "イングリッシュ・ヘリテージ「石と太陽」（英語・PDF）",
+        "https://www.english-heritage.org.uk/siteassets/home/visit/places-to-visit/stonehenge/school-visits/stonehenge-explorer-backpacks.pdf#page=7"
+      ],
+      [
+        "イングリッシュ・ヘリテージ「石の用語集」（英語）",
+        "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/stonehenge-glossary/"
+      ]
+    ],
+    "area": {
+      "ha": 5152.39,
+      "url": "https://whc.unesco.org/en/list/373/",
+      "label": "ストーンヘンジとエーヴベリー、周辺の遺跡群を合わせた登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Stonehenge2007 07 30.jpg",
+        "artist": "garethwiscombe",
+        "caption": "石が わに なって ならぶ ストーンヘンジ",
+        "url": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/51.webp"
+      },
+      {
+        "name": "Stonehenge Closeup.jpg",
+        "artist": "Daveahern~commonswiki（投稿者）",
+        "caption": "上に わたした 横(よこ)の 石を 見てみよう",
+        "url": "https://commons.wikimedia.org/wiki/File:Stonehenge_Closeup.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Stonehenge_Closeup.jpg",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/51b.webp"
+      }
+    ]
+  },
+  "52": {
+    "id": 52,
+    "stats": [
+      [
+        "パルテノンの 長い へん",
+        "約(やく)70 m"
+      ],
+      [
+        "短い へん",
+        "約(やく)31 m"
+      ],
+      [
+        "中と 外の 柱(はしら)を 合わせた もとの 数",
+        "108本"
+      ]
+    ],
+    "compare": "長い へんに そって、50 m走(そう)の コースを 引いても、まだ 20 mほど のこるよ。",
+    "lessons": [
+      [
+        "いちばん 外の 列(れつ)だけで 柱(はしら)は 何本？",
+        "正面(しょうめん)と うしろに 8本ずつ、左右には 17本ずつ ならんでいたよ。四すみの 柱(はしら)を 2回ずつ 数えないように すると、8＋8＋15＋15で 46本に なるんだ。"
+      ],
+      [
+        "中には だれが いたの？",
+        "東の へやには、まちを まもる 女神(めがみ)アテナの 大きな 像(ぞう)が あったよ。金や ゾウの きばで できていて、高さは 約(やく)13 m。まわりには、柱(はしら)が 上と 下の 2だんに ならんでいたんだ。"
+      ]
+    ],
+    "tryIt": "四角を かいて、四すみに 点を 一つずつ うとう。それから 長い へんに 15こ、短い へんに 6こずつ 点を たして、ぜんぶで いくつか 数えよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/404/"
+      ],
+      [
+        "ギリシャ・アクロポリス修復局「パルテノン神殿」（英語）",
+        "https://www.ysma.gr/en/monuments/parthenon/"
+      ],
+      [
+        "アクロポリス修復局「パルテノンの彫刻」（英語・PDF）",
+        "https://www.ysma.gr/wp-content/uploads/2018/07/ParthenonSculpture_ENG.pdf#page=8"
+      ]
+    ],
+    "area": {
+      "ha": 3.04,
+      "url": "https://whc.unesco.org/en/list/404/",
+      "label": "パルテノン神殿を含むアテネのアクロポリスの登録範囲"
+    },
+    "photos": [
+      {
+        "name": "1029 Acropolis of Athens in Greece at night Photo by Giles Laurent.jpg",
+        "artist": "Giles Laurent",
+        "caption": "アテネの まちを 見おろす アクロポリス",
+        "url": "https://commons.wikimedia.org/wiki/File:1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/52.webp"
+      },
+      {
+        "name": "Parthenon (30276156187).jpg",
+        "artist": "Phanatic",
+        "caption": "パルテノン神殿(しんでん)の 石の はしら",
+        "url": "https://commons.wikimedia.org/wiki/File:Parthenon_(30276156187).jpg",
+        "license": "CC BY-SA 2.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/52b.webp"
+      }
+    ]
+  },
+  "53": {
+    "id": 53,
+    "stats": [
+      [
+        "コマレスの とうの 高さ",
+        "45 m"
+      ],
+      [
+        "ふん水の ライオン",
+        "12頭(とう)"
+      ],
+      [
+        "水の 道で わかれた 中庭(なかにわ)の く画(かく)",
+        "4つ"
+      ]
+    ],
+    "compare": "コマレスの とうの 高さは、50 m走(そう)の コースより 5 mだけ 短いよ。",
+    "lessons": [
+      [
+        "ライオンの 上の うつわは まん丸？",
+        "上から 見ると、ふちに 12の かどが ある 十二角形(じゅうにかくけい)だよ。その ふちには、詩(し)まで ほって あるんだ。下で ささえる 12頭(とう)も、1頭(とう)ずつ ほり方が ちがうよ。"
+      ],
+      [
+        "高い とうの 中で、何を していたの？",
+        "コマレスの とうの 中には、王さまが おきゃくさんを むかえた 大きな へやが あるよ。かべの 下には 色あざやかな タイル。上の 方には、草や 木の もようと 文字の かざりが いっぱいだよ。"
+      ]
+    ],
+    "tryIt": "紙に 時計の 文字ばんを かいて、1から 12までの 数の ところに 点を うとう。となりの 点を まっすぐな 線で つなぐと、どんな 形に なる？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/314/"
+      ],
+      [
+        "アルハンブラ宮殿管理局「ライオンの噴水」（英語）",
+        "https://www.alhambra-patronato.es/en/disfrutar/the-spouts-of-the-fountain-of-the-lions"
+      ],
+      [
+        "アルハンブラ宮殿管理局所蔵「中庭と水路の図」（英語・PDF）",
+        "https://www.alhambra-patronato.es/ria/bitstream/handle/10514/14289/26696309.pdf?sequence=1#page=121"
+      ],
+      [
+        "アルハンブラ宮殿管理局「コマレスの塔の装飾」（スペイン語）",
+        "https://www.alhambra-patronato.es/zafate-techo-comares"
+      ]
+    ],
+    "area": {
+      "ha": 450,
+      "url": "https://whc.unesco.org/en/list/314/",
+      "label": "アルハンブラ宮殿、ヘネラリーフェ庭園、アルバイシン地区を含む登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Granada - View from Mirador de San Nicolás - 02.jpg",
+        "artist": "Diego Delso",
+        "caption": "おかの 上の アルハンブラ宮殿(きゅうでん)",
+        "url": "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 719,
+        "file": "photos/53.webp"
+      },
+      {
+        "name": "Patio de los Arrayanes Alhambra 02 2014.jpg",
+        "artist": "Tuxyso / Wikimedia Commons",
+        "caption": "水に たてものが うつる アラヤネスの 中庭(なかにわ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Patio_de_los_Arrayanes_Alhambra_02_2014.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 858,
+        "file": "photos/53b.webp"
+      }
+    ]
+  },
+  "54": {
+    "id": 54,
+    "stats": [
+      [
+        "南の とうの 高さ",
+        "157.22 m"
+      ],
+      [
+        "北の とうの 高さ",
+        "157.18 m"
+      ],
+      [
+        "南の とうの 見はらし台まで",
+        "533だん"
+      ]
+    ],
+    "compare": "50 m走(そう)の コースを 3本 つないで たてても、南の とうの 先までは まだ 7 m 22 cm あるよ。",
+    "lessons": [
+      [
+        "とうを のぼる とちゅうに 何が ある？",
+        "ぐるぐる まわる かいだんを のぼるよ。とちゅうには 大きな かねの へやが あって、大聖堂(だいせいどう)に ある 12この かねの うち 8こが ここに あるんだ。見はらし台は 地上(ちじょう)から 約(やく)100 mだよ。"
+      ],
+      [
+        "できるまでに 何年も かかったの？",
+        "つくり はじめたのは 1248年。工事(こうじ)が とまっていた 長い 時間も 入れると、できあがるまでに 632年！ 1842年に むかしの 計画(けいかく)を ひきついで 工事(こうじ)が また はじまり、1880年に できたんだ。"
+      ]
+    ],
+    "tryIt": "紙に 2本の とうを かこう。先を 4 cmだけ ずらして みてね。とうを もっと 長く かいたら、その ちがいは 目立つかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/292/"
+      ],
+      [
+        "ケルン大聖堂「数字で見る大聖堂」（ドイツ語）",
+        "https://www.koelner-dom.de/erleben/der-dom-in-zahlen"
+      ],
+      [
+        "ケルン大聖堂「塔の見学」（英語）",
+        "https://tickets.koelner-dom.de/en/turmbesteigung"
+      ],
+      [
+        "ケルン大聖堂「発掘と建物の歴史」（ドイツ語）",
+        "https://www.koelner-dom.de/erleben/domgrabung"
+      ]
+    ],
+    "area": {
+      "ha": 0.874,
+      "url": "https://whc.unesco.org/en/list/292/",
+      "label": "ドイツのケルン大聖堂の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Kölner Dom von Osten.jpg",
+        "artist": "Thomas Wolf, www.foto-tw.de",
+        "caption": "ケルン大聖堂(だいせいどう)の ふたつの とう",
+        "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_von_Osten.jpg",
+        "license": "CC BY-SA 3.0 de",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "width": 890,
+        "height": 1400,
+        "file": "photos/54.webp"
+      },
+      {
+        "name": "Cathedral main entrance b.jpg",
+        "artist": "Yoceto",
+        "caption": "入り口を かこむ こまかな ほりもの",
+        "url": "https://commons.wikimedia.org/wiki/File:Cathedral_main_entrance_b.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1280,
+        "height": 1008,
+        "file": "photos/54b.webp"
+      }
+    ]
+  },
+  "55": {
+    "id": 55,
+    "stats": [
+      [
+        "ベレンの とうの 高さ",
+        "約(やく)30 m"
+      ],
+      [
+        "大ほうを 出す ための あな",
+        "16こ"
+      ],
+      [
+        "とうが できた 年",
+        "1520年"
+      ]
+    ],
+    "compare": "とうの 高さは、長さ 1 mの ものさしを たてに 30本 つないだ くらいだよ。",
+    "lessons": [
+      [
+        "サイは どのくらい ふねに のっていたの？",
+        "王さまからの おくりもので、サイは 4か月も 海を わたったんだ。とうを つくっていた ばしょで ふねから おりたよ。ポルトガルで 生きた サイを 見るのは はじめてで、みんな おどろいたんだって。"
+      ],
+      [
+        "たてものの 上と 下で 形が ちがうのは なぜ？",
+        "水べに つき出た 広い ところは、ふねを むかえうつ ための ばしょ。水の すぐ 上に 大ほうを 出す あなが ならぶよ。上に のびる ほそい とうには、天じょうが まるく なった へやが 四つ あるんだ。"
+      ]
+    ],
+    "tryIt": "海の たびを 思いうかべて、とうの かべを かざって みよう。本ものの とうには、ふねで つかう ような 太い ロープの かざりも あるよ。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/263/"
+      ],
+      [
+        "リスボン観光局「ベレンの塔のサイ」（英語）",
+        "https://www.visitlisboa.com/en/articles/a-rhinoceros-in-the-belem-tower"
+      ],
+      [
+        "ポルトガル文化遺産庁「ベレンの塔」（ポルトガル語）",
+        "https://www.patrimoniocultural.gov.pt/pat_mun/torre-de-belem/"
+      ],
+      [
+        "ポルトガル文化遺産庁「建築の記録」（ポルトガル語）",
+        "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=323060"
+      ],
+      [
+        "リスボン市「塔と同じ高さのツリー」（ポルトガル語）",
+        "https://www.lisboa.pt/cidade-informa/noticias/detalhe/esta-oficialmente-aberta-a-quadra-natalicia-em-lisboa"
+      ]
+    ],
+    "area": {
+      "ha": 2.66,
+      "url": "https://whc.unesco.org/en/list/263/",
+      "label": "リスボンのジェロニモス修道院とベレンの塔を合わせた登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Lisboa Lisbon Lissabon.jpg",
+        "artist": "Bert K.",
+        "caption": "川の そばの ベレンの とう",
+        "url": "https://commons.wikimedia.org/wiki/File:Lisboa_Lisbon_Lissabon.jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "width": 1280,
+        "height": 886,
+        "file": "photos/55.webp"
+      },
+      {
+        "name": "Belem.Torre04.jpg",
+        "artist": "Georges Jansoone",
+        "caption": "とうの 上に ある 小さな やね",
+        "url": "https://commons.wikimedia.org/wiki/File:Belem.Torre04.jpg",
+        "license": "CC BY 2.5",
+        "terms": "https://creativecommons.org/licenses/by/2.5",
+        "width": 960,
+        "height": 1280,
+        "file": "photos/55b.webp"
+      }
+    ]
+  },
+  "56": {
+    "id": 56,
+    "stats": [
+      [
+        "カレル橋(ばし)の 長さ",
+        "約(やく)516 m"
+      ],
+      [
+        "橋(はし)の はば",
+        "9.5 m"
+      ],
+      [
+        "アーチの 数",
+        "16こ"
+      ]
+    ],
+    "compare": "長さ 50 mの コースを 10本 つないでも、むこうぎしまで あと 16 mほど あるよ。",
+    "lessons": [
+      [
+        "アーチは ぜんぶ 同じ 大きさ？",
+        "にた 形でも、アーチの はばは せまい ところで 約(やく)17 m、広い ところでは 約(やく)23 m。砂(すな)の つぶが かたまって できた 砂岩(さがん)という 石を、ブロックに して くんであるよ。"
+      ],
+      [
+        "川の そばの ひげを はやした 顔は 何の ため？",
+        "昔(むかし)の 人は、石に ほった 顔を 目じるしに、川の 水の 高さを 見ていたよ。この 顔は、カレル橋(ばし)の 前に あった 橋(はし)の 一部(いちぶ)で、今は 川べの かべに のこっているんだ。"
+      ]
+    ],
+    "tryIt": "紙に 顔を かいて、その 上に 青い 紙を 下から かさねよう。あご、口、はな。水が どこまで 来たか、ことばで しらせて みよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/616/"
+      ],
+      [
+        "プラハ市観光局「カレル橋と昔の橋」（英語）",
+        "https://prague.eu/en/objevujte/charles-bridge-karluv-most"
+      ]
+    ],
+    "area": {
+      "ha": 1106.36,
+      "url": "https://whc.unesco.org/en/list/616/",
+      "label": "カレル橋を含むプラハ歴史地区とプルーホニツェ公園の登録範囲の合計"
+    },
+    "photos": [
+      {
+        "name": "Charles Bridge (Karlův most), Vltava River, Prague, 2015.jpg",
+        "artist": "Peter K Burian",
+        "caption": "プラハを ながれる 川と カレル橋(ばし)",
+        "url": "https://commons.wikimedia.org/wiki/File:Charles_Bridge_(Karl%C5%AFv_most),_Vltava_River,_Prague,_2015.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 796,
+        "file": "photos/56.webp"
+      },
+      {
+        "name": "Charles bridge and the Castle.jpg",
+        "artist": "Nakl. pohlednic Z. Broz, Praha",
+        "caption": "むかしの カレル橋(ばし)の 絵(え)はがき",
+        "url": "https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg",
+        "width": 1200,
+        "height": 758,
+        "file": "photos/56b.webp"
+      }
+    ]
+  },
+  "57": {
+    "id": 57,
+    "stats": [
+      [
+        "大広間(おおひろま)の 長さ",
+        "43 m"
+      ],
+      [
+        "大広間(おおひろま)の はば",
+        "約(やく)10 m"
+      ],
+      [
+        "庭(にわ)の 東から 西まで",
+        "1.2 km"
+      ]
+    ],
+    "compare": "庭(にわ)の 東から 西までの きょりは 1,200 m。1しゅう 200 mの 校庭(こうてい)の トラックなら 6しゅう分だよ。",
+    "lessons": [
+      [
+        "電気が なかった ころは どうしたの？",
+        "大広間(おおひろま)には、木を ほって 金色(きんいろ)に した 大きな シャンデリアが 二つ あるよ。昔(むかし)は ろうそくを つけていたんだ。1898年に 電気が とおると、へやを 868この 電球(でんきゅう)で てらしたよ。"
+      ],
+      [
+        "今も ろうそくの 火を つけるの？",
+        "ろうそくの ように ゆらゆら ひかる あかりを よく 見ると、じつは 電気で ひかる ライトだよ。中に きらきらした クリスタルを 入れて、昔(むかし)の 火の ゆらぎを まねしているんだ。"
+      ]
+    ],
+    "tryIt": "紙に おいわいの へやを かいて みよう。まどから 入った 光が、かがみに あたった あと、どこへ すすむか 線で かいてみてね。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/786/"
+      ],
+      [
+        "シェーンブルン宮殿「大広間と照明の歴史」（英語）",
+        "https://www.schoenbrunn.at/en/about-schoenbrunn/the-palace/tour-of-the-palace/great-gallery"
+      ],
+      [
+        "シェーンブルン宮殿「庭園の広がり」（英語）",
+        "https://www.schoenbrunn.at/en/about-schoenbrunn/gardens/"
+      ]
+    ],
+    "area": {
+      "ha": 186.28,
+      "url": "https://whc.unesco.org/en/list/786/",
+      "label": "シェーンブルン宮殿と庭園群の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Wien - Schloss Schönbrunn.JPG",
+        "artist": "C.Stadler/Bwag",
+        "caption": "ウィーンの シェーンブルン宮殿(きゅうでん)と 庭(にわ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 874,
+        "file": "photos/57.webp"
+      },
+      {
+        "name": "Schloss Schönbrunn Wien 2014 (Zuschnitt 2).jpg",
+        "artist": "Thomas Wolf, www.foto-tw.de",
+        "caption": "まん中の まどを さがしてみよう",
+        "url": "https://commons.wikimedia.org/wiki/File:Schloss_Sch%C3%B6nbrunn_Wien_2014_(Zuschnitt_2).jpg",
+        "license": "CC BY-SA 3.0 de",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "width": 1280,
+        "height": 802,
+        "file": "photos/57b.webp"
+      }
+    ]
+  },
+  "58": {
+    "id": 58,
+    "stats": [
+      [
+        "あつまりが はじまった 年",
+        "930年"
+      ],
+      [
+        "小屋(こや)の あと",
+        "約(やく)50けん分"
+      ],
+      [
+        "公園の おもな 見どころを めぐる 道",
+        "約(やく)3〜4 km"
+      ]
+    ],
+    "compare": "公園の 道を 3 km 歩くと、1しゅう 200 mの トラックを 15しゅう するのと 同じ きょりだよ。",
+    "lessons": [
+      [
+        "きまりを どう つたえたの？",
+        "昔(むかし)は、きまりを おぼえて、声に 出して みんなに つたえたんだ。その ばしょは「法律(ほうりつ)の 岩(いわ)」と よばれるよ。あつまった 人が つかった、草の 生えた 土や 石で つくった 小屋(こや)の あとも のこっているよ。"
+      ],
+      [
+        "大地の われ目は、どうして できたの？",
+        "地球(ちきゅう)の 表面(ひょうめん)は、プレートという 大きな 岩(いわ)の いたに わかれているよ。ここは いたと いたが はなれていく ところ。大地が 左右に ひっぱられ、大きな われ目が できたんだ。"
+      ]
+    ],
+    "tryIt": "友だちと みじかい きまりを 三つ きめて、紙を 見ないで つたえよう。おぼえやすく するには、どんな くふうが できるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/1152/"
+      ],
+      [
+        "シンクヴェトリル国立公園「集会と大地」（英語・PDF）",
+        "https://www.thingvellir.is/media/50sjoa24/brouchure_english_2019.pdf#page=2"
+      ],
+      [
+        "国立公園「見どころと歩く道」（英語・PDF）",
+        "https://www.thingvellir.is/media/4zuggtgv/kort_gunnar_thinghelgi_enska_minnst.pdf#page=1"
+      ],
+      [
+        "国立公園「大地の動き」（英語）",
+        "https://www.thingvellir.is/en/education/nature/tectonic-movements/"
+      ]
+    ],
+    "area": {
+      "ha": 9270,
+      "url": "https://whc.unesco.org/en/list/1152/",
+      "label": "国の集会が行われた場所を含むシンクヴェトリル国立公園の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Þingvellir from the information centre.JPG",
+        "artist": "Ivan Sabljak",
+        "caption": "シンクヴェトリルの ひらけた 大地(だいち)",
+        "url": "https://commons.wikimedia.org/wiki/File:%C3%9Eingvellir_from_the_information_centre.JPG",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/58.webp"
+      },
+      {
+        "name": "Cañón Flosagja, Parque Nacional de Þingvellir, Suðurland, Islandia, 2014-08-16, DD 040.JPG",
+        "artist": "Diego Delso",
+        "caption": "大地(だいち)の われ目に たまる 水",
+        "url": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3n_Flosagja,_Parque_Nacional_de_%C3%9Eingvellir,_Su%C3%B0urland,_Islandia,_2014-08-16,_DD_040.JPG",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/58b.webp"
+      }
+    ]
+  },
+  "59": {
+    "id": 59,
+    "stats": [
+      [
+        "今も のこる 風車(ふうしゃ)",
+        "19基(き)"
+      ],
+      [
+        "1738年から 1740年に できた 2列(れつ)の 風車(ふうしゃ)",
+        "16基(き)"
+      ],
+      [
+        "2列(れつ)の 風車(ふうしゃ)を ささえる 木の くいの 長さ",
+        "約(やく)19 m"
+      ]
+    ],
+    "compare": "木の くい 1本の 長さは、25 mプールより 6 mほど 短いよ。それを 地面(じめん)に うちこんだんだ。",
+    "lessons": [
+      [
+        "風車(ふうしゃ)の 下には 何が あるの？",
+        "大きくて おもい 風車(ふうしゃ)を やわらかい 土の 上に おくと、しずんで しまうね。そこで、水を ためる ばしょの まわりの 土手を 高くし、長い 木の くいを うって、しっかりした 土台(どだい)を つくったよ。"
+      ],
+      [
+        "風が ふかない 日は どうしたの？",
+        "風が よわかったり、雨が たくさん ふったりすると、風車(ふうしゃ)だけでは 水を くみきれないよ。そこで、1868年に 石炭(せきたん)を もやして つくった 水蒸気(すいじょうき)の 力で、ポンプを うごかす しせつも できたんだ。"
+      ]
+    ],
+    "tryIt": "紙の 上に 小さな 風車(ふうしゃ)を 2列(れつ)に ならべて かこう。一方は まっすぐに、もう 一方は すこし ずつ ずらして。本ものも 2列(れつ)で ならび方が ちがうよ。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/818/"
+      ],
+      [
+        "キンデルダイク世界遺産財団「風車の歴史」（英語）",
+        "https://kinderdijk.nl/en/history-of-kinderdijk/"
+      ],
+      [
+        "同財団「風車とポンプ場」（英語）",
+        "https://kinderdijk.nl/en/windmills-pumping-stations/"
+      ],
+      [
+        "同財団「2列に並ぶ風車の秘密」（英語）",
+        "https://kinderdijk.nl/en/blogs/the-secret-behind-the-double-row-of-windmills/"
+      ]
+    ],
+    "area": {
+      "ha": 322,
+      "url": "https://whc.unesco.org/en/list/818/",
+      "label": "キンデルダイクとエルスハウトの風車、水路、干拓地などを含む登録範囲"
+    },
+    "photos": [
+      {
+        "name": "KinderdijkMolens02.jpg",
+        "artist": "Lucas Hirschegger",
+        "caption": "キンデルダイクの 水路(すいろ)に うつる 風車(ふうしゃ)",
+        "url": "https://commons.wikimedia.org/wiki/File:KinderdijkMolens02.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1280,
+        "height": 958,
+        "file": "photos/59.webp"
+      },
+      {
+        "name": "KinderdijkWindmills.jpg",
+        "artist": "Willard84",
+        "caption": "大きな はねと やねを 近くで 見てみよう",
+        "url": "https://commons.wikimedia.org/wiki/File:KinderdijkWindmills.jpg",
+        "license": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "width": 1280,
+        "height": 1276,
+        "file": "photos/59b.webp"
+      }
+    ]
+  },
+  "60": {
+    "id": 60,
+    "stats": [
+      [
+        "デリンクユの 地下(ちか)の まちの ふかさ",
+        "約(やく)85 m"
+      ],
+      [
+        "空気を 通す たてあなの ふかさ",
+        "55 m"
+      ],
+      [
+        "見学できるように なった 年",
+        "1965年"
+      ]
+    ],
+    "compare": "地下(ちか)の まちの ふかさは、25 mプールを 三つ たてに つないでも、まだ 10 mほど 足りないよ。",
+    "lessons": [
+      [
+        "地下(ちか)にも まちが あるの？",
+        "人びとは 身を まもる ために、やわらかい 岩(いわ)を ほって へやを つくり、長い とおり道で つないだよ。デリンクユには 食どうや 教会(きょうかい)も あるんだ。空気を 通す たてあなは、井戸(いど)にも なったよ。"
+      ],
+      [
+        "どうぶつは どこに いたの？",
+        "地下(ちか)の まちでは 入り口の 近くに、馬などの どうぶつの へやを つくる ことが 多かったんだ。大きな どうぶつを、せまい 道を とおって ずっと 下まで つれていくのは たいへんだよね。"
+      ]
+    ],
+    "tryIt": "きみが 岩(いわ)の 中に まちを つくるなら、どんな へやが いる？ 地面(じめん)に つながる 空気の とおり道も わすれずに かこう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/357/"
+      ],
+      [
+        "トルコ文化観光省「カッパドキアの地下都市」（英語・PDF）",
+        "https://muze.gov.tr/s3/MysFileLibrary/cbd66a65-27a7-4ff1-8a20-fcb3e4a7a650.pdf#page=2"
+      ],
+      [
+        "トルコ政府観光案内「デリンクユ」（英語）",
+        "https://goturkiye.com/culturaljourneys/the-depths-of-the-earth-and-the-colors-of-the-sky"
+      ],
+      [
+        "トルコ科学技術研究会議の公開資料「きのこ岩のでき方」（英語）",
+        "https://aperta.ulakbim.gov.tr/records/86655"
+      ],
+      [
+        "トルコ大統領府広報局「カッパドキアの地形」（英語）",
+        "https://www.iletisim.gov.tr/english/dis_basinda_turkiye/detay/ortahisar-in-cappadocia-enters-list-of-worlds-most-beautiful-villages-orient"
+      ]
+    ],
+    "area": {
+      "ha": 9883.81,
+      "url": "https://whc.unesco.org/en/list/357/",
+      "label": "ギョレメ国立公園と、地下都市などを含むカッパドキアの岩石遺跡群の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Göreme town and valley 2015.JPG",
+        "artist": "MusikAnimal",
+        "caption": "カッパドキアの ギョレメの まちと 白い いわ",
+        "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6reme_town_and_valley_2015.JPG",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/60.webp"
+      },
+      {
+        "name": "Autumn in Göreme Valley.jpg",
+        "artist": "Emrahuygun",
+        "caption": "いくつもの 色が かさなる たに",
+        "url": "https://commons.wikimedia.org/wiki/File:Autumn_in_G%C3%B6reme_Valley.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 854,
+        "file": "photos/60b.webp"
+      }
+    ]
+  },
+  "61": {
+    "id": 61,
+    "stats": [
+      [
+        "世界遺産(せかいいさん)に とうろくされた 広さ",
+        "3.03 ha"
+      ],
+      [
+        "外の かべに つくられた 出入り口",
+        "2つ"
+      ],
+      [
+        "ワルザザートの まちからの きょり",
+        "約(やく)30 km"
+      ]
+    ],
+    "compare": "3.03 haは、たて 100 m、よこ 100 mの 四角を 三つ ならべた より、少し 広いよ。",
+    "lessons": [
+      [
+        "家の 上の ほうに、何が あるの？",
+        "小さな 家の となりに、すみに 高い とうの ある 家も 立っているよ。上の ほうには、ねんどで つくった れんがで かざりの もようを つけたんだ。おなじ 土から、かべも かざりも できるね。"
+      ],
+      [
+        "村には、どんな 人が 来たの？",
+        "むかし、ここは サハラさばくの 南の 地方(ちほう)と マラケシュの まちを むすぶ、ものを 売り買いする 人たちの 通り道。村には、ものを はこんで たびを する 人が とまる やども あったよ。"
+      ]
+    ],
+    "tryIt": "つみ木を 家に みたてて、まわりを かべで かこって みよう。入り口を 二つ あけたら、どの 家にも たどりつけるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/444/"
+      ],
+      [
+        "モロッコ政府観光局「ワルザザートとアイト・ベン・ハドゥ」（英語・PDF）",
+        "https://www.visitmorocco.com/sites/default/files/atoms/files/Ouarzazate%20ENG.pdf#page=6"
+      ]
+    ],
+    "area": {
+      "ha": 3.03,
+      "url": "https://whc.unesco.org/en/list/444/",
+      "label": "アイト・ベン・ハドゥの集落の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Ksar Aït Benhaddou, Marocco (أيت بن حدو، المغرب, ⴰⵢⵜ ⵃⴰⴷⴷⵓ).jpg",
+        "artist": "Petar Milošević",
+        "caption": "土で できた アイト・ベン・ハドゥの いえと とう",
+        "url": "https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_(%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93).jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 792,
+        "file": "photos/61.webp"
+      },
+      {
+        "name": "Kasbahs in Aït Benhaddou.JPG",
+        "artist": "Donar Reiskoffer",
+        "caption": "日の 光で 赤く そまる かべ",
+        "url": "https://commons.wikimedia.org/wiki/File:Kasbahs_in_A%C3%AFt_Benhaddou.JPG",
+        "license": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/61b.webp"
+      }
+    ]
+  },
+  "62": {
+    "id": 62,
+    "stats": [
+      [
+        "岩(いわ)を ほって つくった 教会(きょうかい)の 数",
+        "11こ"
+      ],
+      [
+        "聖(せい)ギオルギス教会(きょうかい)の 高さ",
+        "約(やく)12 m"
+      ],
+      [
+        "ラリベラの まちの 海からの 高さ",
+        "約(やく)2,500 m"
+      ]
+    ],
+    "compare": "聖(せい)ギオルギス教会(きょうかい)は、たても よこも 高さも 約(やく)12 m。1 mの ものさしを 12本 つないだ 長さだよ。",
+    "lessons": [
+      [
+        "どうやって、となりの 教会(きょうかい)へ 行くの？",
+        "まちを ながれる ヨルダン川の 北と 南に、教会(きょうかい)が あつまっているよ。少し はなれた 聖(せい)ギオルギス教会(きょうかい)へも、岩(いわ)を ほって つくった 深い 道が つながっているんだ。"
+      ],
+      [
+        "ほった あなに 雨が 入ったら？",
+        "地面(じめん)を ほり下げた ところに 教会(きょうかい)が あると、雨の 水が ながれこんで しまうね。そこで 人が 通る 道の ほかに、水を 外に にがす みぞも ほったよ。水の 通り道を つくったんだ。"
+      ]
+    ],
+    "tryIt": "ねんどの かたまりを、上から ゆびで おして、十字の ところだけ 高く のこせるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/18/"
+      ],
+      [
+        "ユネスコ「世界遺産を通じた地域づくり」第31号（英語・PDF）",
+        "https://whc.unesco.org/documents/publi_wh_papers_31_en.pdf#page=97"
+      ],
+      [
+        "ユネスコ「ラリベラ調査報告」（英語・PDF）",
+        "https://whc.unesco.org/document/8950#page=30"
+      ]
+    ],
+    "photos": [
+      {
+        "name": "Bete Giyorgis Lalibela Ethiopia.jpg",
+        "artist": "Jialiang Gao www.peace-on-earth.org",
+        "caption": "上から 見た 聖(せい)ギオルギス教会(きょうかい)の 十字(じゅうじ)の やね",
+        "url": "https://commons.wikimedia.org/wiki/File:Bete_Giyorgis_Lalibela_Ethiopia.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 900,
+        "height": 585,
+        "file": "photos/62.webp"
+      },
+      {
+        "name": "Lalibela, san giorgio, esterno 24.jpg",
+        "artist": "Sailko",
+        "caption": "地面(じめん)の 下へ つづく いわの かべ",
+        "url": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg",
+        "license": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "width": 1280,
+        "height": 1109,
+        "file": "photos/62b.webp"
+      }
+    ]
+  },
+  "63": {
+    "id": 63,
+    "stats": [
+      [
+        "ビッグ・ダディという 砂丘(さきゅう)の 高さ",
+        "約(やく)325 m"
+      ],
+      [
+        "45番の 砂丘(さきゅう)の 高さ",
+        "約(やく)80 m"
+      ],
+      [
+        "45番の 砂丘(さきゅう)を つくる すなは いつの もの？",
+        "約(やく)500万(まん)年前"
+      ]
+    ],
+    "compare": "ビッグ・ダディの 高さは、25 mプールを たてに 13こ つないだ くらい。小さな すなの つぶが こんなに 高く つもるんだね。",
+    "lessons": [
+      [
+        "こんなに たくさんの すなが、どこから 来たの？",
+        "すなの つぶの 長い たびを おって みよう。まず、オレンジ川が すなを 海に はこぶよ。つぎは 海の 水の ながれに のって、北の はまべへ。そこからは 風が すなを まき上げて、陸(りく)の おくへ はこぶんだ。"
+      ],
+      [
+        "空から 見たら、星が 見える？",
+        "海の 近くでは、海からの 風が 三日月の ような 砂丘(さきゅう)を つくるよ。もっと 陸(りく)の おくには、いろいろな むきから 風が ふいて できる、星の ような 形の 砂丘(さきゅう)も あるんだ。"
+      ]
+    ],
+    "tryIt": "紙の 上に 川と 海と はまべを かいて、すなつぶの たびを 3本の やじるしで あらわして みよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/1430/"
+      ],
+      [
+        "アメリカ航空宇宙局「ナミブ砂海」（英語）",
+        "https://science.nasa.gov/earth/earth-observatory/namib-sand-sea-149130/"
+      ],
+      [
+        "アメリカ航空宇宙局「ナミブ砂漠の高い砂丘」（英語）",
+        "https://science.nasa.gov/earth/earth-observatory/high-dunes-in-the-namib-desert-3866/"
+      ]
+    ],
+    "area": {
+      "ha": 3077700,
+      "url": "https://whc.unesco.org/en/list/1430/",
+      "label": "ナミブ砂漠のうち、海沿いに広がる砂丘などの登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Namib-Naukluft Sand Dunes (2011) original.jpg",
+        "artist": "Yathin S Krishnappa",
+        "caption": "ナミブ砂海(さかい)の すなの 山と かげ",
+        "url": "https://commons.wikimedia.org/wiki/File:Namib-Naukluft_Sand_Dunes_(2011)_original.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/63.webp"
+      },
+      {
+        "name": "28 Abgestorbene Bäume im Dead Vlei in der Namib-Wüste, fotografiert 1997.jpg",
+        "artist": "Desertman",
+        "caption": "赤い すなの 山の 手前(てまえ)に 立つ かれ木",
+        "url": "https://commons.wikimedia.org/wiki/File:28_Abgestorbene_B%C3%A4ume_im_Dead_Vlei_in_der_Namib-W%C3%BCste,_fotografiert_1997.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 800,
+        "height": 535,
+        "file": "photos/63b.webp"
+      }
+    ]
+  },
+  "64": {
+    "id": 64,
+    "stats": [
+      [
+        "世界遺産(せかいいさん)に とうろくされた 広さ",
+        "2,023,590 ha"
+      ],
+      [
+        "ユネスコが しょうかいしている 鳥の なかま",
+        "482しゅるい"
+      ],
+      [
+        "草や 木などの なかま",
+        "1,061しゅるい"
+      ]
+    ],
+    "compare": "毎日 1しゅるいずつ ちがう 鳥に 出会えたら、365日 たっても、まだ 117しゅるい のこっているよ。",
+    "lessons": [
+      [
+        "どうして そんなに ゆっくり 来るの？",
+        "雨が ふるのは、とおく はなれた アンゴラの 高い 土地(とち)。水が 通る 道は、くねくね まがっていて、下りざかが とても ゆるやかなんだ。それで、大地を 水が おおう までに 何か月も かかるよ。"
+      ],
+      [
+        "ゾウは 水の ある ところが わかるの？",
+        "むれを ひきいる おとなの メスの ゾウは、水が のめる ばしょを おぼえているよ。何年も オカバンゴ・デルタに 来ていなくても、なかまを つれて もどって こられるんだ。"
+      ]
+    ],
+    "tryIt": "紙に 二つの 点を うって、まっすぐな 道と くねくねの 道を かこう。ひもを そわせて、長さを くらべて みよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/1432/"
+      ],
+      [
+        "アメリカ航空宇宙局「カラハリとオカバンゴ・デルタ」（英語）",
+        "https://science.nasa.gov/earth/earth-observatory/kalahari-and-okavango-delta-38367/"
+      ]
+    ],
+    "area": {
+      "ha": 2023590,
+      "url": "https://whc.unesco.org/en/list/1432/",
+      "label": "オカバンゴ川の流れが広がる湿地や季節によって水におおわれる草原などの登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Okavango Delta, Botswana1.jpg",
+        "artist": "Joachim Huber",
+        "caption": "草の 中を へびの ように まがる 水の 道",
+        "url": "https://commons.wikimedia.org/wiki/File:Okavango_Delta,_Botswana1.jpg",
+        "license": "CC BY-SA 2.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 1280,
+        "height": 851,
+        "file": "photos/64.webp"
+      },
+      {
+        "name": "Antílopes lechwes (Kobus leche), vista aérea del delta del Okavango, Botsuana, 2018-08-01, DD 27.jpg",
+        "artist": "Diego Delso",
+        "caption": "オカバンゴの 水べに あつまる リーチュエの なかま",
+        "url": "https://commons.wikimedia.org/wiki/File:Ant%C3%ADlopes_lechwes_(Kobus_leche),_vista_a%C3%A9rea_del_delta_del_Okavango,_Botsuana,_2018-08-01,_DD_27.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 809,
+        "file": "photos/64b.webp"
+      }
+    ]
+  },
+  "65": {
+    "id": 65,
+    "stats": [
+      [
+        "キングプロテアの 花の あつまりの 直径(ちょっけい)",
+        "約(やく)12〜30 cm"
+      ],
+      [
+        "そだった 木に 多い 高さ",
+        "約(やく)1 m"
+      ],
+      [
+        "大きく 元気な 木で ひときせつに できる 花の あつまり",
+        "6〜10こ ほど"
+      ]
+    ],
+    "compare": "大きな ものでは、花の あつまりの はばが 30 cmの ものさし 1本ぶんに なるよ。",
+    "lessons": [
+      [
+        "鳥の 頭が 花の お手つだいを する？",
+        "キングプロテアに タイヨウチョウの なかまなどが やってくるよ。みつを のもうと くちばしを 入れると、頭に 花粉(かふん)が つくんだ。つぎの 花に 頭が ふれると、花粉(かふん)を わたせるよ。"
+      ],
+      [
+        "山火事(やまかじ)の あとでも、めが 出るの？",
+        "この あたりには、しぜんに 山火事(やまかじ)が おきる ところが あるよ。キングプロテアには、土の 中に ふとい くきが あるんだ。そこに ねむっていた めから、火が とおった あとに また のびるよ。"
+      ]
+    ],
+    "tryIt": "紙に 30 cmの ものさしで 長さを はかって、大きな まるを かこう。自分(じぶん)の 手のひらを かさねると、どっちが 大きい？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/1007/"
+      ],
+      [
+        "南アフリカ国立生物多様性研究所「キングプロテア」（英語）",
+        "https://pza.sanbi.org/protea-cynaroides"
+      ],
+      [
+        "南アフリカ国立公園局「テーブルマウンテンの自然」（英語）",
+        "https://www.sanparks.org/parks/table-mountain/explore/natural-cultural-history"
+      ],
+      [
+        "国際自然保護連合「2025年の登録範囲の変更と面積」（英語・PDF）",
+        "https://whc.unesco.org/document/222513#page=2"
+      ],
+      [
+        "世界遺産委員会「登録範囲の変更承認」（英語）",
+        "https://whc.unesco.org/en/decisions/8917"
+      ]
+    ],
+    "area": {
+      "ha": 1089739.41,
+      "url": "https://whc.unesco.org/en/list/1007/",
+      "label": "テーブルマウンテンを含む保護地域群の合計（2025年の登録範囲変更を反映）"
+    },
+    "photos": [
+      {
+        "name": "Table Mountain DanieVDM.jpg",
+        "artist": "Danie van der Merwe from Cape Town, South Africa",
+        "caption": "海ごしに 見た テーブルマウンテン",
+        "url": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "width": 1280,
+        "height": 837,
+        "file": "photos/65.webp"
+      },
+      {
+        "name": "King Protea (Protea cynaroides) flower (30353071576).jpg",
+        "artist": "Bernard DUPONT from FRANCE",
+        "caption": "ケープタウンで さいた キングプロテアの 花",
+        "url": "https://commons.wikimedia.org/wiki/File:King_Protea_(Protea_cynaroides)_flower_(30353071576).jpg",
+        "license": "CC BY-SA 2.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "width": 1280,
+        "height": 1042,
+        "file": "photos/65b.webp"
+      }
+    ]
+  },
+  "66": {
+    "id": 66,
+    "stats": [
+      [
+        "とうろくされた 公園(こうえん)を あわせた 長さ",
+        "約(やく)400 km"
+      ],
+      [
+        "いちばん 広い ところの はば",
+        "約(やく)100 km"
+      ],
+      [
+        "国と 州(しゅう)が まもる 公園(こうえん)の 数",
+        "7つ"
+      ]
+    ],
+    "compare": "もし 毎日 10 kmずつ まっすぐ すすんだら、400 km すすむのに 40日 かかるよ。",
+    "lessons": [
+      [
+        "なぜ、こなが みずうみまで 来るの？",
+        "氷河(ひょうが)の 下では、岩(いわ)と 岩(いわ)が こすれあって、とても こまかい こなが できるよ。春に こおりが とけだすと、水が こなを はこぶんだ。こなは とても かるくて、水の 中に 長く ただようよ。"
+      ],
+      [
+        "みずうみの けしきを、おさいふに 入れられた？",
+        "モレーン湖(こ)と、うしろに 山が ならぶ けしきは、カナダの 20ドルの おさつの うらに えがかれた ことが あるよ。ここは バンフ国立公園(こくりつこうえん)の「十の みねの たに」という ばしょだよ。"
+      ]
+    ],
+    "tryIt": "きみなら どんな けしきを おさつに する？ 細長い 紙に、山と 水の けしきを かいて みよう。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/304/"
+      ],
+      [
+        "バンフ・レイクルイーズ観光局「氷河がつくる湖の色」（英語）",
+        "https://www.banfflakelouise.com/blog/paddles-in-banff-national-park"
+      ],
+      [
+        "カナダ銀行博物館「20ドル紙幣」（英語）",
+        "https://www.bankofcanadamuseum.ca/complete-bank-note-series/1969-1979-scenes-canada-series/scenes-canada-series-20-dollars/"
+      ]
+    ],
+    "area": {
+      "ha": 2360000,
+      "url": "https://whc.unesco.org/en/list/304/",
+      "label": "カナダの国立公園4か所と州立公園3か所の合計（ユネスコ登録情報の面積欄）"
+    },
+    "photos": [
+      {
+        "name": "Moraine Lake 17092005.jpg",
+        "artist": "Gorgo",
+        "caption": "カナディアン・ロッキーの モレーン湖(こ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/66.webp"
+      },
+      {
+        "name": "Moraine Lake in Banff National Park with floating woods.jpg",
+        "artist": "NingChien",
+        "caption": "モレーン湖(こ)の 水べから 見た 山",
+        "url": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_in_Banff_National_Park_with_floating_woods.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/66b.webp"
+      }
+    ]
+  },
+  "67": {
+    "id": 67,
+    "stats": [
+      [
+        "ククルカンの ピラミッドの 高さ",
+        "約(やく)30 m"
+      ],
+      [
+        "ピラミッドの そこに ある 四角の 一辺(いっぺん)",
+        "約(やく)55.5 m"
+      ],
+      [
+        "四つの かいだんの だんの 数",
+        "一つに 91だん"
+      ]
+    ],
+    "compare": "ピラミッドの 下の 四角の 一辺(いっぺん)は、50 m走(そう)の コースより 5 m 50 cmほど 長いよ。",
+    "lessons": [
+      [
+        "だんの 数を たすと、カレンダーに なる？",
+        "かいだんの だんを 四つぶん たして みよう。91と 91で 182。もう 一組(ひとくみ)の 182と あわせて 364。てっぺんの 台(だい)も 一つに 数えると 365。1年の 日の 数と つながりが あると 考えられているよ。"
+      ],
+      [
+        "光の 三角は、どうやって できるの？",
+        "ピラミッドは 大きな だんが 9つ かさなっているよ。3月や 9月の 夕方、ななめから 日が あたると、だんの かげが かいだんの よこの 石の 上に のびるんだ。かげの あいだに、三角の 光が のこるよ。"
+      ]
+    ],
+    "tryIt": "つみ木を だんだんに ならべよう。かいちゅうでんとうを よこから あてて、うごかすと、かげの 形は どう かわるかな？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/483/"
+      ],
+      [
+        "メキシコ国立人類学歴史研究所「チチェン・イッツァ」（スペイン語）",
+        "https://lugares.inah.gob.mx/es/node/6131"
+      ],
+      [
+        "同研究所「ククルカンの降臨と光の仕組み」（スペイン語・PDF）",
+        "https://www.inah.gob.mx/images/boletines/2026/180/Boletin_180.pdf#page=1"
+      ]
+    ],
+    "photos": [
+      {
+        "name": "Chichen Itza 3.jpg",
+        "artist": "Daniel Schwen",
+        "caption": "チチェン・イッツァの エル・カスティーヨ",
+        "url": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 681,
+        "file": "photos/67.webp"
+      },
+      {
+        "name": "ChichenItzaEquinox.jpg",
+        "artist": "ATSZ56",
+        "caption": "かいだんの 横(よこ)の 光と かげ",
+        "url": "https://commons.wikimedia.org/wiki/File:ChichenItzaEquinox.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:ChichenItzaEquinox.jpg",
+        "width": 1280,
+        "height": 960,
+        "file": "photos/67b.webp"
+      }
+    ]
+  },
+  "68": {
+    "id": 68,
+    "stats": [
+      [
+        "キリスト像(ぞう)の 体の 高さ",
+        "30 m"
+      ],
+      [
+        "足の 下に ある 台(だい)の 高さ",
+        "8 m"
+      ],
+      [
+        "ひろげた 手の ゆび先から ゆび先まで",
+        "28 m"
+      ]
+    ],
+    "compare": "ひろげた りょう手の はばは、25 mプールより 3 mも 長いよ。台(だい)と 体の 高さを あわせると 38 mだよ。",
+    "lessons": [
+      [
+        "山の 上から、どんな けしきが 見えるの？",
+        "キリスト像(ぞう)の ある 山からは、海が 陸(りく)の おくまで 入りこんだ グアナバラわんや、はまべ、まちが 見えるよ。海の そばの コパカバーナには、人が 外で たのしめる ところが つくられたんだ。"
+      ],
+      [
+        "山の 森にも、人の 手が くわわっているの？",
+        "チジュカの 森では、木を 切ったり、コーヒーの 畑(はたけ)を つくったり して、みどりが へったよ。1861年に 森を もどす 取り組みが はじまったんだ。木を うえて、しぜんに 新しい 木が そだつのを 助(たす)けたよ。"
+      ]
+    ],
+    "tryIt": "りょう手を ひろげて、ゆび先から ゆび先までを おうちの 人に はかって もらおう。きみの せの 高さと、どちらが 長い？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/1100/"
+      ],
+      [
+        "リオデジャネイロ州サン・ジョゼ市「キリスト像の大きさ」（ポルトガル語・PDF）",
+        "https://www.sjvriopreto.rj.gov.br/uploads/paginadinamica/33003/5_Ano___11_05_a_22_05.pdf#page=5"
+      ],
+      [
+        "ブラジル政府「チジュカ国立公園と森の再生」（ポルトガル語）",
+        "https://www.gov.br/icmbio/pt-br/assuntos/noticias/destaque/visitas-guiadas-aliam-historia-e-belezas-naturais"
+      ],
+      [
+        "アラゴアス州観光局「コルコバードの丘」（ポルトガル語）",
+        "https://destinoalagoas.setur.al.gov.br/brasil/rio-de-janeiro/cristo-redentor?atr=true&lang=PT"
+      ]
+    ],
+    "area": {
+      "ha": 7248.78,
+      "url": "https://whc.unesco.org/en/list/1100/",
+      "label": "チジュカ国立公園の山々や植物園、海辺の景観などを含む登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Pão de Açucar - Sugarloaf Mountain - Zuckerhut - 2022.jpg",
+        "artist": "Arne Müseler / www.arne-mueseler.com",
+        "caption": "リオデジャネイロの 海と 大きな いわ山",
+        "url": "https://commons.wikimedia.org/wiki/File:P%C3%A3o_de_A%C3%A7ucar_-_Sugarloaf_Mountain_-_Zuckerhut_-_2022.jpg",
+        "license": "CC BY-SA 3.0 de",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "width": 1280,
+        "height": 720,
+        "file": "photos/68.webp"
+      },
+      {
+        "name": "Cable Cars from Sugarloaf Mountain-Pao de Acucar - Rio de Janeiro - Brazil.jpg",
+        "artist": "Adam Jones, Ph.D.",
+        "caption": "いわ山へ のぼる ロープウェー",
+        "url": "https://commons.wikimedia.org/wiki/File:Cable_Cars_from_Sugarloaf_Mountain-Pao_de_Acucar_-_Rio_de_Janeiro_-_Brazil.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 853,
+        "file": "photos/68b.webp"
+      }
+    ]
+  },
+  "69": {
+    "id": 69,
+    "stats": [
+      [
+        "モアイの 大きさ（つくりかけも ふくむ）",
+        "約(やく)2〜20 m"
+      ],
+      [
+        "トンガリキの 台(だい)に ならぶ モアイ",
+        "15体(たい)"
+      ],
+      [
+        "しまに ある モアイの 見つもり",
+        "約(やく)900体(たい)"
+      ]
+    ],
+    "compare": "トンガリキの モアイと 同じ 数の 人で ならぶには、5人の チームが 三つ いるよ。5人、10人、15人！",
+    "lessons": [
+      [
+        "とちゅうで 止まった モアイが おしえて くれることは？",
+        "ラノ・ララクという 火山には、つくっている とちゅうの モアイが たくさん あるよ。まだ もとの 岩(いわ)と つながっている ものも あるんだ。できあがった ものと 見くらべると、つくり方を しらべられるよ。"
+      ],
+      [
+        "頭の 上の 赤い ものは 何？",
+        "モアイの 中には、頭に 赤い つつの ような 石を のせた ものが あるよ。プカオというんだ。体に よく つかわれた 黄いろっぽい 茶色の 石とは ちがう、べつの 火山で とれた 石だよ。"
+      ]
+    ],
+    "tryIt": "ねんどで モアイを つくって みよう。長い 耳や はなを つくったら、赤い プカオも のせて みてね。",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/715/"
+      ],
+      [
+        "チリ政府観光局「ラパ・ヌイの見どころ」（英語）",
+        "https://chile.travel/en/itineraries/itinerary-through-the-must-see-spots-of-rapa-nui/"
+      ],
+      [
+        "国際記念物遺跡会議「ラパ・ヌイ国立公園の評価書」（英語・PDF）",
+        "https://whc.unesco.org/archive/advisory_body_evaluation/715.pdf#page=2"
+      ]
+    ],
+    "area": {
+      "ha": 6666,
+      "url": "https://whc.unesco.org/en/list/715/",
+      "label": "イースター島と周りの小さな島に広がるラパ・ヌイ国立公園の登録範囲"
+    },
+    "photos": [
+      {
+        "name": "Ahu-Tongariki-2013.jpg",
+        "artist": "Bjørn Christian Tørrissen",
+        "caption": "ラパ・ヌイの アフ・トンガリキに ならぶ モアイ",
+        "url": "https://commons.wikimedia.org/wiki/File:Ahu-Tongariki-2013.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 917,
+        "file": "photos/69.webp"
+      },
+      {
+        "name": "Moai Rano raraku.jpg",
+        "artist": "Aurbina",
+        "caption": "ラノ・ララクの しゃめんに 立つ モアイ",
+        "url": "https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg",
+        "width": 1050,
+        "height": 1400,
+        "file": "photos/69b.webp"
+      }
+    ]
+  },
+  "70": {
+    "id": 70,
+    "stats": [
+      [
+        "グレート・ブルーホールの 直径(ちょっけい)",
+        "約(やく)300 m"
+      ],
+      [
+        "あなの 深(ふか)さ",
+        "120 mを こえる"
+      ],
+      [
+        "ベリーズ本土(ほんど)の 海べからの きょり",
+        "約(やく)80 km"
+      ]
+    ],
+    "compare": "あなの まん中を 通って、はしから はしまで わたる きょりは、50 m走(そう)の コースを 六つ つないだ くらい！",
+    "lessons": [
+      [
+        "海の 中に、どうして どうくつの あとが あるの？",
+        "地球(ちきゅう)の 水が たくさん こおりに なって、海の 水が いまより ひくかった ころが あるよ。その ころ、地面(じめん)の 下の 岩(いわ)が とけて どうくつが できたんだ。天じょうが くずれた あなは、いまでは 海の 中だよ。"
+      ],
+      [
+        "青い あなだけが 世界遺産(せかいいさん)なの？",
+        "七つの ばしょを あわせて、世界遺産(せかいいさん)に なったよ。ベリーズの 海べには、サンゴしょうの ほかに、すなの しまや マングローブの 森も あるんだ。ウミガメや マナティーの くらしを ささえているよ。"
+      ]
+    ],
+    "tryIt": "うすい 水色の 紙と こい 青の 紙で、上から 見た 海を つくろう。まるい あなは どっちの 色に する？",
+    "sources": [
+      [
+        "ユネスコ世界遺産センター（英語）",
+        "https://whc.unesco.org/en/list/764/"
+      ],
+      [
+        "アメリカ航空宇宙局「グレート・ブルーホール」（英語）",
+        "https://science.nasa.gov/earth/earth-observatory/great-blue-hole-belize-37741/"
+      ],
+      [
+        "アメリカ航空宇宙局「宇宙から見たライトハウス礁」（英語）",
+        "https://eol.jsc.nasa.gov/Collections/EarthObservatory/articles/LighthouseReefandtheGreatBlueHole.htm"
+      ],
+      [
+        "アメリカ航空宇宙局ジェット推進研究所「大きな穴のでき方」（英語）",
+        "https://asterweb.jpl.nasa.gov/gallery-detail.asp?name=bluehole"
+      ]
+    ],
+    "area": {
+      "ha": 96300,
+      "url": "https://whc.unesco.org/en/list/764/",
+      "label": "グレート・ブルーホールを含むベリーズ沿岸の七つの保護区の合計"
+    },
+    "photos": [
+      {
+        "name": "Great Blue Hole.jpg",
+        "artist": "U.S. Geological Survey (USGS)",
+        "caption": "ベリーズの グレート・ブルーホール",
+        "url": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg",
+        "width": 662,
+        "height": 515,
+        "file": "photos/70.webp"
+      },
+      {
+        "name": "Lighthouse Reef Belize.jpg",
+        "artist": "Jesse Allen",
+        "caption": "空から 見た ライトハウス・リーフ",
+        "url": "https://commons.wikimedia.org/wiki/File:Lighthouse_Reef_Belize.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/File:Lighthouse_Reef_Belize.jpg",
+        "width": 943,
+        "height": 1400,
+        "file": "photos/70b.webp"
       }
     ]
   }
