@@ -1,12 +1,12 @@
 @font-face {
   font-family: Maru;
-  src: url("../fonts/Maru.woff2?v=9") format("woff2");
+  src: url("../fonts/Maru.woff2?v=10.1") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }
 @font-face {
   font-family: Pop;
-  src: url("../fonts/Pop.woff2?v=9") format("woff2");
+  src: url("../fonts/Pop.woff2?v=10.1") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }

@@ -119,15 +119,11 @@
 @media (max-width:640px) {
   .catalogue .controls {justify-content:center;gap:13px}
   .catalogue .book-title {margin:auto;min-height:38px}
-  .catalogue .filters {display:grid;grid-template-columns:.85fr 1fr 1fr 1fr 1.23fr;gap:4px;width:100%}
   .catalogue .filters .pill {min-width:0;padding-inline:0;letter-spacing:-.02em}
   .world-stop strong {word-break:normal}
 }
 @media (min-width:641px) and (max-width:940px) {
   .passport .travel-cover {background-image:linear-gradient(90deg,#daf1ff 10%,transparent 85%),url(../images/world.webp)}
-}
-@media (max-width:350px) {
-  .catalogue .filters .pill {font-size:10.5px}
 }
 .world-spread {
   display:grid;
@@ -275,4 +271,14 @@
 @media (max-width:640px) {
   .expedition-filters {gap:7px;margin-bottom:12px}
   .expedition-filters button {font-size:clamp(11px,3.18vw,14px);padding:6px 10px;min-height:38px}
+}
+.pill.mixed, .course.mixed { --accent:#7344aa; --t:#7344aa }
+@media(max-width:640px) {
+  .catalogue .filters, .film-hall .film-filters {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px 5px; width:100%;
+  }
+  .catalogue .filters .pill,.film-hall .film-filters .pill {font-size:14px; min-height:44px}
+  .catalogue .filters .pill rt {font-size:9px}
+  .catalogue .filters .heart { grid-column:3; grid-row:1 }
+  .film-hall .film-filters .new { grid-column:3; grid-row:1 }
 }

@@ -9,7 +9,7 @@
   const films = window.FILMS;
   // A missing or stale catalogue must not leave a blank page on a slow connection.
   if (!all || !films || !fx || !sound || !window.ICONS || !window.makeStudyBook ||
-      !window.makeTrails || !window.tripRegions || !window.mountAtlas || !window.showWorld || all.length !== films.length ||
+      !window.makeTrails || !window.MEASURES || !window.tripRegions || !window.mountAtlas || !window.showWorld || all.length !== films.length ||
       films.some(({id}) => !byId(id) || !window.STUDY?.[id]?.photos?.length)) {
     root.innerHTML = `<section class="wrap inner" role="alert">
       <h1>ずかんが ひらけなかったよ</h1>
@@ -86,6 +86,7 @@
   const title = (s) => s.country && !/[一-龥]/.test(s.name)
     ? '<span class="abroad-name">' + s.name.replaceAll("・", "・<wbr>") + "</span>"
     : ruby(s.name, s.kana);
+  const kind = s => s.mixed ? "mixed" : s.nature ? "nature" : "culture";
   const siteBadge = (s) => s.mixed
     ? `<span class="type mixed">${icon("Earth",15)}複合遺産</span>` :
     `<span class="type ${s.nature ? "green" : "coral"}">${icon(s.nature ? "Leaf" : "Landmark", 15)}${s.nature ? "自然遺産" : "文化遺産"}</span>`;
@@ -111,7 +112,7 @@
     dialogBack,
     restoreFocus;
   const explore = window.makeTrails({
-    root, places, icon, showPlace, byId, title, book, escaped, shuffle,
+    root, places, kind, icon, showPlace, byId, title, book, escaped, shuffle,
     save, record, earn, fx, sound, canSave: () => canSave,
   });
   function notify(m) {
@@ -155,7 +156,8 @@
     unmountMap?.();
     unmountMap = null;
     const key = location.hash.substring(1);
-    const next = ["ranking", "missions", "world"].includes(key) ? key
+    const next = /^ranking(?:-|$)/.test(key) ? "ranking"
+      : ["missions", "world"].includes(key) ? key
       : /^mission-[0-9]+$/.test(key) ? (byId(key.slice(8)) ? "mission" : "missions") : key === "world-films" ? "theater"
       : pages.some((p) => p[0] === key) ? key : "home";
     if (panel.open) dismiss(true);
@@ -172,7 +174,7 @@
       theater: () => key === "world-films" ? theater("film-filter", "world") : theater(),
       quiz: quizHub,
       book: notebook,
-      ranking: explore.ranking,
+      ranking: () => explore.ranking(key),
       missions: explore.missions,
       mission: () => explore.play(byId(key.slice(8))),
     };
@@ -252,6 +254,7 @@
       ["world", "がいこく", "Earth"],
       ["culture", ruby("文化遺産", "ぶんかいさん"), "Landmark"],
       ["nature", ruby("自然遺産", "しぜんいさん"), "Leaf"],
+      ["mixed", ruby("複合遺産", "ふくごういさん"), "Earth"],
       ["heart", "おきにいり", "Heart"],
     ];
     $(".filters").innerHTML =
@@ -279,8 +282,7 @@
         (category === "new" && newSite(s)) ||
         (category === "japan" && !s.country) ||
         (category === "world" && s.country) ||
-        (category === "nature" && (s.nature || s.mixed)) ||
-        (category === "culture" && (!s.nature || s.mixed)) ||
+        category === kind(s) ||
         (category === "heart" && has("hearts", s.id));
       return (
         match &&
@@ -355,13 +357,12 @@
       ["world", "がいこく", "Earth"],
       ["culture", "ぶんか", "Landmark"],
       ["nature", "しぜん", "Leaf"],
+      ["mixed", "ふくごう", "Earth"],
     ];
     if (local) choices.push(["new", "まだ見てない", "Eye"]);
     const shown = places.filter((s) =>
       filter === "world" ? s.country :
-      filter === "nature" ? (s.nature || s.mixed) :
-      filter === "culture" ? (!s.nature || s.mixed) :
-      filter === "new" ? !has("films", s.id) : true,
+      filter === "new" ? !has("films", s.id) : filter === "all" || filter === kind(s),
     );
     const count = record.films.length;
     const types = [
@@ -779,7 +780,7 @@
  ${explore.links(true)}
  <div class="playground"><div class="quiz-options">${[
    ["world", "Earth", `がいこくの ${travelCount}もん`, "海を こえて クイズの たびへ！"],
-   ["mixed", "Dices", "おまかせ 5もん", "日本と せかいの たからものから 出るよ。"],
+   ["any", "Dices", "おまかせ 5もん", "日本と せかいの たからものから 出るよ。"],
    ["nature", "Trees", "しぜんの 5もん", "森や しまの ふしぎを 見つけよう。"],
    [
      "culture",
@@ -787,6 +788,7 @@
      "ぶんかの 5もん",
      "むかしの 人の くふうが わかるかな？",
    ],
+   ["mixed", "Earth", "ふくごうの 5もん", "ぶんかと しぜん、どちらも すごい！"],
    ["photo", "Camera", "しゃしんあて 5もん", "しゃしんを 見て、なまえを あてよう！"],
  ]
    .map(
@@ -810,7 +812,7 @@
       ? [byId(id)]
       : shuffle(
           places.filter((s) =>
-            key === "world" ? s.country : key === "nature" ? (s.nature || s.mixed) : key === "culture" ? (!s.nature || s.mixed) : true,
+            key === "world" ? s.country : ["culture", "nature", "mixed"].includes(key) ? kind(s) === key : true,
           ),
         )
           .sort(
@@ -934,7 +936,7 @@
  <h2 id="panelTitle">おうちの方へ</h2>
  <p>写真を見て「どこが気になる？」と聞いてみてください。「もっと くわしく」で大きさを比べ、クイズで確かめる遊び方がおすすめです。</p>
  <h3>掲載内容</h3>
- <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキア、ティカル国立公園は複合遺産で、文化と自然の両方で探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。ビクトリアの滝はザンビアとジンバブエで共有する遺産で、地図とミッションではザンビアから訪れます。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキア、ティカル国立公園は複合遺産です。文化遺産93件、自然遺産32件、複合遺産5件を分けて探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。ビクトリアの滝はザンビアとジンバブエで共有する遺産で、地図とミッションではザンビアから訪れます。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
  <h3>実写写真と広さの比較</h3>
  <p>世界遺産にゆかりのある実写写真を246点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。登録面積が確認できた123件を比較できます。タージ・マハルは庭園の概数を紹介し、水原華城やシギリヤなどとともに比較から外しました。</p>
  <p>画像生成やプログラムによるイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
@@ -942,6 +944,8 @@
  <h3>動画・音声・記録</h3>
  <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録、ミッションの星はこのブラウザに保存します。端末間の同期はありません。</p>
+ <h3>6つのランキング</h3>
+ <p>図鑑の中で数値が分かるものを比べます。広さは登録面積、登録年は最初に世界遺産に登録された年です。高さ・標高・長さ・横幅は、各遺産の見どころから項目ごとに一例を選びました。写真と測定対象が異なることがあります。高さは下から上、標高は海面からの高さです。概数も含めて表示値で順位を決め、範囲や下限だけの値は除いています。</p>
  <h3>制作・クレジット</h3>
  <p>オリジナル音楽「ちいさな旅じたく」。アニメのナレーションと図鑑の読み上げには ${out("https://voicevox.hiroshiba.jp/nemo/", "VOICEVOX Nemo")}（女声6）を使用しました。</p>
  <p>地図は ${out("https://www.naturalearthdata.com/", "Natural Earth")}、書体は Zen Maru Gothic と Mochiy Pop One、アイコンは Lucide を使用しました。</p>

@@ -373,3 +373,136 @@
   .tr-finder button { flex:1; justify-content:center }
   .tr-finder label { flex-basis:100% }
 }
+/* Six ways to compare. Keep every choice visible on a phone. */
+.tr-compare { max-width:1000px; padding-top:24px; animation:none }
+.tr-compare .tr-heading { display:flex; justify-content:center; align-items:center; gap:14px; margin:-48px auto 22px }
+.tr-compare .tr-heading span { width:53px; height:53px; margin:0; box-shadow:0 4px #f6cb5c }
+.tr-compare .tr-heading h1 { font-size:clamp(22px,3vw,31px) }
+.tr-metrics, .tr-by-kind { display:grid; gap:10px; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.tr-metrics button, .tr-by-kind button {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:12px 4px; background:white; min-height:65px; border:2px solid #e7dfcf;
+  border-radius:18px; box-shadow:0 3px 0 #eee5d0; position:relative;
+  color:var(--ink); font:700 clamp(16px,1.6vw,19px)/1.45 var(--pop);
+}
+.tr-compare rt { font:800 10px/1.15 var(--body) }
+.tr-metrics button { flex-direction:column; gap:3px; padding:10px 5px 9px; --tint:#fff3ca }
+.tr-metrics span { display:flex; min-height:35px; align-items:end }
+.tr-metrics .tr-area { --tint:#e4f6da }
+.tr-metrics .tr-height { --tint:#ffe7dc }
+.tr-metrics .tr-altitude { --tint:#def5fc }
+.tr-metrics .tr-width { --tint:#e5f5fb }
+.tr-metrics .tr-year { --tint:#f6e9ff }
+.tr-metrics svg { background:var(--tint); border-radius:18px; padding:2px 7px; width:75px; height:51px }
+.tr-metrics button[aria-pressed=true] { background:#ffedab; color:#65390b; border-color:#f29b1a; box-shadow:0 3px 0 #df7900 }
+.tr-metrics [aria-pressed=true] svg { background:#fff9e7 }
+.tr-metrics button[aria-pressed=true]::after {
+  content:""; width:11px; height:11px; position:absolute; bottom:-8px; background:#ffedab;
+  border-right:2px solid #e48b11; border-bottom:2px solid #e48b11; transform:rotate(45deg);
+}
+.tr-compare .tr-scale { margin:20px 0 13px; max-width:none; min-height:64px; padding:9px 16px; font-size:15px;
+  gap:9px; border:1px solid #f2db91; border-radius:16px; background:#fff6d8; line-height:1.7 }
+.tr-scale rt, .tr-ranked rt { font-size:.61em }
+.tr-by-kind { grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0 }
+.tr-compare .all { --kind:#186da6; --tint:#e6f6ff }
+.tr-compare .culture { --kind:#aa4225; --tint:#fff0e7 }
+.tr-compare .nature { --kind:#007657; --tint:#daf6e9 }
+.tr-compare .mixed { --kind:#7344aa; --tint:#f2e8ff }
+.tr-by-kind button { color:var(--kind); background:var(--tint); border-color:var(--tint); font-size:16px; border-radius:16px }
+.tr-by-kind small { font:800 14px/1.6 var(--body); border-radius:20px; padding:1px 8px; background:#ffffffbe }
+.tr-by-kind button[aria-pressed=true] { background:var(--kind); border-color:var(--kind); box-shadow:0 3px 0 #17304742 }
+.tr-by-kind [aria-pressed=true] small { color:var(--kind); background:white }
+.tr-by-kind button[aria-pressed=true]::before {
+  content:""; width:10px; height:5px; border-left:3px solid; border-bottom:3px solid; transform:rotate(-45deg) translateY(-2px);
+}
+.tr-by-kind button[aria-pressed=true] svg { display:none }
+.tr-compare .tr-order { flex-wrap:wrap; margin:16px 0; gap:6px }
+.tr-compare .tr-order button { min-height:42px; font-size:15px }
+.tr-compare .tr-order div:first-child { background:#e4eff3 }
+.tr-compare .tr-order div:first-child button { color:#305671 }
+.tr-compare .tr-order div:first-child button[aria-pressed=true] { background:#305671; color:#fff }
+.tr-results { display:flex; align-items:center; gap:10px; font-size:21px; margin:15px 0 12px; line-height:1.5; flex-wrap:wrap }
+.tr-results span { font:700 14px/1.7 var(--pop); color:#804500; background:#ffe48a; padding:2px 11px; border-radius:24px }
+.tr-results small { color:var(--muted); font:780 14px/1.5 var(--body); margin-left:auto }
+.tr-tag { display:inline-flex; align-items:center; gap:4px; background:var(--tint); color:var(--kind); border-radius:10px;
+  font-size:12px; padding:1px 7px; margin-left:8px; white-space:nowrap }
+.tr-measured { display:block; margin-top:7px; color:#32546c; font:800 15px/1.7 var(--body) }
+.tr-compare .tr-name .abroad-name { word-break:normal; overflow-wrap:anywhere }
+.tr-compare .tr-amount { max-width:225px; line-height:1.65; text-wrap:pretty }
+.tr-compare .tr-amount rt { font-size:10px }
+.tr-compare .tr-ranked .tr-amount small:last-child { line-height:1.6 }
+.tr-compare .tr-best .tr-amount { max-width:100%; padding-right:4px }
+.tr-empty { text-align:center; display:grid; justify-items:center; gap:15px; background:white; padding:22px 12px; border-radius:20px }
+.tr-empty button { display:flex; gap:5px; align-items:center; background:#ffda56; color:#643404; padding:12px 15px; border-radius:22px; font-size:15px }
+.tr-compare .tr-note { font-size:15px }
+@media (hover:hover) {
+  .tr-metrics button:hover, .tr-by-kind button:hover { transform:translateY(-2px); border-color:var(--kind,#ee9d22) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tr-metrics button[aria-pressed=true] svg { animation:tr-pop-in .32s ease-out }
+  @keyframes tr-pop-in { from { transform:scale(.82) rotate(-6deg) } 65% { transform:scale(1.08) rotate(2deg) } }
+}
+@media(max-width:870px) {
+  .tr-by-kind button { gap:4px; font-size:15px }
+  .tr-by-kind small { font-size:13px; padding:1px 5px }
+  .tr-compare .tr-order button { font-size:14px; padding:8px 12px }
+}
+@media(max-width:720px) {
+  .tr-compare .tr-heading { margin:-39px 0 14px auto; gap:9px }
+  .tr-compare .tr-heading span { height:36px; width:36px }
+  .tr-compare .tr-heading svg { width:24px }
+  .tr-compare .tr-heading h1 { font-size:clamp(17px,4.7vw,23px) }
+  .tr-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 6px }
+  .tr-metrics button { flex-direction:row; padding:4px 2px; gap:5px; min-height:55px; border-radius:14px; font-size:16px }
+  .tr-metrics span { min-height:0 }
+  .tr-metrics svg { width:45px; height:37px; padding:2px; border-radius:12px }
+  .tr-compare .tr-scale { margin:14px 0 9px; font-size:13px; padding:9px; gap:6px; min-height:70px; line-height:1.6 }
+  .tr-by-kind { gap:4px; margin:10px 0 14px }
+  .tr-by-kind button { flex-direction:column; padding:5px 1px; font-size:14px; gap:3px; min-height:63px; border-radius:12px }
+  .tr-by-kind button > span { display:flex; align-items:end; min-height:30px }
+  .tr-by-kind button svg, .tr-by-kind button[aria-pressed=true]::before { display:none }
+  .tr-by-kind button small { font-size:12px; line-height:1.45; border-radius:12px; padding:1px 8px }
+  .tr-by-kind rt,.tr-metrics rt { font-size:9px }
+  .tr-compare .tr-order { margin:10px 0 12px }
+  .tr-compare .tr-order button { padding:7px 9px; min-height:39px; font-size:13px }
+  .tr-results { font-size:18px; gap:6px; margin:10px 0 }
+  .tr-results small { font-size:12px }
+  .tr-results span { font-size:12px; padding:2px 7px }
+  .tr-tag { font-size:11px; padding-inline:5px; margin-left:5px }
+  .tr-measured { margin-top:4px; font-size:13px; line-height:1.6 }
+  .tr-compare .tr-ranked .tr-amount { padding:0; max-width:none; font-size:16px; line-height:1.5 }
+  .tr-compare .tr-rank { display:flex; align-items:center }
+  .tr-compare .tr-name>small { display:flex; flex-wrap:wrap; align-items:center; row-gap:3px }
+  .tr-compare .tr-note { font-size:14px; padding:12px }
+}
+@media(max-width:500px) {
+  .tr-compare .tr-order div { flex:1; justify-content:space-evenly; padding:3px }
+  .tr-compare .tr-order button { flex:auto; padding:6px; white-space:nowrap; font-size:13px }
+  .tr-metrics button { font-size:14px; gap:3px }
+  .tr-metrics svg { width:36px; height:32px }
+  .tr-metrics .tr-year svg { width:31px }
+  .tr-compare .tr-back { font-size:14px; gap:4px }
+}
+@media(max-width:395px) {
+  .tr-metrics button { font-size:13px; min-height:50px }
+  .tr-by-kind button { font-size:13px }
+  .tr-compare .tr-order div { flex:1 0 100% }
+  .tr-compare .tr-order button { padding-block:3px; min-height:36px }
+  .tr-compare { padding-top:8px }
+  .tr-by-kind rt { font-size:8px }
+}
+@media(max-width:350px) {
+  .tr-compare .tr-heading { gap:3px }
+  .tr-compare .tr-heading span { width:30px; height:30px }
+  .tr-metrics svg { width:31px; height:29px }
+  .tr-compare .tr-back { font-size:12px }
+  .tr-compare .tr-ranking .tr-ranked button { gap:4px 7px; grid-template-columns:25% minmax(0,1fr) 14px }
+  .tr-compare .tr-rank { font-size:13px; padding:3px 5px }
+  .tr-results small { font-size:11px }
+}
+@media(max-width:720px) and (max-height:710px) {
+  .tr-compare .tr-heading { margin-bottom:7px }
+  .tr-compare .tr-scale { margin:12px 0 7px; min-height:0; padding:6px 9px }
+  .tr-compare .tr-order, .tr-by-kind, .tr-results { margin-block:8px }
+  .tr-compare .tr-order { gap:4px }
+}

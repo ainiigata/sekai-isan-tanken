@@ -205,23 +205,23 @@ check("HTML", () => {
   }
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
   for (const script of ["scripts/places.js", "scripts/films.js", "scripts/world.js",
-    "scripts/study-data.js", "scripts/study.js", "scripts/trails.js"]) {
+    "scripts/study-data.js", "scripts/study.js", "scripts/measures.js", "scripts/trails.js"]) {
     assert.ok(scripts.includes(script) && scripts.indexOf(script) < scripts.indexOf("scripts/app.js"),
       script + " must load before app.js");
   }
   assert.match(app, /window\.FILMS/);
 });
-check("Edition 9 assets", () => {
+check("Edition 10 assets", () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
   const versioned = ["fonts/Pop.woff2", "styles/main.css", "styles/world.css", "styles/study.css",
     "styles/trails.css", "scripts/places.js", "scripts/films.js", "scripts/sound.js",
-    "scripts/world.js", "scripts/study-data.js", "scripts/study.js", "scripts/trails.js", "scripts/app.js"];
+    "scripts/world.js", "scripts/study-data.js", "scripts/study.js", "scripts/measures.js", "scripts/trails.js", "scripts/app.js"];
   for (const file of versioned) {
-    assert.ok(refs.includes(file + "?v=9"), "Missing or stale " + file);
+    assert.ok(refs.includes(file + "?v=10.1"), "Missing or stale " + file);
   }
   const css = text("styles/main.css");
   for (const font of ["Maru", "Pop"]) {
-    assert.ok(css.includes("../fonts/" + font + ".woff2?v=9"), "Stale font " + font);
+    assert.ok(css.includes("../fonts/" + font + ".woff2?v=10.1"), "Stale font " + font);
     assert.equal(read("fonts/" + font + ".woff2").toString("ascii", 0, 4), "wOF2");
   }
 });
@@ -361,6 +361,31 @@ require("./scripts/study-data.js");
 require("./scripts/study.js");
 const credits = text("photos.html");
 const studies = window.STUDY;
+require("./scripts/measures.js");
+check("Six rankings and separate heritage types", () => {
+  const totals = { culture:0, nature:0, mixed:0 };
+  for (const s of sites) {
+    totals[s.mixed ? "mixed" : s.nature ? "nature" : "culture"]++;
+    assert.ok(Number.isInteger(s.year), "Missing registration year " + s.id);
+  }
+  assert.deepEqual(totals, {culture:93,nature:32,mixed:5});
+  for (const [key,count] of Object.entries({height:35,altitude:11,length:45,width:23})) {
+    const entries = Object.entries(window.MEASURES[key]);
+    assert.equal(entries.length,count,key);
+    for (const [id,[index,metres]] of entries) {
+      const [label,display] = studies[id].stats[index];
+      const value = display.replaceAll(",", "").match(/([\d.]+) (km|cm|m)$/);
+      const at = key + " " + id + " " + label;
+      assert.ok(value && metres > 0 && Number.isFinite(metres),at);
+      assert.doesNotMatch(display, /[〜～]|以上|以下|こえる|より|ちょっと/,at);
+      const n = Number(value[1]);
+      assert.equal(metres,value[2]==="km" ? n*1000 : value[2]==="cm" ? n/100 : n,at);
+    }
+  }
+  assert.equal(window.MEASURES.altitude[17][1],3776);
+  assert.equal(window.MEASURES.height[17][1],20);
+  assert.equal(window.MEASURES.length[31][1],21196180);
+});
 const photos = Object.values(studies).flatMap((d) => d.photos);
 let htmlOut = "";
 const studyBook = window.makeStudyBook({
