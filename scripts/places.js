@@ -3168,5 +3168,995 @@ window.PLACES = [
       "channel": "UNESCO"
     },
     "image": "images/100.webp"
+  },
+  {
+    "id": 101,
+    "country": "LA",
+    "pin": [
+      102.13333,
+      19.88889
+    ],
+    "name": "ルアンパバーン",
+    "kana": "るあんぱばーん",
+    "official": "ルアンパバーンの町",
+    "year": 1995,
+    "pref": "ラオス",
+    "where": "ラオスの 北・メコン川と ナムカーン川が 出会う ところ",
+    "lead": "川と 川の あいだに 町！",
+    "story": "大きな メコン川に、ナムカーン川が 合わさるよ。ふたつの 川に はさまれた 町で、家を 見くらべよう。木で できた ラオスの むかしの 家。あれ？ レンガの 家にも 木の ベランダが ついているよ。ちがう 国の 家づくりの わざが、ひとつの 町で 出会ったんだ。",
+    "hint": "きみの まわりで、木が つかわれている ところを さがしてみよう。",
+    "question": "ルアンパバーンの むかしの 家で よく 見られる くみあわせは？",
+    "options": [
+      "こおりの 家に 雪の ベランダ",
+      "レンガの 家に 木の ベランダ",
+      "ガラスの 家に すなの ベランダ"
+    ],
+    "correct": 1,
+    "why": "木の 家を つくる ラオスの わざと、フランスから 来た レンガの 家の つくり方が 出会ったんだ。",
+    "source": "https://whc.unesco.org/en/list/479/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=bb7JahV72nQ",
+      "title": "Town of Luang Prabang (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/101.webp"
+  },
+  {
+    "id": 102,
+    "country": "MM",
+    "pin": [
+      94.88444,
+      21.14889
+    ],
+    "name": "バガン",
+    "kana": "ばがん",
+    "official": "バガン",
+    "year": 2019,
+    "pref": "ミャンマー",
+    "where": "ミャンマーの まん中・エーヤワディー川の そば",
+    "lead": "とうの 中に 入れるの？",
+    "story": "ひろい 野原に、とんがりぼうしの ような たてものが いっぱい！ ぶっとうと よばれる とうの 多くは、中が つまっていて、まわりを 歩いて おいのりするよ。おどうには 人が 入れる へやも あるんだ。中の かべに えが のこっている ところも あるよ。",
+    "hint": "しゃしんの 中で、入口の ある たてものを さがしてみよう。",
+    "question": "中が つまった ぶっとうでは、どこを 歩いて おいのりするの？",
+    "options": [
+      "とうの てっぺん",
+      "とうの 中の ろうか",
+      "とうの まわり"
+    ],
+    "correct": 2,
+    "why": "人が 入る へやの ない ぶっとうでは、外を ぐるりと まわるよ。おどうの 中には、ほとけさまの ぞうを おいた へやも あるんだ。",
+    "source": "https://whc.unesco.org/en/list/1588/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=otVD-eTS-5A",
+      "title": "Bagan (Myanmar) / TBS",
+      "channel": "UNESCO"
+    },
+    "image": "images/102.webp"
+  },
+  {
+    "id": 103,
+    "country": "KZ",
+    "pin": [
+      68.27106,
+      43.29769
+    ],
+    "name": "ヤサヴィー廟",
+    "kana": "やさゔぃーびょう",
+    "official": "ホージャ・アフマド・ヤサヴィー廟",
+    "year": 2003,
+    "pref": "カザフスタン",
+    "where": "カザフスタンの 南・トルキスタンの 町",
+    "lead": "青い ドームの 下に 何が？",
+    "story": "青くて まあるい やねを 見上げてみよう。ここは、イスラム教の 教えを つたえた ヤサヴィーさんを しのぶ たてもの。やねの 下には 大きな ひろまが あるよ。かべに 近づくと、色の ついた タイルが ならんで、大きな もように なっているんだ。",
+    "hint": "小さな 形が 何ども 出てくる ところを さがしてみよう。",
+    "question": "かべの 大きな もようを つくっているのは 何？",
+    "options": [
+      "色の ついた タイル",
+      "ならべた 本の せびょうし",
+      "木の はっぱ"
+    ],
+    "correct": 0,
+    "why": "小さな タイルを ならべると、遠くから 見ても わかる 大きな もようや 文字が できるんだ。",
+    "source": "https://whc.unesco.org/en/list/1103/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=3g6sDCPVqjI",
+      "title": "Mausoleum of Khoja Ahmed Yasawi (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/103.webp"
+  },
+  {
+    "id": 104,
+    "country": "KG",
+    "pin": [
+      72.78278,
+      40.53111
+    ],
+    "name": "スライマン・トー聖山",
+    "kana": "すらいまんとーせいざん",
+    "official": "スライマン・トー聖山",
+    "year": 2009,
+    "pref": "キルギス",
+    "where": "キルギスの 南・オシュの 町",
+    "lead": "山の てっぺんが 5つ？",
+    "story": "町の うしろに、でこぼこの 山が 見えるよ。高く とび出た ところを、ひとつ、ふたつ、と かぞえてみよう。大きな みねが 5つ！ むかしの たび人には、遠くからも わかる 目じるしだったんだ。山に 近づくと、岩に きざんだ 人や どうぶつの えも 見つかるよ。",
+    "hint": "この 山を 目じるしに するなら、どんな 形に かく？",
+    "question": "遠くから 来る たび人の 目じるしに なったのは？",
+    "options": [
+      "岩に きざんだ 小さな え",
+      "5つの みねが ある 山",
+      "山の 中の ほらあな"
+    ],
+    "correct": 1,
+    "why": "岩の えや ほらあなは、近づくと 見えるよね。町の うしろに そびえる 山なら、遠くからでも 見つけられたよ。",
+    "source": "https://whc.unesco.org/en/list/1230/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=7fdWbr9RUWk",
+      "title": "Сулайман-Тоонун тарыхы / History of Sulaiman Mountain (Eng subs)",
+      "channel": "UNDP in the Kyrgyz Republic"
+    },
+    "image": "images/104.webp"
+  },
+  {
+    "id": 105,
+    "country": "BH",
+    "pin": [
+      50.51278,
+      26.14972
+    ],
+    "name": "ディルムンの墳墓群",
+    "kana": "でぃるむんのふんぼぐん",
+    "official": "ディルムンの墳墓群",
+    "year": 2019,
+    "pref": "バーレーン",
+    "where": "バーレーンの しま・アアリの 町など",
+    "lead": "まるい おかの 中には？",
+    "story": "地面が ぽこぽこ、まるく もり上がっているよ。じつは、むかしの ディルムンの 人たちの おはか。石を つんで 小さな へやを つくり、上を 大きな 石で おおったものが あるんだ。できた ころは、まるくて ひくい とうの ような 形だったよ。",
+    "hint": "まるい おかの 大きさを 見くらべよう。大きいものは どこに あるかな？",
+    "question": "ディルムンの おはかの 中に ある ものは？",
+    "options": [
+      "水を ためる プール",
+      "船を しまう そうこ",
+      "石を つんだ へや"
+    ],
+    "correct": 2,
+    "why": "石の へやに、なくなった 人を 大切に ねかせたんだ。王さまの おはかには、へやが 2だんに なったものも あるよ。",
+    "source": "https://whc.unesco.org/en/list/1542/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=jblp_QLaClg",
+      "title": "Dilmun Royal Mound 1 A'Ali Bahrain UNESCO",
+      "channel": "Shiran De Silva "
+    },
+    "image": "images/105.webp"
+  },
+  {
+    "id": 106,
+    "country": "OM",
+    "pin": [
+      57.30111,
+      22.96417
+    ],
+    "name": "バハラ城塞",
+    "kana": "ばはらじょうさい",
+    "official": "バハラ城塞",
+    "year": 1987,
+    "pref": "オマーン",
+    "where": "オマーンの 北・山の ふもとの オアシス",
+    "lead": "どろが 大きな おしろに！",
+    "story": "やわらかい どろで、どうやって おしろを つくるのかな？ 土に 水を まぜ、四角い 形に して、お日さまの 下で かわかすよ。かたい レンガが できた！ 石の 土台の 上に、ひとつ、また ひとつ。たくさん つんで、高い かべや まるい とうを つくったんだ。",
+    "hint": "かべの 上を 見てみよう。でこぼこに なっている ところは あるかな？",
+    "question": "バハラの おしろの かべに つかった レンガは、どう やって かたくしたの？",
+    "options": [
+      "お日さまの 下で かわかした",
+      "つめたい 水で こおらせた",
+      "かまの 火で やいた"
+    ],
+    "correct": 0,
+    "why": "土と 水で つくった レンガを かわかしたよ。こうして できる レンガを、日ぼしレンガと いうんだ。",
+    "source": "https://whc.unesco.org/en/list/433/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=wCv_ms2Df_Q",
+      "title": "\"قلعة بهلاء\".. أكبر وأقدم القلاع التاريخية بسلطنة عُمان",
+      "channel": "AlJazeera Arabic  قناة الجزيرة"
+    },
+    "image": "images/106.webp"
+  },
+  {
+    "id": 107,
+    "country": "QA",
+    "pin": [
+      51.02972,
+      25.97806
+    ],
+    "name": "アル・ズバラ遺跡",
+    "kana": "あるずばらいせき",
+    "official": "アル・ズバラの考古遺跡",
+    "year": 2013,
+    "pref": "カタール",
+    "where": "カタールの 北西・ペルシャわんの 海べ",
+    "lead": "すなの 下に みなと町？",
+    "story": "青い 海で とった 貝を あけると、きらり！ 貝の 中に できる ほうせき、しんじゅだよ。ここは、しんじゅを とって いろいろな 国と うりかいした 町。人が いなくなると、さばくの すなが 風で とんできたんだ。すなの 下から、むかしの 家や 道の あとが 見つかったよ。",
+    "hint": "上から 町を 見てみよう。家と 家の あいだに 道が 見えるかな？",
+    "question": "人が いなくなった 町の あとを、おおって まもったものは？",
+    "options": [
+      "海から やってきた こおり",
+      "さばくから とんできた すな",
+      "山から ながれてきた ようがん"
+    ],
+    "correct": 1,
+    "why": "さばくの すなが 少しずつ つもって、家や 道の あとを まもったよ。ほり出すと、町の 形を しらべられるんだ。",
+    "source": "https://whc.unesco.org/en/list/1402/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=OHVY80n1AJE",
+      "title": "Unearthing Al Zubarah | الكشف عن الزبارة",
+      "channel": "Qatar Museums"
+    },
+    "image": "images/107.webp"
+  },
+  {
+    "id": 108,
+    "country": "SA",
+    "pin": [
+      37.955,
+      26.78361
+    ],
+    "name": "ヘグラ遺跡",
+    "kana": "へぐらいせき",
+    "official": "ヘグラの考古遺跡（アル・ヒジュル／マダイン・サーレハ）",
+    "year": 2008,
+    "pref": "サウジアラビア",
+    "where": "サウジアラビアの 北西・アルウラの 近く",
+    "lead": "岩の 上から ほるの？",
+    "story": "さばくの 大きな 岩に、はしらや かいだんの ような かざりが 見えるよ。ここは、ナバテア人が つくった おはか。石を つんだ ように 見えるけれど、じつは ひとつの 岩を けずったんだ。上から 下へ ほりすすみ、入口の まわりに きれいな もようを のこしたよ。",
+    "hint": "まっすぐに けずった ところと、元の ごつごつした ところを くらべよう。",
+    "question": "ヘグラの おはかの 正面は、どうやって つくったの？",
+    "options": [
+      "小さな 石を たくさん つんだ",
+      "木の 板に 岩の えを かいた",
+      "大きな 岩を 上から けずった"
+    ],
+    "correct": 2,
+    "why": "上から 下へ、岩を けずりながら かざりを つくったよ。上だけが できた、つくりかけの おはかも あるんだ。",
+    "source": "https://whc.unesco.org/en/list/1293/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=b5lVGO6ZzlI",
+      "title": "Hegra Archaeological Site (al-Hijr / Madā ͐ in Ṣāliḥ) (Saudi Arabia) / TBS",
+      "channel": "UNESCO"
+    },
+    "image": "images/108.webp"
+  },
+  {
+    "id": 109,
+    "country": "LB",
+    "pin": [
+      35.64556,
+      34.11917
+    ],
+    "name": "ビブロス",
+    "kana": "びぶろす",
+    "official": "ビブロス",
+    "year": 1984,
+    "pref": "レバノン",
+    "where": "レバノンの 西・地中海に めんした 町",
+    "lead": "大きな 木が 海を わたる？",
+    "story": "山で そだった レバノンスギ。むかしの 人は、木を きり出して、ビブロスの みなとに あつめたよ。さあ、船で 海の むこうの エジプトへ！ かわりに むぎや、文字を かく パピルスなどが やってきたよ。みなとは、遠くの 町と 品物を とりかえる まど口だったんだ。",
+    "hint": "海の むこうに 品物を はこぶなら、船には どうやって のせる？",
+    "question": "ビブロスから エジプトに はこんだ、山で そだった ものは？",
+    "options": [
+      "レバノンスギの 木",
+      "海で とれた 貝",
+      "エジプトで つくった パピルス"
+    ],
+    "correct": 0,
+    "why": "山から 木を きり出して、みなとから エジプトへ おくったよ。山と 海の あいだに、みなと町が あったんだ。",
+    "source": "https://whc.unesco.org/en/list/295/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=EVsVqtgrf44",
+      "title": "Byblos, Lebanon  [Amazing Places 4K]",
+      "channel": "Amazing Places on Our Planet"
+    },
+    "image": "images/109.webp"
+  },
+  {
+    "id": 110,
+    "country": "AM",
+    "pin": [
+      44.81853,
+      40.14044
+    ],
+    "name": "ゲガルド修道院",
+    "kana": "げがるどしゅうどういん",
+    "official": "ゲガルド修道院とアザート渓谷上流域",
+    "year": 2000,
+    "pref": "アルメニア",
+    "where": "アルメニア・アザート川の 谷",
+    "lead": "がけの 中に ひろまが！",
+    "story": "高い がけの 下に あつまった 教会。がけの 中にも へやが あるんだよ。外の かいだんを のぼると、岩を ほって つくった ひろまが あるよ。大きな はしらが 4本。どうやって はこんだのかな？ じつは、はしらに なる ところを のこして、まわりを ほったんだ！",
+    "hint": "ひろまを てらす 光は、どこから さしこむのかな？",
+    "question": "岩の 中の ひろまの はしらを、どうやって つくったの？",
+    "options": [
+      "木の みきを はこびこんだ",
+      "はしらの まわりの 岩を けずった",
+      "小石を 山に つみ上げた"
+    ],
+    "correct": 1,
+    "why": "大きな 岩から へやを ほり出す ときに、はしらの ぶんを のこしたよ。天じょうも はしらも 同じ 岩から できているんだ。",
+    "source": "https://whc.unesco.org/en/list/960/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=Ptg423VWoFc",
+      "title": "Monastery of Geghard and the Upper Azat Valley",
+      "channel": "YashNico"
+    },
+    "image": "images/110.webp"
+  },
+  {
+    "id": 111,
+    "country": "IE",
+    "pin": [
+      -6.4755,
+      53.694694
+    ],
+    "name": "ブルー・ナ・ボーニャ",
+    "kana": "ぶるー・な・ぼーにゃ",
+    "official": "ブルー・ナ・ボーニャ、ボイン川の屈曲部の遺跡群",
+    "year": 1993,
+    "pref": "アイルランド",
+    "where": "アイルランド・ボイン川が 大きく まがる ところ",
+    "lead": "冬の 朝だけ、光の 道が できるよ！",
+    "story": "まるい おかの 中に、おくまで つづく 石の 道が あるよ。ここは ニューグレンジという 大むかしの おはか。1年で いちばん 昼が みじかい ころ、晴れた 朝に 入り口の 上の 小まどから 光が さしこむよ。ほそい 光が おくの へやまで とどくんだ。",
+    "hint": "小まどが もう少し 右に ずれたら、光は どこに あたるかな？",
+    "question": "おくの へやを てらす 朝日は どこから 入る？",
+    "options": [
+      "おかの てっぺんの あな",
+      "入り口の 上の 小まど",
+      "道の 下の すきま"
+    ],
+    "correct": 1,
+    "why": "小まどと 石の 道と 朝日の むきが ぴったり 合うと、光が まっすぐ おくまで とどくよ。",
+    "source": "https://whc.unesco.org/en/list/659/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=IHCNLPTm6kA",
+      "title": "Brú na Bóinne - Archaeological Ensemble of the Bend of  ... (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/111.webp"
+  },
+  {
+    "id": 112,
+    "country": "MT",
+    "pin": [
+      14.441789,
+      35.827828
+    ],
+    "name": "マルタの巨石神殿群",
+    "kana": "まるたのきょせきしんでんぐん",
+    "official": "マルタの巨石神殿群",
+    "year": 1980,
+    "pref": "マルタ",
+    "where": "マルタ・マルタ島や ゴゾ島",
+    "lead": "大きな 石が 3つ。何が できる？",
+    "story": "海の 見える おかに、ハジャーイムという 大むかしの たてものが あるよ。入り口を 見てね。たてに 立つ 大きな 石が 2つ。上にも 1つ、よこに わたしてある！ 人が くぐれる 門の できあがりだ。",
+    "hint": "両手の 人さしゆびを 立てて、上に えんぴつを のせたら、どんな 形に なるかな？",
+    "question": "入り口で、上の 石を ささえているのは？",
+    "options": [
+      "2つの 立てた 石",
+      "1本の 長い くさり",
+      "3本の 木の えだ"
+    ],
+    "correct": 0,
+    "why": "左右に 立てた 石が、よこに わたした 石を 下から ささえているよ。",
+    "source": "https://whc.unesco.org/en/list/132/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=W9g77tZljxs",
+      "title": "Megalithic Temples of Malta - UNESCO World Heritage Site",
+      "channel": "World Heritage Journey"
+    },
+    "image": "images/112.webp"
+  },
+  {
+    "id": 113,
+    "country": "EE",
+    "pin": [
+      24.74,
+      59.437
+    ],
+    "name": "タリン旧市街",
+    "kana": "たりんきゅうしがい",
+    "official": "タリン歴史地区（旧市街）",
+    "year": 1997,
+    "pref": "エストニア",
+    "where": "エストニア・バルト海の そばの 町",
+    "lead": "赤い ぼうしが ならぶ 町！",
+    "story": "とんがりぼうしが ひとつ、ふたつ。よく 見ると、石の とうの 赤い やねだよ。とうと とうの あいだには、高い 石の かべが つづいているね。むかしの 人は 町の まわりに かべを つくって、とうの 上から 外を 見はったんだ。",
+    "hint": "町の 外から 人が 近づいたら、どの とうから いちばん 早く 見えるかな？",
+    "question": "石の とうを かべより 高く すると、何が しやすい？",
+    "options": [
+      "かべに えを かく",
+      "門を しめる",
+      "遠くまで 見わたす"
+    ],
+    "correct": 2,
+    "why": "高い ところからは、かべの むこうも 遠くまで 見えるね。町に 近づく 人に 早く 気づけるよ。",
+    "source": "https://whc.unesco.org/en/list/822/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=iwBWA7rB-XI",
+      "title": "Historic Centre (Old Town) of Tallinn, UNESCO World heritage",
+      "channel": "Visit Estonia"
+    },
+    "image": "images/113.webp"
+  },
+  {
+    "id": 114,
+    "country": "LV",
+    "pin": [
+      24.11667,
+      56.95417
+    ],
+    "name": "リガ歴史地区",
+    "kana": "りがれきしちく",
+    "official": "リガ歴史地区",
+    "year": 1997,
+    "pref": "ラトビア",
+    "where": "ラトビア・ダウガバ川の ほとり",
+    "lead": "町の かべと にらめっこ！",
+    "story": "リガの アルベルタ通りを 歩いていたら、上から だれかが こっちを 見てる！ なんと、たてものの かべに ほった 大きな 顔だよ。まどの まわりには くるんと まがった 草や 花の もようも。町ぜんたいが まるで 美じゅつかんだね。",
+    "hint": "きみなら、じぶんの 家の まどに どんな 顔を かざりたい？",
+    "question": "アルベルタ通りの たてものに かざってある ものは？",
+    "options": [
+      "大きな うちゅう船",
+      "人の 顔や 花の もよう",
+      "本ものの 氷の つらら"
+    ],
+    "correct": 1,
+    "why": "かべに 顔や 草花の かざりを つけた たてものが ならぶよ。少し はなれて 見ると 大きな 顔が 見つかるかも！",
+    "source": "https://whc.unesco.org/en/list/852/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=MtBicqUQaNE",
+      "title": "Historic City of Riga - UNESCO World Heritage Site",
+      "channel": "World Heritage Journey"
+    },
+    "image": "images/114.webp"
+  },
+  {
+    "id": 115,
+    "country": "LT",
+    "pin": [
+      25.29306,
+      54.68667
+    ],
+    "name": "ヴィリニュス歴史地区",
+    "kana": "ゔぃりにゅすれきしちく",
+    "official": "ヴィリニュス歴史地区",
+    "year": 1994,
+    "pref": "リトアニア",
+    "where": "リトアニア・2本の 川が あう 町",
+    "lead": "2本の 川の 出あいを さがせ！",
+    "story": "ネリス川と ヴィルニャ川が ひとつに なる ところに、おかが あるよ。上に 赤い れんがの とうが 見えるかな？ あの ゲディミナスの とうは おしろの なごり。上から 見ると、赤い やねの 海に 教会の とうが ぽこぽこ とび出しているよ。",
+    "hint": "町の ちずを 上から 見たら、おしろから のびる 道は 何の 形に 見えるかな？",
+    "question": "ゲディミナスの とうが 立つ おかの 近くで、2本の 川は どうなる？",
+    "options": [
+      "ひとつに なる",
+      "それぞれ 海に 出る",
+      "地面の 下に もぐる"
+    ],
+    "correct": 0,
+    "why": "ネリス川と ヴィルニャ川が 出あう ところに おかが あるよ。むかし、そこに 木の おしろが できたんだ。",
+    "source": "https://whc.unesco.org/en/list/541/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=7oGsR9rISec",
+      "title": "Vilnius Historic Centre (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/115.webp"
+  },
+  {
+    "id": 116,
+    "country": "SK",
+    "pin": [
+      20.7675,
+      48.999444
+    ],
+    "name": "スピシュ城と周辺",
+    "kana": "すぴしゅじょうとしゅうへん",
+    "official": "レヴォチャ、スピシュ城と関連する文化財",
+    "year": 1993,
+    "pref": "スロバキア",
+    "where": "スロバキア・東の おかの 上",
+    "lead": "おしろの はしは どこだろう？",
+    "story": "おかの 上に 石の おしろが 見えるね。しゃしんで かべの はしを おいかけてみて。上の たてものを ぐるり。おや、その 外にも かべが あるよ。さかを 下って、広い にわも すっぽり かこんでいる！ ここまで ぜんぶ スピシュじょうなんだ。",
+    "hint": "かべの 外に 立つ 人には、いちばん 上の たてものは どう 見えるかな？",
+    "question": "おしろの 外がわの かべが、すっぽり かこむのは？",
+    "options": [
+      "海の みなと",
+      "ふもとの 町ぜんぶ",
+      "さかに 広がる にわ"
+    ],
+    "correct": 2,
+    "why": "いちばん 上の たてものも、さかの 下の 広い にわも、同じ おしろの 一部だよ。",
+    "source": "https://whc.unesco.org/en/list/620/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=TqoYQf5Q0uw",
+      "title": "Levoča, Spišský Hrad and the Associated Cultural  ... (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/116.webp"
+  },
+  {
+    "id": 117,
+    "country": "SI",
+    "pin": [
+      14,
+      45.66667
+    ],
+    "name": "シュコツィアン洞窟群",
+    "kana": "しゅこつぃあんどうくつぐん",
+    "official": "シュコツィアン洞窟群",
+    "year": 1986,
+    "pref": "スロベニア",
+    "where": "スロベニア・南西の クラス地方",
+    "lead": "あれっ、川が きえた！",
+    "story": "レカ川を おいかけていたら、岩の ところで 川が きえちゃった。耳を すますと、下から ごうごうと 水の 音。川は どうくつの 中を ながれているよ。長い 時間を かけて、地面の 下に 大きな 谷まで つくったんだ。",
+    "hint": "この 谷の 上に はしを かけたら、はしの 上には 空が 見えるかな？",
+    "question": "岩の ところで 見えなくなった レカ川は どこへ？",
+    "options": [
+      "空の 雲の 中",
+      "地面の 下の どうくつ",
+      "海の 上の 水路"
+    ],
+    "correct": 1,
+    "why": "レカ川は 地面の 下でも ながれつづけるよ。川が 岩を けずって、どうくつの 中に 深い 谷が できたんだ。",
+    "source": "https://whc.unesco.org/en/list/390/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=VOwUWZiR0gI",
+      "title": "Škocjan Caves - UNESCO World Heritage Site",
+      "channel": "World Heritage Journey"
+    },
+    "image": "images/117.webp"
+  },
+  {
+    "id": 118,
+    "country": "BG",
+    "pin": [
+      23.340186,
+      42.133297
+    ],
+    "name": "リラ修道院",
+    "kana": "りらしゅうどういん",
+    "official": "リラ修道院",
+    "year": 1983,
+    "pref": "ブルガリア",
+    "where": "ブルガリア・リラの 山の 中",
+    "lead": "しましまの アーチが いっぱい！",
+    "story": "山の 中にある リラしゅうどういんは、おいのりを しながら 人が くらす ところ。門を くぐると、白と 黒の しましまが 見えるよ。下から 上へ、また 下へ。ひとつの アーチが おわると つぎの アーチ。中にわを かこむように つづくよ。",
+    "hint": "アーチの 形を ゆびで なぞろう。上にも もう ひとつ 見つかるかな？",
+    "question": "中にわを かこむ しましまを ゆびで たどると？",
+    "options": [
+      "いくつもの 山の ように 上がったり 下がったり",
+      "まっすぐ 地面まで 下りる",
+      "ぐるぐる うずを まく"
+    ],
+    "correct": 0,
+    "why": "はしらの 上には、ゆみの ように まるく まがった アーチが くりかえし ならんでいるよ。",
+    "source": "https://whc.unesco.org/en/list/216/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=opFs1KQn5gE",
+      "title": "Rila Monastery (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/118.webp"
+  },
+  {
+    "id": 119,
+    "country": "ME",
+    "pin": [
+      18.7,
+      42.48333
+    ],
+    "name": "コトルの町と湾",
+    "kana": "ことるのまちとわん",
+    "official": "コトルの自然と文化・歴史地域",
+    "year": 1979,
+    "pref": "モンテネグロ",
+    "where": "モンテネグロ・アドリア海の 入り江",
+    "lead": "海から 山に のぼる かべ！",
+    "story": "山に はさまれた 海の おくに、コトルの 町が あるよ。みなとの 石の かべを おいかけると、あれっ、山の 上に のびていく！ 右へ 左へ まがりながら、町を まもる とりでまで のぼって、また 海まで おりてくるんだ。",
+    "hint": "海の 上から 町を 見たら、かべの 形は どんな 形に 見えるかな？",
+    "question": "コトルの かべを 山の 上まで たどると、何が ある？",
+    "options": [
+      "船が とまる みなと",
+      "町を まもる とりで",
+      "水を ためる ダム"
+    ],
+    "correct": 1,
+    "why": "とりでからは 下の 町と 海が よく 見えるよ。かべは 山の 上の とりでを 通って、また 海まで つづいているよ。",
+    "source": "https://whc.unesco.org/en/list/125/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=mtUY9e_4lq4",
+      "title": "Natural and Culturo-Historical Region of Kotor (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/119.webp"
+  },
+  {
+    "id": 120,
+    "country": "BA",
+    "pin": [
+      17.815,
+      43.337306
+    ],
+    "name": "モスタルの古い橋",
+    "kana": "もすたるのふるいはし",
+    "official": "モスタル旧市街の古い橋の地区",
+    "year": 2005,
+    "pref": "ボスニア・ヘルツェゴビナ",
+    "where": "ボスニア・ヘルツェゴビナ・ネレトバ川の ほとり",
+    "lead": "川の 上に、もう一ど 石の にじを！",
+    "story": "青みどりの 川に かかる、にじの ような 石の はし。モスタルで 長い あいだ 人と 人を つないできた この はしは、せんそうで こわれてしまったんだ。町の 人たちと 世界の なかまが 力を 合わせ、石を つんで、もう一ど 同じ 形の はしを かけたよ。",
+    "hint": "はしの むこうに あそびに 行けるように なったら、だれに 会いたい？",
+    "question": "はしを つくりなおす とき、石は どこから はこんだの？",
+    "options": [
+      "遠くの 国の 山",
+      "はじめの はしと 同じ 石切り場",
+      "海の そこ"
+    ],
+    "correct": 1,
+    "why": "町の 人たちは むかしの すがたを とりもどそうと、はじめの はしと 同じ ところで 石を 切り出したよ。",
+    "source": "https://whc.unesco.org/en/list/946/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=g9wtpfJekIU",
+      "title": "Old Bridge Area of the Old City of Mostar (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/120.webp"
+  },
+  {
+    "id": 121,
+    "country": "DZ",
+    "pin": [
+      3.67423,
+      32.48883
+    ],
+    "name": "ムザブの谷",
+    "kana": "むざぶのたに",
+    "official": "ムザブの谷",
+    "year": 1982,
+    "pref": "アルジェリア",
+    "where": "アルジェリア・サハラさばくの 中",
+    "lead": "家が ぐるぐる、わに なった！",
+    "story": "さばくの 中の おかに、四角い 家が ぎっしり！ まん中で 空に のびているのは、おいのりを する たてもの、モスクの とうだよ。とうの まわりを かこむように、家が いくえにも わに なっているんだ。",
+    "hint": "鳥に なって 上から 見たら、どんな もようが 見えるかな？",
+    "question": "ムザブの谷で、家が わに なって かこんでいるのは？",
+    "options": [
+      "大きな みずうみ",
+      "おいのりを する モスク",
+      "すなの 山"
+    ],
+    "correct": 1,
+    "why": "まん中に モスク、その まわりに 家、いちばん 外がわに 町を まもる かべが あるよ。",
+    "source": "https://whc.unesco.org/en/list/188/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=qa-NrgpHogk",
+      "title": "M'Zab Valley (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/121.webp"
+  },
+  {
+    "id": 122,
+    "country": "SN",
+    "pin": [
+      -16.23791,
+      16.4146
+    ],
+    "name": "ジュッジの鳥の楽園",
+    "kana": "じゅっじのとりのらくえん",
+    "official": "ジュッジ国立鳥類保護区",
+    "year": 1981,
+    "pref": "セネガル",
+    "where": "セネガル・セネガル川が 海に 出る あたり",
+    "lead": "長い 空の たびの 休み場だ！",
+    "story": "すなばかりの サハラさばくを とびこえて きた、わたり鳥。やっと 水が 見えたよ！ ここは たくさんの 鳥が 羽を やすめ、ごはんを 食べる ばしょだよ。モモイロペリカンは、なかまと ならんで 魚を あさい 水べに おいこむんだ。",
+    "hint": "ペリカンの くちばしの 下に ついている 大きな ふくろは、何に つかうのかな？",
+    "question": "モモイロペリカンが あさい 水べへ 魚を おいこむのは、なぜ？",
+    "options": [
+      "魚を すくいやすいから",
+      "魚の かずを かぞえるため",
+      "魚に 日なたぼっこを させるため"
+    ],
+    "correct": 0,
+    "why": "ふかい ところへ にげにくいから、大きな くちばしで 魚を すくいやすいんだ。",
+    "source": "https://whc.unesco.org/en/list/25/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=jx5FhXxrE-8",
+      "title": "Parc national des oiseaux du Djoudj, inscrit sur la liste du patrimoine mondial en 1981",
+      "channel": "Application VUE d'Afrique"
+    },
+    "image": "images/122.webp"
+  },
+  {
+    "id": 123,
+    "country": "RW",
+    "pin": [
+      29.24733,
+      -2.5553
+    ],
+    "name": "ニュングウェ国立公園",
+    "kana": "にゅんぐうぇこくりつこうえん",
+    "official": "ニュングウェ国立公園",
+    "year": 2023,
+    "pref": "ルワンダ",
+    "where": "ルワンダ・南西の 山の 中",
+    "lead": "木の てっぺんを おさんぽ？",
+    "story": "雨が たくさん ふる 山の 森に、ながい つりばしが かかっているよ。下から 見上げていた 木の てっぺんが、はしからは 目の 高さに 見えてくるんだ。葉っぱが ゆれたよ。風かな？ それとも、えだを わたる サルかな？",
+    "hint": "鳥の 目で 森を 見たら、じめんを あるく ときと 何が ちがうかな？",
+    "question": "ニュングウェの つりばしから よく 見えるのは？",
+    "options": [
+      "木の ねっこの 下",
+      "土の 中の たね",
+      "木の てっぺんの 葉っぱ"
+    ],
+    "correct": 2,
+    "why": "つりばしは ふかい 谷の 上。木の てっぺんの あたりで、鳥や サルが うごく ようすを さがせるよ。",
+    "source": "https://whc.unesco.org/en/list/1697/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=3ScmZ8kRcp4",
+      "title": "Choreographer Sherrie Silver explores Nyungwe National Park",
+      "channel": "Visit Rwanda"
+    },
+    "image": "images/123.webp"
+  },
+  {
+    "id": 124,
+    "country": "ZW",
+    "pin": [
+      30.93327,
+      -20.27117
+    ],
+    "name": "グレート・ジンバブエ",
+    "kana": "ぐれーとじんばぶえ",
+    "official": "グレート・ジンバブエ国立記念物",
+    "year": 1986,
+    "pref": "ジンバブエ",
+    "where": "ジンバブエ・マスビンゴの 近く",
+    "lead": "石の かべに のりは いる？",
+    "story": "大きな かべが、たまごの ような 形に ぐるりと つづいているよ。石と 石の あいだを よく 見て。くっつける ざいりょうは つかわずに、石を じょうずに つんだんだ。かべの 中には、とんがりぼうしの ような 石の とうも あるよ。",
+    "hint": "石を つむ とき、たいらな 面を どっちに むけると ぐらぐら しないかな？",
+    "question": "グレート・ジンバブエの 大きな かべは どうやって つくったの？",
+    "options": [
+      "一つの 大きな 岩を くりぬいた",
+      "石を つぎつぎに つみ上げた",
+      "木の いたに 石の えを かいた"
+    ],
+    "correct": 1,
+    "why": "石を くっつける ものを つかわずに つんだんだ。石が どんな ふうに ならんでいるか、しゃしんでも 見てみよう。",
+    "source": "https://whc.unesco.org/en/list/364/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=I1KRjQmFEIc",
+      "title": "Great Zimbabwe National Monument (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/124.webp"
+  },
+  {
+    "id": 125,
+    "country": "MU",
+    "pin": [
+      57.32833,
+      -20.45194
+    ],
+    "name": "ル・モーンの山",
+    "kana": "るもーんのやま",
+    "official": "ル・モーンの文化的景観",
+    "year": 2008,
+    "pref": "モーリシャス",
+    "where": "モーリシャス島・南西の 海べ",
+    "lead": "自由を ねがった 人たちの 山",
+    "story": "青い 海に つき出した ところに、けわしい 山が あるよ。むかし、自由を うばわれ、むりやり はたらかされた 人たちが いたんだ。にげ出した 人たちの 中には、この 山の ほらあななどに かくれて、くらした 人も いたよ。",
+    "hint": "この 山の お話を、きみなら どんな ことばで つたえたい？",
+    "question": "この 山が、にげてきた 人たちの かくれ場に なったのは、なぜ？",
+    "options": [
+      "けわしい がけや ほらあなが あったから",
+      "町の まん中に あったから",
+      "山が まい日 うごいたから"
+    ],
+    "correct": 0,
+    "why": "けわしい がけが あって、人が かんたんには 近づけなかったんだ。山には 人が くらした あとも のこっているよ。",
+    "source": "https://whc.unesco.org/en/list/1259/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=LEVcvLPaOE4",
+      "title": "Mauritius' Slavery Heritage : Le Morne Mountain",
+      "channel": "CGTN Africa"
+    },
+    "image": "images/125.webp"
+  },
+  {
+    "id": 126,
+    "country": "SC",
+    "pin": [
+      55.738,
+      -4.331
+    ],
+    "name": "ヴァレ・ド・メの森",
+    "kana": "ゔぁれどめのもり",
+    "official": "ヴァレ・ド・メ自然保護区",
+    "year": 1983,
+    "pref": "セーシェル",
+    "where": "セーシェル・プララン島",
+    "lead": "世界一 大きな たねを さがせ！",
+    "story": "大きな 葉っぱが 空を おおう ヤシの 森。ここには フタゴヤシという 木が はえているよ。たねの 形に ちゅうもく！ まるい ものが 二つ、ぴたっと くっついたように 見えるね。これで 一つの たね。世界で いちばん 大きな たねなんだ。",
+    "hint": "家に ある やさいや くだものの たねと、形を くらべてみよう。",
+    "question": "フタゴヤシの たねは、どんな 形に 見える？",
+    "options": [
+      "ほそながい はりの ような 形",
+      "ほしの ような 形",
+      "まるい ものを 二つ くっつけた 形"
+    ],
+    "correct": 2,
+    "why": "ふたごの ように 二つ ならんで 見えるけれど、一つの 大きな たねだよ。",
+    "source": "https://whc.unesco.org/en/list/261/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=srbJYdacSZ8",
+      "title": "Vallée de Mai - UNESCO World Heritage since 1983",
+      "channel": "Seychelles Islands Foundation (SIF)"
+    },
+    "image": "images/126.webp"
+  },
+  {
+    "id": 127,
+    "country": "CR",
+    "pin": [
+      -87.06667,
+      5.53333
+    ],
+    "name": "ココ島国立公園",
+    "kana": "こことうこくりつこうえん",
+    "official": "ココ島国立公園",
+    "year": 1997,
+    "pref": "コスタリカ",
+    "where": "コスタリカ・太平洋に うかぶ 島",
+    "lead": "海の 山に サメが 大しゅうごう！",
+    "story": "はてしなく 青い 海に、ぽつんと 一つの 島。水の 中を のぞいてみよう。海の そこにも 山が あるよ。山の 近くへ およいできたのは、あたまが よこに ひろがった シュモクザメの なかま。むれで あつまる ことが あるんだ。",
+    "hint": "サメの かげを 上から 見たら、あたまは どんな 道ぐに にているかな？",
+    "question": "ココ島の 近くに あつまる シュモクザメの なかまは、どんな 形？",
+    "options": [
+      "あたまが まんまる",
+      "あたまが よこに ひろい",
+      "あたまの 先が ほそく 長い"
+    ],
+    "correct": 1,
+    "why": "よこに ひろがった あたまが、かなづちの ように 見えるよ。海の 中の 山の 近くで 見つかるんだ。",
+    "source": "https://whc.unesco.org/en/list/820/",
+    "nature": true,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=Mvm7_XUu9kU",
+      "title": "Cocos Island National Park (Costa Rica) / TBS",
+      "channel": "UNESCO"
+    },
+    "image": "images/127.webp"
+  },
+  {
+    "id": 128,
+    "country": "PA",
+    "pin": [
+      -79.4872,
+      9.00667
+    ],
+    "name": "パナマの二つの町",
+    "kana": "ぱなまのふたつのまち",
+    "official": "パナマ・ビエホ古代遺跡とパナマの歴史地区",
+    "year": 1997,
+    "pref": "パナマ",
+    "where": "パナマ・太平洋に 面した パナマ市",
+    "lead": "町ごと おひっこし？",
+    "story": "海の そばに、石で できた 四角い とうが 立っているよ。ここは パナマ・ビエホ。むかし、かいぞくに おそわれて、町が こわれてしまったんだ。人びとは、そこから 少し はなれた、海に つき出した 土地に、新しい 町を つくったよ。",
+    "hint": "もとの 町と 新しい 町、ちずで 見ると どのくらい はなれているかな？",
+    "question": "町が こわれた あと、人びとは どこに 新しい 町を つくったの？",
+    "options": [
+      "もとの 町と まったく 同じ ばしょ",
+      "海から 遠い 山の 上",
+      "少し はなれた、海に つき出した 土地"
+    ],
+    "correct": 2,
+    "why": "新しい ばしょは、のむ 水が 手に 入りやすく、町を まもる くふうも しやすかったんだ。",
+    "source": "https://whc.unesco.org/en/list/790/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=erq2ssY3piI",
+      "title": "Tour Virtual por la Catedral de Panamá Viejo",
+      "channel": "Sitio Arqueológico Panamá Viejo"
+    },
+    "image": "images/128.webp"
+  },
+  {
+    "id": 129,
+    "country": "UY",
+    "pin": [
+      -57.8499,
+      -34.47119
+    ],
+    "name": "コロニアの古い町",
+    "kana": "ころにあのふるいまち",
+    "official": "コロニア・デル・サクラメントの歴史地区",
+    "year": 1995,
+    "pref": "ウルグアイ",
+    "where": "ウルグアイ・ラプラタ川の ほとり",
+    "lead": "足もとに 古い 町の ひみつ！",
+    "story": "石を しきつめた、ほそい 道を てくてく。角を まがると、こんどは 広い 道！ ここは コロニア・デル・サクラメント。川に つき出した 土地の 形に あわせて 道を つくったから、まっすぐな 道も、ななめに のびる 道も あるよ。",
+    "hint": "町の 上に ぽこんと とび出した、ふねの 目じるしに なる たてものを さがしてみよう。",
+    "question": "コロニアの 古い 町で、道の むきが いろいろ あるのは、なぜ？",
+    "options": [
+      "川に つき出した 土地の 形に あわせたから",
+      "人が まいごに なるように したから",
+      "道が 毎朝 うごくから"
+    ],
+    "correct": 0,
+    "why": "土地の 形に あわせて 道を つけたから、町を 上から 見ると、いろいろな 形の くぎりが 見つかるよ。",
+    "source": "https://whc.unesco.org/en/list/747/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=D_EpuWlidXI",
+      "title": "Historic Quarter of the City of Colonia del Sacramento (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/129.webp"
+  },
+  {
+    "id": 130,
+    "country": "HN",
+    "pin": [
+      -89.142,
+      14.838
+    ],
+    "name": "コパンのマヤ遺跡",
+    "kana": "こぱんのまやいせき",
+    "official": "コパンのマヤ遺跡",
+    "year": 1980,
+    "pref": "ホンジュラス",
+    "where": "ホンジュラス・グアテマラとの さかいの 近く",
+    "lead": "石の かいだんが、れきしの 本？",
+    "story": "マヤの 人たちが つくった 町、コパン。大きな かいだんを 下から 見上げると、石に えの ような ものが びっしり！ これ、マヤの 文字なんだ。一だん、また 一だんと 文字が つづいて、むかしの 王さまたちの お話が きざまれているよ。",
+    "hint": "石の かいだんと、紙の 本。文字を ながく のこすには、どんな くふうが いるかな？",
+    "question": "コパンの かいだんに ならぶ、えの ような ものの 正体は？",
+    "options": [
+      "かいだんを のぼった どうぶつの 足あと",
+      "石に うつった 木の かげ",
+      "王さまたちの お話を のこした 文字"
+    ],
+    "correct": 2,
+    "why": "えに 見える ものは、マヤの 文字だったよ。石に きざんだ 長い 文が 何だんも つづいているんだ。",
+    "source": "https://whc.unesco.org/en/list/129/",
+    "nature": false,
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=kszS5ovZtt4",
+      "title": "Maya Site of Copan (UNESCO/NHK)",
+      "channel": "UNESCO"
+    },
+    "image": "images/130.webp"
   }
 ];

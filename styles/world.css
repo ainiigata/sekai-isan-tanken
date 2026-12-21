@@ -35,7 +35,7 @@
 .travel-cover h1 {font-size:clamp(19px,1.62vw,26px);color:#064b82;white-space:nowrap}
 .travel-cover p {font-size:15px;margin-block:3px 8px}
 .travel-cover div {gap:6px;background:#fffffff0;border-radius:18px;font-size:14px;padding:4px 11px;color:#944c14}
-.travel-cover b {color:#09558f}
+.travel-cover b {color:#09558f;white-space:nowrap}
 .stop-list {display:grid;gap:12px;align-content:stretch}
 .world-stop {
   display:grid;
@@ -181,13 +181,21 @@
 .atlas-region:hover,.atlas-region:focus-visible {background:#fff7ca;z-index:2}
 .world-ocean.detailed .atlas-pin {padding:0;background:transparent}
 .world-ocean.detailed .atlas-pin b {width:36px;height:36px;font-size:16px;border-width:3px}
-/* Keep a comfortable gap between five rows of buttons on the two busiest maps. */
+.world-ocean.detailed .three-digits b {font-size:14px;letter-spacing:-.045em}
+/* The closest labels are 13.7% apart horizontally or 18.6% vertically.
+   Leave a gap around each target even on the five-row maps. */
 .world-atlas .world-ocean.many-pins {aspect-ratio:1.68}
 @container(max-width:490px){
   .atlas-region {font-size:clamp(10px,3.1cqw,13px);gap:3px;padding:4px 3px 4px 6px;min-height:35px}
   .atlas-region b {min-width:21px;height:21px;font-size:12px}
-  .world-ocean.detailed .atlas-pin {min-width:34px;min-height:36px}
+  .world-ocean.detailed .atlas-pin {min-width:36px;min-height:36px}
   .world-ocean.detailed .atlas-pin b {width:31px;height:31px;font-size:14px;border-width:2px}
+  .world-ocean.detailed .three-digits b {font-size:13px}
+}
+@container(max-width:310px){
+  .world-ocean.many-pins .atlas-pin b {width:29px;height:29px;font-size:13px}
+  .world-ocean.many-pins .three-digits b {font-size:12px}
+  .world-ocean.many-pins .atlas-pin:is(:hover,:focus-visible,.here) {scale:1.05}
 }
 .zoom-areas {
   margin:25px auto 21px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
@@ -198,10 +206,11 @@
 }
 .zoom-areas button[aria-pressed=true] {background:var(--hue);border-color:var(--hue);color:white;box-shadow:0 3px #15345338}
 .zoom-areas button:hover {border-color:var(--hue)}
-.world-stop b {width:23px;height:23px;font-size:14px}
+.world-stop b {min-width:26px;height:26px;padding-inline:4px;font-size:14px;border-radius:15px}
 .stop-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.world-atlas .world-stop > span {min-width:0;overflow-wrap:anywhere}
 .world-atlas .world-stop strong {word-break:normal;line-height:1.65}
-.world-stop small {gap:7px;flex-wrap:wrap}
+.world-stop small {gap:7px;align-items:center}
 .world-atlas .hm-note {margin-top:22px}
 .type.mixed {background:#7250a8;color:white}
 .two-types + .about-mixed {line-height:1.8;margin:15px 0}
@@ -246,6 +255,9 @@
   .world-atlas .world-ocean.detailed {aspect-ratio:1.43}
   .world-atlas .world-ocean.many-pins {aspect-ratio:1.25}
   .world-atlas .world-ocean.many-pins .atlas-pin.here b {box-shadow:0 0 0 3px #ffbf22,0 3px 7px #825d1460}
+}
+@media (max-width:355px) {
+  .world-atlas .world-ocean.many-pins {aspect-ratio:1.15}
 }
 .expedition-filters {
   display:flex;justify-content:center;gap:10px;flex-wrap:wrap;

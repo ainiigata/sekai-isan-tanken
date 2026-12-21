@@ -103,7 +103,7 @@ def read_aloud():
 
 args=sys.argv[1:] or ['all']
 if 'guide' in args:read_aloud()
-for pack in ['scenes','nature','temples','history','industry','giza','mont','reef','wonders','palaces','wild','venice','expedition','voyage']:
+for pack in ['scenes','nature','temples','history','industry','giza','mont','reef','wonders','palaces','wild','venice','expedition','voyage','horizon']:
     src=root/'src'/(pack+'.json')
     if not src.exists():continue
     for name,data in json.loads(src.read_text()).items():
@@ -113,7 +113,7 @@ for pack in ['scenes','nature','temples','history','industry','giza','mont','ree
         lines=[]
         ident=int(name[4:]) if name.startswith('site') else {'fuji':17,'himeji':2,'yakushima':3}[name]
         transpose=[0,2,-3,-5,5,-2,3,1][ident%8]
-        quiet=ident in [7,22]
+        quiet=ident in [7,22,125]
         for k,(cap,line) in enumerate(data['captions']):
             t=5*k
             lines.append(f"{k+1}\n{seconds(t)} --> {seconds(t+5)}\n{cap}\n\n")

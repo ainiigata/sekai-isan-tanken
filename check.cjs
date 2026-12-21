@@ -13,6 +13,8 @@ const failures = [];
 const contentOnly = process.argv.includes("--content-only");
 const noArea = [34, 41, 45, 47, 62, 67, 83];
 const voyageCountries = "MN MY SG BD PK IR GE IL AE FJ CH NO DK FI SE RO PL HU HR BE TN KE UG MG ZM VE CO BO CU GT".split(" ");
+const horizonCountries = "LA MM KZ KG BH OM QA SA LB AM IE MT EE LV LT SK SI BG ME BA DZ SN RW ZW MU SC CR PA UY HN".split(" ");
+const horizonNatural = [117, 122, 123, 126, 127];
 // Domestic IDs are the original Japan map indices. New international entries
 // are detected from the catalogue and must precede this block in the UI.
 const japanOrder = [
@@ -145,7 +147,7 @@ require("./scripts/places.js");
 require("./scripts/films.js");
 const sites = window.PLACES;
 const films = window.FILMS;
-const ids = Array.from({ length: 100 }, (_, i) => i + 1);
+const ids = Array.from({ length: 130 }, (_, i) => i + 1);
 const worldIds = ids.slice(japanIds.length);
 const guide = json("movies/src/guide.json");
 const scenes = new Map();
@@ -160,12 +162,12 @@ check("Scene packs", () => {
   const audioPacks = packNames("movies/src/sound.py", /for\s+pack\s+in\s*\[([^\]]+)\]/);
   assert.deepEqual(audioPacks.sort(), [...packs].sort(), "Audio and video source packs differ");
   assert.equal(new Set(packs).size, packs.length, "Duplicate scene pack");
-  assert.ok(packs.includes("voyage"), "Missing voyage pack");
+  for (const pack of ["voyage", "horizon"]) assert.ok(packs.includes(pack), "Missing pack " + pack);
 });
-check("Voyage scripts and drawing functions", () => {
-  const keys = ids.slice(70).map((id) => "site" + id).sort();
-  const scripts = json("movies/src/voyage.json");
-  const drawings = require("./movies/src/voyage.cjs")({});
+for (const [pack, offset] of [["voyage", 70], ["horizon", 100]]) check(pack + " scripts and drawing functions", () => {
+  const keys = ids.slice(offset, offset + 30).map((id) => "site" + id).sort();
+  const scripts = json("movies/src/" + pack + ".json");
+  const drawings = require("./movies/src/" + pack + ".cjs")({});
   assert.deepEqual(Object.keys(scripts).sort(), keys);
   assert.deepEqual(Object.keys(drawings).sort(), keys);
   for (const key of keys) assert.equal(typeof drawings[key], "function", key);
@@ -209,23 +211,25 @@ check("HTML", () => {
   }
   assert.match(app, /window\.FILMS/);
 });
-check("Edition 8 assets", () => {
+check("Edition 9 assets", () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
   const versioned = ["fonts/Pop.woff2", "styles/main.css", "styles/world.css", "styles/study.css",
     "styles/trails.css", "scripts/places.js", "scripts/films.js", "scripts/sound.js",
     "scripts/world.js", "scripts/study-data.js", "scripts/study.js", "scripts/trails.js", "scripts/app.js"];
   for (const file of versioned) {
-    assert.ok(refs.includes(file + "?v=8"), "Missing or stale " + file);
+    assert.ok(refs.includes(file + "?v=9"), "Missing or stale " + file);
   }
   const css = text("styles/main.css");
   for (const font of ["Maru", "Pop"]) {
-    assert.ok(css.includes("../fonts/" + font + ".woff2?v=8"), "Stale font " + font);
+    assert.ok(css.includes("../fonts/" + font + ".woff2?v=9"), "Stale font " + font);
     assert.equal(read("fonts/" + font + ".woff2").toString("ascii", 0, 4), "wOF2");
   }
 });
 check("Catalogue", () => {
   assert.deepEqual(sites.map((s) => s.id), ids);
-  assert.deepEqual(sites.slice(70).map((s) => s.country), voyageCountries);
+  assert.deepEqual(sites.slice(70,100).map((s) => s.country), voyageCountries);
+  assert.deepEqual(sites.slice(100).map((s) => s.country), horizonCountries);
+  assert.deepEqual(sites.slice(100).filter((s) => s.nature).map((s) => s.id), horizonNatural);
   assert.deepEqual(sites.filter((s) => s.mixed).map((s) => s.id), [32, 49, 50, 60, 100]);
   const domestic = sites.filter((s) => !Object.hasOwn(s, "country"));
   assert.deepEqual(domestic.map((s) => s.id), japanIds, "Japan catalogue and map IDs differ");
@@ -237,6 +241,8 @@ check("Catalogue", () => {
 check("Film registry", () => {
   const order = films.map((f) => f.id);
   assert.deepEqual(ascending(order), ids);
+  assert.deepEqual(order.slice(0, 30), ids.slice(100), "The newest 30 sites must appear first");
+  assert.match(app, /const\s+newSite\s*=\s*\(s\)\s*=>\s*s\.id\s*>=\s*101\s*&&\s*s\.id\s*<=\s*130/);
   assert.deepEqual(ascending(order.slice(0, worldIds.length)), worldIds, "International sites must come first");
   assert.deepEqual(order.slice(worldIds.length), japanOrder, "Japan display order changed");
   assert.match(app, /const\s+places\s*=\s*films\.map\(\s*\(\s*\{\s*id\s*\}\s*\)\s*=>\s*byId\(id\)\s*,?\s*\)/,
@@ -264,8 +270,12 @@ check("World regions and label positions", () => {
   require("./scripts/world.js");
   assert.deepEqual(window.tripRegions, regions.slice(1).map(([name, color, , labels]) =>
     ({ name, color, codes: Object.keys(labels) })), "Country missions and map must use the same regions");
-  assert.deepEqual(window.tripRegions.map((region) => region.codes.length), [23, 21, 12, 14, 4]);
+  assert.deepEqual(window.tripRegions.map((region) => region.codes.length), [33, 31, 18, 18, 4]);
   assert.equal(regions.length, overview.length);
+  for (const [region, start, end] of [[0,0,10], [1,10,20], [2,20,26], [3,26,30]]) {
+    for (const code of horizonCountries.slice(start,end))
+      assert.ok(window.tripRegions[region].codes.includes(code), "New country in wrong region: " + code);
+  }
   const countries = sites.filter(s => s.country);
   const codes = regions.flatMap(([, , , labels]) => Object.keys(labels));
   assert.deepEqual(codes.sort(), ["JP", ...countries.map(s => s.country)].sort());
@@ -361,10 +371,10 @@ const studyBook = window.makeStudyBook({
 check("study registry", () => {
   assert.deepEqual(Object.keys(studies).map(Number), ids);
   assert.equal(new Set(sites.filter((s) => s.country).map((s) => s.country)).size, worldIds.length);
-  assert.equal(Object.values(studies).flatMap((s) => s.stats).length, 302);
-  assert.equal(Object.values(studies).filter((s) => s.area).length, 93);
+  assert.equal(Object.values(studies).flatMap((s) => s.stats).length, 392);
+  assert.equal(Object.values(studies).filter((s) => s.area).length, 123);
   assert.deepEqual(Object.values(studies).filter((s) => !s.area).map((s) => s.id), noArea);
-  assert.equal(photos.length, 186);
+  assert.equal(photos.length, 246);
   assert.equal(photos.length, fs.readdirSync(path.join(__dirname, "photos")).length);
   assert.equal(photos.length, (credits.match(/<article id=/g) || []).length);
 });
@@ -372,6 +382,11 @@ for (const site of sites) check("study " + site.id, () => {
   const d = studies[site.id];
   assert.equal(d.id, site.id);
   assert.ok(d.stats.length >= 3 && d.lessons.length >= 2);
+  assert.ok(new Set(d.stats.map(([, value]) => value)).size >= 3, "Need three distinct values for the number quiz");
+  if (site.id >= 101) {
+    assert.ok(d.sources.length >= 2 && d.sources.some(([,url]) => url === site.source), "Study references");
+    assert.equal(d.photos.length, 2, "Two photographs per newly added site");
+  }
   assert.ok([d.compare, d.tryIt, ...d.stats.flat(), ...d.lessons.flat()].every(nonempty));
   assert.ok(d.sources.length && d.sources.every(([name,url]) => name && url.startsWith("https://")));
   if (noArea.includes(site.id)) assert.ok(!d.area);
@@ -395,14 +410,14 @@ for (const site of sites) check("study " + site.id, () => {
   assert.equal((htmlOut.match(/<dd>/g) || []).length, d.stats.length);
   assert.equal((htmlOut.match(/<option /g) || []).length, d.area ? Object.values(studies).filter((d) => d.area).length - 1 : 0);
 });
-if (!failures.length) console.log("OK:", ids.length, "study pages,", photos.length, "credited photos, 302 stats, 93 area records and sources.");
+if (!failures.length) console.log("OK:", ids.length, "study pages,", photos.length, "credited photos, 392 stats, 123 area records and sources.");
 
 
 if (failures.length) {
   console.error("Failed checks (" + failures.length + ")\n" + failures.join("\n"));
   process.exitCode = 1;
 } else if (contentOnly) {
-  console.log("OK: 27 Japanese and 73 international sites, maps, quizzes, YouTube references, guide and film scripts.");
+  console.log("OK: 27 Japanese and 103 international sites, maps, quizzes, YouTube references, guide and film scripts.");
   console.log("Skipped generated media and subtitle files (--content-only). Run node check.cjs for the full check.");
 } else {
   console.log(`OK: ${ids.length} sites (${japanIds.length} Japan, ${worldIds.length} international), map pins, illustrations, quizzes, YouTube references and audio guides.`);

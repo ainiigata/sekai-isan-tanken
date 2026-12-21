@@ -1,8 +1,8 @@
 # 30秒でわかる世界遺産
 
-日本27件と海外73件、計100本の学習アニメと、図鑑100件の読み上げを作り直すための資料です。[完成版のどうがシアター](../../index.html#theater)で視聴するだけなら、以下のインストールは不要です。
+日本27件と海外103件、計130本の学習アニメと、図鑑130件の読み上げを作り直すための資料です。[完成版のどうがシアター](../../index.html#theater)で視聴するだけなら、以下のインストールは不要です。
 
-海外編第4弾で、モンゴルのオルホン渓谷からグアテマラのティカル国立公園までの30本を加えました。新作の台本は [voyage.json](voyage.json)、作画は [voyage.cjs](voyage.cjs) です。図鑑の内部ID 71〜100、世界地図の44〜73番に対応します。
+海外編第5弾では、ラオスのルアンパバーンからホンジュラスのコパンのマヤ遺跡までの30本を加えました。図鑑の内部IDは101〜130、世界地図の番号は74〜103です。台本は [horizon.json](horizon.json)、作画は [horizon.cjs](horizon.cjs) にあります。
 
 動画は1本につき5秒の場面が6つあります。日本語ナレーション、ひらがな中心の字幕、オリジナル音楽を収録しています。地形や建物、動植物の大きさと動きは、子どもが違いを見つけやすいように図解しています。
 
@@ -30,7 +30,9 @@
 | [venice.json](venice.json) | `site40` ベネチア | [venice.cjs](venice.cjs) |
 | [expedition.json](expedition.json) | `site41` 〜 `site70` 海外編第3弾 | [expedition.cjs](expedition.cjs) |
 | [voyage.json](voyage.json) | `site71` 〜 `site100` 海外編第4弾 | [voyage.cjs](voyage.cjs) |
+| [horizon.json](horizon.json) | `site101` 〜 `site130` 海外編第5弾 | [horizon.cjs](horizon.cjs) |
 
+- [world-art.cjs](world-art.cjs) は第4弾と第5弾の共通の描画処理です。このファイルを変更したら、両方のプレビューで絵や字幕の重なりを確認してください。
 - 海外の28番以降はこの図鑑の通し番号です。日本編の1〜27番は[文化庁の日本の世界遺産一覧](https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html)の番号です。2番は `himeji`、3番は `yakushima`、17番は `fuji` です。
 - 各台本の `place` が左上の地名、`captions` の各組が「表示字幕」「読み上げ文」の順です。先頭の問いは1行、残りの字幕は `\n` で2行に分けます。地名と数字の読みは、読み上げ文だけをカタカナにして調整できます。
 - [film.cjs](film.cjs) は共通の作画・字幕・動画の書き出し、[sound.py](sound.py) は音声合成・音楽・字幕ファイルを担当します。[guide.json](guide.json) は図鑑の読み上げ専用で、全件を数字の番号で指定します。
@@ -74,30 +76,30 @@ test -f "$VV_RUNTIME" && test -f "$VV_MODEL" && test -f "$VV_DICT/sys.dic" && ec
 
 新しいターミナルで再開するときは、同じ作業フォルダに移動し、上の `export` 3行を再実行します。
 
-### 3. 全100本と図鑑の読み上げを作る
+### 3. 全130本と図鑑の読み上げを作る
 
 ```sh
 .venv/bin/python movies/src/sound.py all guide
 node movies/src/film.cjs all
 ```
 
-最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/100.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
+最初のコマンドで、動画用の音声と音楽を合成した `movies/study/*.wav`、字幕 `movies/*.srt`、図鑑の読み上げ `voices/1.m4a` から `voices/130.m4a` を作ります。`all` は全動画、`guide` は図鑑の読み上げを指定します。画面に出るカナの発音も確認してください。
 
 次のコマンドで字幕を映像に焼き込み、音声付きの `movies/*.mp4` を作ります。動画は各30秒、1280 × 720、毎秒24コマ、映像 H.264、音声 AAC です。同名の MP4 があると書き出しは停止し、作成済みの図鑑音声はスキップされます。WAV、SRT、WebP、確認画像は再実行時に上書きされます。
 
-### 海外編第4弾の30本だけを作る場合
+### 海外編第5弾の30本だけを作る場合
 
-音声合成の準備が済んだら、全件を作るコマンドの代わりに以下を実行します。`--preview` はサムネイルと確認画像、`--gallery` は図鑑用の字幕のない絵を作ります。図鑑用の絵は作業フォルダの `images/71.webp` 〜 `images/100.webp` に保存されます。
+音声合成の準備が済んだら、全件を作るコマンドの代わりに以下を実行します。`--preview` はサムネイルと確認画像、`--gallery` は図鑑用の字幕のない絵を作ります。図鑑用の絵は作業フォルダの `images/101.webp` 〜 `images/130.webp` に保存されます。
 
 ```sh
 mkdir -p images
-node movies/src/film.cjs voyage --preview
-node movies/src/film.cjs voyage --gallery
-.venv/bin/python movies/src/sound.py voyage
-node movies/src/film.cjs voyage
+node movies/src/film.cjs horizon --preview
+node movies/src/film.cjs horizon --gallery
+.venv/bin/python movies/src/sound.py horizon
+node movies/src/film.cjs horizon
 ```
 
-第3弾の30本を作るときは `voyage` を `expedition` に置き換えます。図鑑の読み上げも作る場合は、音声合成時に `guide` を追加します。`guide` は組の指定にかかわらず、図鑑全体のうち作業フォルダに音声がまだないものを作ります。たとえば1〜70番の音声を作業フォルダの `voices/` にコピーしてから `.venv/bin/python movies/src/sound.py guide voyage` を実行すると、図鑑の読み上げも新作30件だけを合成できます。
+第4弾を作るときは `horizon` を `voyage` に、第3弾を作るときは `expedition` に置き換えます。図鑑の読み上げも作る場合は、音声合成時に `guide` を追加します。`guide` は組の指定にかかわらず、図鑑全体のうち作業フォルダに音声がまだないものを作ります。たとえば1〜100番の音声を作業フォルダの `voices/` にコピーしてから `.venv/bin/python movies/src/sound.py guide horizon` を実行すると、図鑑の読み上げも新作30件だけを合成できます。
 
 ### 海外編第2弾の10本だけを作る場合
 
@@ -163,4 +165,10 @@ ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compa
 
 ### 海外編 第4弾の出典
 
-[新作30件の一覧](../../README.md#海外編-第4弾)からユネスコ世界遺産センターの各登録ページを開けます。[study-data.js](../../scripts/study-data.js) の内部ID 71〜100に、各作品の資料と実写写真を2点ずつ収録しています。たとえば `site95` の[ビクトリアの滝](../../index.html#study-95)では、ザンビアとジンバブエにまたがる滝の水しぶきを、動画の絵と写真で見比べられます。
+[第4弾の30件の一覧](../../README.md#海外編-第4弾)からユネスコ世界遺産センターの各登録ページを開けます。[study-data.js](../../scripts/study-data.js) の内部ID 71〜100に、各作品の資料と実写写真を2点ずつ収録しています。たとえば `site95` の[ビクトリアの滝](../../index.html#study-95)では、ザンビアとジンバブエにまたがる滝の水しぶきを、動画の絵と写真で見比べられます。
+
+### 海外編 第5弾の出典
+
+[第5弾の30件の一覧](../../README.md#海外編-第5弾)からユネスコ世界遺産センターの各登録ページを開けます。[study-data.js](../../scripts/study-data.js) の内部ID 101〜130に、各作品の資料と実写写真を2点ずつ収録しています。
+
+たとえば [コパンのマヤ遺跡](../../index.html#study-130) の `site130` は、階段のどこに文字が刻まれているかを探す動画です。[ハーバード大学ピーボディ博物館の資料](https://peabody.harvard.edu/cmhicurrent-researchhieriglyphic-stairway)で、石に残った王たちの歴史や、地震で崩れた階段を調べる方法も確認できます。
