@@ -62,12 +62,18 @@
     const sequence = [...abroad].sort((a,b)=>travelOrder(a)-travelOrder(b));
     const numbers = new Map(sequence.map((s,index)=>[s.id,index+1]));
     root.innerHTML = `<section class="wrap inner world-atlas">
-      ${tabs}
+      <div class="world-switcher">
+        ${tabs}
+        <div class="world-all" role="navigation" aria-label="世界遺産をすべて見る">
+          <span>全${window.Heritage.entries.length.toLocaleString("ja-JP")}件から探す</span>
+          <a href="#catalogue">${icon("BookOpen",19)}図鑑</a>
+        </div>
+      </div>
       <div class="world-spread">
         <div class="passport">
           <div class="travel-cover">
-            <h1>せかいの たび</h1>
-            <p>${countryCount}かこくへ 出ぱつ！</p>
+            <h1>海外の3D模型</h1>
+            <p>${countryCount}か国・${abroad.length}件</p>
             <div>${icon("Stamp",18)}スタンプ <b class="world-count"></b></div>
           </div>
           <div class="trip-buttons">
@@ -85,6 +91,9 @@
       <div class="stop-list" aria-live="polite"></div>
       <p class="hm-note">ちずの 小さな てんが たからものの ばしょだよ。日本の てんは とうきょうだよ。</p>
     </section>`;
+    // Keep the shared globe link, grouped with the other full-catalogue view.
+    const globe = root.querySelector('.map-tabs a[href="#globe"]');
+    if (globe) root.querySelector(".world-all a").before(globe);
     const sea = root.querySelector(".world-ocean");
     const stops = root.querySelector(".stop-list");
     const controls = root.querySelectorAll("[data-area]");

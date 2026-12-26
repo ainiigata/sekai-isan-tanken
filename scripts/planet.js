@@ -188,7 +188,7 @@
   const regions = [
     ["世界",94,25,1], ["日本",137,36,7], ["アジア",93,28,1.7],
     ["ヨーロッパ",16,49,2.45], ["アフリカ",19,4,1.55],
-    ["南北アメリカ",-83,10,1.15], ["オセアニア",154,-22,1.65]
+    ["北アメリカ",-97,31,1.55], ["南アメリカ",-62,-16,1.7], ["オセアニア",154,-22,1.65]
   ];
   const xyz = ([x,y]) => [Math.cos(y*DEG)*Math.sin(x*DEG), Math.sin(y*DEG), Math.cos(y*DEG)*Math.cos(x*DEG)];
   function greatCircle(from,to) {
@@ -205,14 +205,30 @@
   }
   function globe(root, api) {
     const $ = local(root);
-    const sites = api.sites, explored = api.read("explored",[]);
-    const visited = new Set(Array.isArray(explored) ? explored.filter(id=>sites.some(s=>s.id===id)) : []);
-    const points = new Map(sites.map(s => [s.id, s.pin || window.tankenLandmarks[s.id].slice(0,2)]));
-    const byId = id => sites.find(s => s.id === id);
-    const region = site => site.country ? window.tripRegions.findIndex(r => r.codes.includes(site.country))+2 : 1;
+    // UNESCO numbers and teaching material IDs overlap. Only the latter
+    // can address a model, an entry in STUDY or a saved 3D visit.
+    const {entries:sites,byUid,byLesson,search} = window.Heritage;
+    const lessons = new Map(api.sites.map(s=>[s.id,s]));
+    const models = [...byLesson.values()];
+    const byId = id=>byLesson.get(id);
+    const explored = api.read("explored",[]);
+    const visited = new Set(Array.isArray(explored) ? explored.filter(id=>byId(id)) : []);
     const kind = s => s.mixed ? "複合遺産" : s.nature ? "自然遺産" : "文化遺産";
-    let selected = byId(17), opener = true;
+    const isJapan = s=>s.codes.includes("JP");
+    const region = s=>isJapan(s) ? 1 : regions.findIndex(([name])=>name===s.region);
+    const groups = regions.map((_,i)=>i ? sites.filter(s=>region(s)===i) : sites);
+    const destination = s=>s.id ? "#explore-"+s.id : "#heritage-"+s.uid;
+    const title = s=>lessons.get(s.id)?.name || s.name;
+    const place = s=>isJapan(s) ? lessons.get(s.id)?.pref || s.pref : s.pref;
+    const marker = s=>`<i aria-hidden="true" class="pg-marker pg-${s.type}">
+      <svg viewBox="0 0 32 40" fill="none"><path d="M16 38C13 33 2 23 2 16a14 14 0 0 1 28 0c0 7-11 17-14 22Z" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg></i>`;
+    const thumbnail = s=>s.id ? cover(s) : s.image ? `<img loading="lazy" src="${esc(s.image)}" alt="">` : marker(s);
+    const linked = byUid.get(Number(location.hash.match(/^#globe-(\d+)$/)?.[1]));
+    const fuji = byId(17);
+    let selected = linked || fuji, opener = true;
     let area = 0, list = sites, night = false, cloudy = true, flying = null, route = null;
+    const pageSize = 36;
+    let page = 0;
     let lon = 136, lat = 4, zoom = 1;
     const rail = [
       ["globe","地球儀","M12 2a10 10 0 1 0 .01 0 M12 2c-7 5-7 15 0 20 7-5 7-15 0-20 M2 12h20 M4 6.5h16 M4 17.5h16"],
@@ -230,18 +246,23 @@
         <div class="pg-haze"></div><div class="pg-sun"></div>
         <div class="pg-rail">${rail.map(([hash,name,path])=>`<a href="#${hash}" ${hash==="globe"?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${name}</a>`).join("")}</div>
         <div class="pg-hero">
-          <h1>地球を回して、<br>旅に出よう。</h1><p>世界遺産&ensp;${sites.length}件</p>
+          <h1>地球を回して、<br>旅に出よう。</h1><p>世界遺産&ensp;${sites.length.toLocaleString("ja-JP")}件</p>
           <button data-pg="start"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M1 5 5 4l12 3 9-5q5-2 5 1.5C30 6 24 8 21 11l-2 11-3 1-3-9-7 3-4-1 3-3-4-4 3-1 5 2 2-1z"/></svg>日本から出発</button>
+          <button class="pg-search-link" data-pg="directory"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>世界から探す</button>
         </div>
         <div class="pg-preview"></div>
         <div class="pg-zoom"><button data-pg="plus" aria-label="拡大">＋</button><button data-pg="minus" aria-label="縮小">−</button></div>
         <button class="pg-skip" data-pg="skip" hidden>飛ばす ≫</button>
         <button data-pg="overview" class="pg-back">← 最初の景色</button>
         <button data-pg="directory" class="pg-directory-button">行き先を探す ↓</button>
+        <div class="pg-nearby" hidden>
+          <div><strong></strong><button data-pg="closeNearby" aria-label="近くの遺産を閉じる">×</button></div>
+          <div class="pg-nearby-list"></div>
+        </div>
       </div>
       <div class="wrap pg-directory">
       <div class="pg-strip">
-        <span>⚑ 3Dで行った場所 ${visited.size} / ${sites.length}</span>
+        <span>⚑ 3Dで行った場所 ${visited.size} / ${models.length}</span>
         <div class="pg-weather"><button data-pg="night" aria-pressed="false">☀ 昼</button><button data-pg="cloud" aria-pressed="true">☁ 雲</button><button data-pg="reset">全体</button></div>
         <div><a href="#map">日本の地図</a><a href="#world">世界の地図</a><a href="#museum">3D博物館</a></div>
       </div>
@@ -252,20 +273,21 @@
         <div class="pg-left">
           <div class="pg-arrival" aria-live="polite"></div>
           <div class="pg-jump">
-            <button data-pg="tokyo">東京から出発</button><button data-pg="next">まだの ところへ</button>
+            <button data-pg="tokyo">東京から出発</button><button data-pg="next">まだの3Dへ</button>
             <button data-pg="last">つづきから</button>
           </div>
         </div>
         <aside class="pg-travel">
           <div class="pg-find">
-            <input type="search" aria-label="名前や場所で探す" placeholder="名前・国・県でさがす" maxlength="50">
-            <select aria-label="しぼりこみ">${choice(["すべて","まだの場所","行った場所","お気に入り","文化遺産","自然遺産","複合遺産"],0)}</select>
+            <input type="search" aria-label="名前・国・県・登録番号で探す" placeholder="名前・国・県・登録番号" maxlength="180">
+            <select aria-label="しぼりこみ">${choice(["すべて","3D未訪問","3D訪問ずみ","お気に入り","文化遺産","自然遺産","複合遺産","3D探検あり"],0)}</select>
           </div>
-          <p class="pg-count" role="status"></p>
+          <div class="pg-matches"><p class="pg-count" role="status"></p><button data-pg="clear" hidden>条件をクリア</button></div>
           <div class="pg-list"></div>
+          <div class="pg-pages"><button data-pg="prevPage">← 前へ</button><span aria-live="polite"></span><button data-pg="nextPage">次へ →</button></div>
         </aside>
       </div>
-      <p class="pg-note">地図の点は学習用の代表地点。縮尺を変えた模型だよ。距離は東京から地球の表面にそって測ったおよその長さ。昼と夜や雲、航路はイメージだよ。<br>地表・夜景画像　NASA Earth Observatory / Blue Marble・Black Marble</p></div>
+      <p class="pg-note">地図の点は世界遺産の代表地点。数字を押して拡大し、近くの遺産から選ぼう。3Dの模型は縮尺を変えてあるよ。距離は東京から地球の表面にそって測ったおよその長さ。昼と夜や雲、航路はイメージだよ。<br>地表・夜景画像　NASA Earth Observatory / Blue Marble・Black Marble</p></div>
     </section>`;
     const stage = $(".pg-stage"), overlay = $(".pg-pins"), ctx = overlay.getContext("2d");
     const world = setup(stage), T = window.THREE;
@@ -435,7 +457,7 @@
       if (!world) return;
       rendered=null;
       if (exhibit) { disposeTree(exhibit); exhibit = null; }
-      if (!selected || !list.includes(selected)) return;
+      if (!selected?.id || !list.includes(selected)) return;
       const model = api.model(selected.id,0.5);
       if (!model) return;
       exhibit = new T.Group();
@@ -453,12 +475,13 @@
     }
     function drawOpener() {
       hits=[];
-      const origin=project(points.get(17));
+      const origin=project(fuji.pin);
       const s=clamp(width/1360,.62,1.3);
       ctx.save();
       ctx.strokeStyle="#fff";ctx.lineWidth=1.1;
       for (const id of [31,42,71,101,48]) {
-        const p=project(points.get(id));
+        const site=byId(id);
+        const p=project(site.pin);
         if (p.z<=0 || p.x<width*.17 || p.x>width-14) continue;
         const r=Math.hypot(origin.x-p.x,origin.y-p.y);
         if (p.x<width*.33 && p.y<height*.59) continue;
@@ -470,7 +493,7 @@
         ellipse(p.x,p.y,6*s,6*s,"#ffae19");
         ellipse(p.x,p.y,3.8*s,3.8*s,"#fffecc");
         ctx.shadowBlur=0;
-        hits.push({x:p.x-16,y:p.y-16,w:32,h:32,ids:[id]});
+        hits.push({x:p.x-16,y:p.y-16,w:32,h:32,ids:[site.uid]});
       }
       ctx.translate(origin.x,origin.y);ctx.scale(s,s);
       ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(37,-42);ctx.lineTo(160,-42);
@@ -484,7 +507,7 @@
       ctx.fill();ctx.stroke();
       ellipse(0,-26,6.5,6.5,"white");
       ctx.restore();
-      hits.push({x:origin.x-18,y:origin.y-68*s,w:172*s,h:68*s,ids:[17]});
+      hits.push({x:origin.x-18,y:origin.y-68*s,w:172*s,h:68*s,ids:[fuji.uid]});
     }
     function plane(t) {
       if (!route) return;
@@ -530,6 +553,8 @@
     function label(p,text,active,hit) {
       const h=30;
       ctx.font = 'bold '+(width<400 ? 12 : 14)+'px Maru,sans-serif';
+      const limit = Math.min(380,width-26);
+      while (text.length>2 && ctx.measureText(text).width>limit) text=text.slice(0,-2)+"…";
       const w=Math.min(width-12,ctx.measureText(text).width+21);
       const x=clamp(p.x-w/2,5,width-w-5);
       const y=clamp(p.y+12,6,height-h-32);
@@ -555,38 +580,52 @@
           if (!i) continue;
           const p = project([x,y]);
           if (p.z<0.08) continue;
-          const members = sites.filter(s=>region(s)===i);
+          const members = groups[i];
           pin(p,members.some(s=>visited.has(s.id)));
           label(p,title+" "+members.length,false,{area:i});
         }
         return;
       }
+      // Group pins in screen space. Only inspect adjacent cells as the
+      // globe rotates, irrespective of the number of sites in the catalogue.
+      const size = 27, stride=Math.ceil(width/size)+2, grid=new Map();
       let current;
-      const all = [];
       for (const site of list) {
-        const p = project(points.get(site.id));
+        const p = project(site.pin);
         if (p.z<0.01 || p.x < 0 || p.x>width || p.y<0 || p.y>height) continue;
         if (site===selected) { current = p; continue; }
-        const close = zoom<16 && all.find(q=>Math.hypot(q.x-p.x,q.y-p.y)<18);
-        if (close) { close.ids.push(site.id); continue; }
-        all.push({...p,ids:[site.id]});
+        const key=Math.floor(p.x/size)+Math.floor(p.y/size)*stride;
+        let close=grid.get(key);
+        for (let j=-1;j<=1 && !close;j++) {
+          for (let i=-1;i<=1;i++) {
+            const q=grid.get(key+i+j*stride);
+            if (q && Math.hypot(q.x-p.x,q.y-p.y)<size) { close=q; break; }
+          }
+        }
+        if (close) close.ids.push(site.uid);
+        else grid.set(key,{...p,ids:[site.uid]});
       }
-      for (const p of all) {
-        const seen = p.ids.some(id=>visited.has(id));
+      for (const p of grid.values()) {
+        const seen = p.ids.some(uid=>visited.has(byUid.get(uid).id));
+        if (current && Math.hypot(current.x-p.x,current.y-p.y)<22) {
+          p.x=current.x+(current.x<width-42?28:-28);
+          p.y=current.y;
+        }
         pin(p,seen);
         if (p.ids.length>1) {
-          ellipse(p.x,p.y,10.2,10.2,"white");
-          ellipse(p.x,p.y,9,9,seen ? "#078363" : "#095495");
+          const r=p.ids.length<100 ? 11 : 13;
+          ellipse(p.x,p.y,r+1.5,r+1.5,"white");
+          ellipse(p.x,p.y,r,r,seen ? "#078363" : "#095495");
           ctx.font="bold 12px sans-serif";
           ctx.fillStyle="white"; ctx.textAlign="center";ctx.textBaseline="middle";
-          ctx.fillText(String(p.ids.length),p.x,p.y);
+          ctx.fillText(String(p.ids.length),p.x,p.y,r*2-4);
         }
         hits.push({x:p.x-15,y:p.y-15,w:30,h:30,ids:p.ids});
       }
       if (current) {
         pin(current,visited.has(selected.id),true);
-        label(current,selected.name,true,{ids:[selected.id]});
-        hits.push({x:current.x-10,y:current.y-10,w:20,h:20,ids:[selected.id]});
+        label(current,title(selected),true,{ids:[selected.uid]});
+        hits.push({x:current.x-10,y:current.y-10,w:20,h:20,ids:[selected.uid]});
       }
     }
     function paint(now,still) {
@@ -616,7 +655,7 @@
         camera.updateProjectionMatrix();
         earth.rotation.set(lat*DEG,-lon*DEG,0);
         if (exhibit) {
-          const p = project(points.get(selected.id));
+          const p = project(selected.pin);
           const factor = Math.min(1,width/420);
           exhibit.visible = !flying && zoom>=1.25 && p.z>0.06 && p.y>80*factor;
           exhibit.position.set((p.x-centerX)/radius,(centerY-p.y+43*factor)/radius,1.76);
@@ -635,11 +674,12 @@
         }
       } else paintFlat();
       if (opener) {drawOpener(); return;}
-      if (!flying) pins();
       plane(progress*progress*(3-2*progress));
+      if (!flying) pins();
     }
     const loop = run(stage,world,resize,paint,()=>!!flying);
     function stopFlight() {
+      $(".pg-nearby").hidden = true;
       flying = null;
       $(".pg-skip").hidden = true;
       overlay.style.cursor = "grab";
@@ -667,42 +707,54 @@
     }
     function details() {
       const s = selected;
-      $(".pg-preview").innerHTML=`<a href="#explore-${s.id}" aria-label="${esc(s.name)}の3D探検を開く">
-        ${cover(s)}<span><small>${s.country?esc(s.pref):"日本"}</small><b ${s.name.length>6?'class="long"':""}>${esc(s.name)}</b></span>
+      const name = esc(title(s)), country=esc(isJapan(s)?"日本":s.pref);
+      const intro=opener && s===fuji;
+      const open=esc(title(s)+(s.id?"の3D探検":"の詳細")+"を開く");
+      $(".pg-preview").innerHTML=`<a href="${destination(s)}" aria-label="${open}" title="${open}">
+        ${thumbnail(s)}<span><small>${country}</small><b ${title(s).length>6?'class="long"':""}>${name}</b>${intro?"":`<em>${s.id?"3Dで探検":"詳しく見る"}</em>`}</span>
         <svg width="28" height="38" viewBox="0 0 28 38" aria-hidden="true"><path d="M6 4 21 19 6 34" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>`;
-      const pos = points.get(s.id);
-      const distance = greatCircle(tokyo,pos).km.toLocaleString("ja-JP");
+      const distance = greatCircle(tokyo,s.pin).km.toLocaleString("ja-JP");
       $(".pg-arrival").innerHTML = `<div class="pg-feature">
-        ${cover(s)}<div><small>${esc(s.pref)} ・ ${kind(s)}</small><h2>${esc(s.name)}</h2>
-        <span>東京から 約${distance} km</span></div>
-        </div><div class="pg-play">
+        ${thumbnail(s)}<div><small>${esc(place(s))} ・ ${kind(s)}</small><h2>${name}</h2>
+        <span>${s.year}年登録 ・ 東京から 約${distance} km</span></div>
+        </div>${s.note?`<p>${esc(s.note)}</p>`:""}<div class="pg-play">
           <button class="pg-main" data-pg="fly">✈ 飛んでみる</button>
-          <a class="pg-gold" href="#explore-${s.id}">3Dでたんけん</a>
-          <a href="#study-${s.id}">図鑑</a>
+          ${s.id?`<a class="pg-gold" href="#explore-${s.id}">3Dでたんけん</a><a href="#study-${s.id}">図鑑</a>`:""}
+          <a ${s.id?"":'class="pg-gold"'} href="#heritage-${s.uid}">詳しく見る</a>
         </div>`;
     }
+    function showPage(n) {
+      page=n;
+      const start=n*pageSize,end=Math.min(start+pageSize,list.length);
+      $(".pg-list").innerHTML = list.slice(start,end).map(s=>`<button data-uid="${s.uid}" data-site="${s.id}" aria-pressed="${s===selected}">
+        ${thumbnail(s)}<span><small>${esc(place(s))}${s.id?" ・ 3D":""}</small>${esc(title(s))}</span>
+        ${visited.has(s.id)?'<em aria-label="訪問ずみ">⚑</em>':""}
+      </button>`).join("");
+      $(".pg-list").scrollTop=0;
+      $(".pg-pages").hidden=list.length<=pageSize;
+      $(".pg-pages span").textContent=(start+1)+" – "+end+" 件";
+      $('[data-pg="prevPage"]').disabled=page===0;
+      $('[data-pg="nextPage"]').disabled=end===list.length;
+    }
     function renderList() {
-      const normalize = text=>String(text||"").normalize("NFKC").toLowerCase()
-        .replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[・\s]/g,"");
-      const key = normalize($(".pg-find input").value);
-      const filter = Number($(".pg-find select").value);
-      const criteria = [()=>true,s=>!visited.has(s.id),s=>visited.has(s.id),s=>api.record.hearts.includes(s.id),...["文化遺産","自然遺産","複合遺産"].map(k=>s=>kind(s)===k)];
-      const candidates = sites.filter(s => criteria[filter](s) && [s.name,s.kana,s.where,s.pref,s.official].some(v=>normalize(v).includes(key)));
+      const query=$(".pg-find input").value.trim();
+      const filter=Number($(".pg-find select").value);
+      const favorites = s=>s.id ? api.record.hearts.includes(s.id) : api.record.atlas?.hearts?.includes(s.uid);
+      const criteria=[()=>true,s=>s.id && !visited.has(s.id),s=>visited.has(s.id),favorites,
+        ...["文化遺産","自然遺産","複合遺産"].map(k=>s=>kind(s)===k),s=>!!s.id];
+      const candidates=new Set(sites.filter(s=>criteria[filter](s) && search(s,query)));
       root.querySelectorAll(".pg-regions button").forEach((btn,i)=>{
-        const count = candidates.filter(s=>!i || region(s)===i).length;
+        const count = groups[i].filter(s=>candidates.has(s)).length;
         btn.querySelector("b").textContent = count;
         btn.setAttribute("aria-pressed",String(i===area));
       });
-      list = candidates.filter(s => !area || region(s)===area);
-      $(".pg-count").textContent = list.length ? "行き先　"+list.length+" 件" : "見つからなかったよ。条件を変えてね。";
+      list = groups[area].filter(s=>candidates.has(s));
+      $(".pg-count").textContent = list.length ? "行き先　"+list.length+" 件" : "見つからなかったよ。";
+      $('[data-pg="clear"]').hidden=!query && !filter && !area;
       if (list.length && !list.includes(selected)) selected = list[0];
-      $(".pg-list").innerHTML = list.map(s=>`<button data-site="${s.id}" aria-pressed="${s.id===selected.id}">
-        ${cover(s)}<span><small>${esc(s.pref)}</small>${esc(s.name)}</span>
-        ${visited.has(s.id)?'<em aria-label="訪問ずみ">⚑</em>':""}
-      </button>`).join("");
-      $(".pg-preview").hidden = !list.length;
-      if (!list.length) $(".pg-arrival").hidden = true;
-      else { $(".pg-arrival").hidden = false; details(); }
+      showPage(0);
+      $(".pg-preview").hidden = $(".pg-arrival").hidden = !list.length;
+      if (list.length) details();
       setExhibit();
       loop.refresh();
     }
@@ -717,15 +769,24 @@
         details();
         setExhibit();
       }
-      for (const row of root.querySelectorAll(".pg-list button")) row.setAttribute("aria-pressed",String(+row.dataset.site===s.id));
-      const dest = points.get(s.id);
-      route = greatCircle(tokyo,dest);
+      const target=Math.floor(list.indexOf(s)/pageSize);
+      if (target!==page) showPage(target);
+      const results=$(".pg-list");
+      const previous=results.querySelector('[aria-pressed="true"]');
+      const row=results.querySelector(`[data-uid="${s.uid}"]`);
+      previous?.setAttribute("aria-pressed","false");
+      row.setAttribute("aria-pressed","true");
+      // Reveal a selection made on the globe within its own results pane.
+      // scrollIntoView() would move the viewport away from the destination.
+      const pane=results.getBoundingClientRect(), item=row.getBoundingClientRect();
+      if (item.top<pane.top || item.bottom>pane.bottom) results.scrollTop+=item.top-pane.top-4;
+      route = greatCircle(tokyo,s.pin);
       if (!prefersStill() && fly && route.km>25) {
         flying={start:performance.now()};
         hits=[];
         $(".pg-skip").hidden=false;
-      } else focus(...dest,2.4);
-      api.write("lastFlight",s.id);
+      } else focus(...s.pin,2.4);
+      if (s.id) api.write("lastFlight",s.id);
       if (stage.getBoundingClientRect().top < -60) stage.scrollIntoView({block:"start",behavior:"instant"});
       loop.refresh();
     }
@@ -740,14 +801,18 @@
       const [,x,y,size]=regions[i];
       focus(x,y,size);
       renderList();
-      if (list.length && i && project(points.get(selected.id)).z<0.5) choose(selected,false);
+      if (list.length && i && project(selected.pin).z<0.5) choose(selected,false);
     }
     const actions = {
       directory(){
-        $(".pg-directory").scrollIntoView({block:"start",behavior:prefersStill()?"instant":"smooth"});
+        $(".pg-travel").scrollIntoView({block:"center",behavior:prefersStill()?"instant":"smooth"});
         $(".pg-find input").focus({preventScroll:true});
       },
-      start(){ clearFilters(); selected=byId(17);chooseRegion(1);},
+      start(){ clearFilters(); selected=fuji; chooseRegion(1); },
+      clear(){ clearFilters(); filter(); },
+      prevPage(){ showPage(page-1); },
+      nextPage(){ showPage(page+1); },
+      closeNearby(){ $(".pg-nearby").hidden=true; overlay.focus({preventScroll:true}); },
       overview(){
         stopFlight();clearFilters();route=null;opener=true;lon=136;lat=4;zoom=1;
         selected=byId(17);$(".pg-earth").classList.add("pg-intro");
@@ -774,35 +839,56 @@
         focus(...tokyo,6);
       },
       next(){
-        const pool=sites.filter(s=>!visited.has(s.id));
+        const pool=models.filter(s=>!visited.has(s.id));
         if (pool.length) choose(pool[Math.floor(Math.random()*pool.length)]);
       },
       last(){ choose(byId(api.read("last3d",null)) || byId(api.read("lastFlight",null)) || byId([...visited].pop()) || selected); }
     };
-    $('.pg-jump [data-pg="next"]').disabled = !sites.some(s=>!visited.has(s.id));
+    $('.pg-jump [data-pg="next"]').disabled = !models.some(s=>!visited.has(s.id));
     $(".pg-wrap").addEventListener("click",e=>{
       const b=e.target.closest("button");
       if (!b) return;
       if (b.dataset.pg) actions[b.dataset.pg]?.();
       else if (b.dataset.region) chooseRegion(+b.dataset.region);
-      else if (b.dataset.site) choose(byId(+b.dataset.site));
+      else if (b.dataset.uid) choose(byUid.get(+b.dataset.uid));
     });
     function filter() {
       openMap();
       route=null; stopFlight(); renderList();
-      if (list.length && list.length<16) focus(...points.get(selected.id),2.4);
+      if (list.length && (list.length<16 || $(".pg-find input").value.trim())) focus(...selected.pin,2.4);
     }
     $(".pg-find input").oninput=filter;
+    $(".pg-find input").onkeydown=e=>{
+      if (e.key==="Enter" && !e.isComposing && list.length) choose(list[0]);
+    };
     $(".pg-find select").onchange=filter;
     function tap(x,y) {
       const distance = h=>Math.hypot(h.x+h.w/2-x,h.y+h.h/2-y);
       const hit=hits.filter(h=>x>=h.x && x<=h.x+h.w && y>=h.y && y<=h.y+h.h).sort((a,b)=>distance(a)-distance(b))[0];
       if (!hit) return;
-      if (hit.area) chooseRegion(hit.area);
-      else if (hit.ids.length>1) focus(...points.get(hit.ids[0]),zoom*2.7);
-      else if (hit.ids[0]===selected.id) api.go("#explore-"+selected.id);
-      else choose(byId(hit.ids[0]));
+      if (hit.area) return chooseRegion(hit.area);
+      const site=byUid.get(hit.ids[0]);
+      if (hit.ids.length===1) {
+        if (site===selected) api.go(destination(site));
+        else choose(site);
+        return;
+      }
+      const near=zoom>=6;
+      focus(...site.pin,near ? zoom : zoom*2.7);
+      if (near) {
+        $(".pg-nearby strong").textContent="近くの世界遺産 ・ "+hit.ids.length+"件";
+        $(".pg-nearby-list").innerHTML=hit.ids.map(uid=>{
+          const s=byUid.get(uid);
+          return `<button data-uid="${uid}"><small>${esc(place(s))}</small>${esc(title(s))}</button>`;
+        }).join("");
+        $(".pg-nearby").hidden=false;
+        $(".pg-nearby-list").scrollTop=0;
+        $('[data-pg="closeNearby"]').focus({preventScroll:true});
+      }
     }
+    $(".pg-nearby").onkeydown=e=>{
+      if (e.key==="Escape") actions.closeNearby();
+    };
     const fingers=new Map();
     let moved=false;
     const span=()=>{
@@ -853,6 +939,7 @@
       e.preventDefault();
     };
     renderList();
+    if (linked) choose(linked,false);
     return () => {
       land.onload=daylight.onload=cities.onload=null;
       map?.dispose();nightMap?.dispose();

@@ -8909,11 +8909,11 @@ window.STUDY = {
     "sources": [
       [
         "ユネスコ世界遺産センター（英語）",
-        "https://whc.unesco.org/en/list/790/"
+        "https://whc.unesco.org/en/list/1582/"
       ],
       [
-        "ユネスコ世界遺産センター「パナマ・ビエホと歴史地区」（フランス語）",
-        "https://whc.unesco.org/fr/list/790/"
+        "ユネスコ世界遺産センター「パナマ地峡横断路」（フランス語）",
+        "https://whc.unesco.org/fr/list/1582/"
       ],
       [
         "パナマ政府観光局「パナマ・ビエホの創建と大聖堂の鐘楼」（英語）",
@@ -8921,9 +8921,9 @@ window.STUDY = {
       ]
     ],
     "area": {
-      "ha": 57.4,
-      "url": "https://whc.unesco.org/en/list/790/",
-      "label": "パナマ・ビエホの遺跡と移転先の歴史地区を合わせた登録範囲"
+      "ha": 689.88,
+      "url": "https://whc.unesco.org/en/list/1582/",
+      "label": "パナマ・ビエホと歴史地区などを含むパナマ地峡横断路の登録範囲"
     },
     "photos": [
       {

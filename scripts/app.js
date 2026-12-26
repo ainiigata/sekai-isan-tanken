@@ -8,7 +8,7 @@
   const byId = (id) => all.find((s) => s.id === Number(id));
   const films = window.FILMS;
   // A missing or stale catalogue must not leave a blank page on a slow connection.
-  if (!all || !films || !fx || !sound || !window.ICONS || !window.makeStudyBook || !window.createVoyage ||
+  if (!window.Heritage || !all || !films || !fx || !sound || !window.ICONS || !window.makeStudyBook || !window.createVoyage ||
       !window.makeTrails || !window.MEASURES || !window.tripRegions || !window.mountAtlas || !window.showWorld || all.length !== films.length ||
       films.some(({id}) => !byId(id) || !window.STUDY?.[id]?.photos?.length)) {
     root.innerHTML = `<section class="wrap inner" role="alert">
@@ -21,13 +21,13 @@
   }
   const places = films.map(({ id }) => byId(id));
   const abroad = places.filter((s) => s.country);
-  const newSite = (s) => s.id >= 101 && s.id <= 130;
   const japan = places.filter((s) => !s.country);
   const countryCount = new Set(abroad.map((s) => s.country)).size;
   const travelCount = Math.min(5, abroad.length);
   // Keep v1 progress IDs stable even as more countries are added.
   const filmFor = (id) => films.find((f) => f.id === Number(id));
   const pages = ['home','adventure','map','theater','quiz','book'];
+  const library=window.Heritage;
   let profile = "0";
   try {
     const saved = localStorage.getItem("tanken-profile");
@@ -35,9 +35,10 @@
   } catch {}
   const localKey = "tanken.japan.v1" + (profile === "0" ? "" : "." + profile);
   let canSave = true;
-  let record = { hearts: [], seen: [], stamps: [], films: [], wins: 0, trails: {} };
+  let record = { atlas:library.cleanRecord(), hearts: [], seen: [], stamps: [], films: [], wins: 0, trails: {} };
   try {
     const raw = JSON.parse(localStorage.getItem(localKey) || "{}");
+    record.atlas=library.cleanRecord(raw.atlas);
     for (const k of ["hearts", "stamps", "seen", "films"]) {
       if (Array.isArray(raw[k]))
         record[k] = [
@@ -111,6 +112,7 @@
     session,
     dialogBack,
     restoreFocus;
+  const atlas = library.install({record,icon,save,show,showPlace,escaped,siteBadge,out,sound,fx,panel,notify,shuffle});
   const explore = window.makeTrails({
     root, places, kind, icon, showPlace, byId, title, book, escaped, shuffle,
     save, record, earn, fx, sound, canSave: () => canSave,
@@ -163,7 +165,7 @@
     else if (speaking) stopMedia();
     if (page) sound.play(["map", "world"].includes(next) ? "travel" : "page");
     page = next;
-    voyage.navigation(key || "home");
+    voyage.navigation(key.startsWith("heritage-") ? "catalogue" : key || "home");
     renderAudio();
     root.innerHTML = "";
     document.body.dataset.view = page;
@@ -183,6 +185,8 @@
     view[page]();
     window.scrollTo({ top: 0, behavior: "instant" });
     root.focus({ preventScroll: true });
+    const entry = /^heritage-(\d+)$/.exec(key);
+    if (entry) atlas.open(Number(entry[1]));
     const match = /^study-(\d+)$/.exec(key);
     if (match && byId(match[1])) {
       const s = byId(match[1]);
@@ -199,22 +203,37 @@
     if (link?.hash === location.hash) {
       e.preventDefault();
       if (page === "home") {
-        category = "all";
-        query = "";
+        resetCatalogue();
       }
       navigate();
     }
   });
 
+  // A page contains enough thumbnails for six desktop rows. Both pagers
+  // address the same filtered set. Opening a place keeps the current page.
+  const countryOptions=Object.entries(library.countries).sort((a,b)=>a[1].localeCompare(b[1],"ja"))
+    .map(([c,label])=>`<option value="${c}">${escaped(label)}</option>`).join("");
+  const yearOptions=[...new Set(library.entries.map(s=>s.year))].sort((a,b)=>b-a)
+    .map(y=>`<option value="${y}">${y}年</option>`).join("");
+  const picks=[600,75,661,320,28,88,700,394,83,488,286,829,1757,1719,1758,1742];
+  const curated=picks.map(uid=>library.byUid.get(uid)).filter(Boolean);
+  const shelf=curated.concat(library.entries.filter(s=>!picks.includes(s.uid)).sort((a,b)=>b.year-a.year || a.uid-b.uid));
+  const pageSize=24;
+  let country="",year="",mode="",currentPage=0,filtered=[];
+  function resetCatalogue(){
+    country=year=mode=query="";
+    category="all";
+    currentPage=0;
+  }
   function home() {
-    const cover = location.hash !== "#catalogue";
+    const cover = !/^#(?:catalogue$|heritage-)/.test(location.hash);
     root.innerHTML = `
  ${cover ? '<section class="story-cover" aria-label="ポチと旅する世界遺産"></section>' + voyage.features() : ""}
  <section class="wrap catalogue" id="list">
   ${explorer?.welcome() || ""}
   <div class="controls">
    <div class="index-head">
-    <h2 class="book-title">${ruby("世界遺産", "せかいいさん")}図鑑 <small>全${places.length}件</small></h2>
+    <h2 class="book-title">${ruby("世界遺産", "せかいいさん")}図鑑 <small>全${library.entries.length.toLocaleString("ja-JP")}件</small></h2>
     <button class="surprise" data-go="random" aria-label="おまかせ" title="おまかせ">${icon("Dices")}<span>おまかせ</span></button>
     <button class="finder" data-go="search" aria-label="なまえで さがす">${icon("Search")}<span>検索</span></button>
    </div>
@@ -224,12 +243,33 @@
    <label>${icon("Search")}<input type="search" maxlength="40" aria-label="なまえや ばしょを いれてね" placeholder="なまえや ばしょを いれてね" value="${escaped(query)}"></label>
    <button data-go="clear">とじる ${icon("X", 18)}</button>
   </div>
-  <div class="results" aria-live="polite"></div>
+  <div class="wh-toolbar">
+   <select aria-label="国・地域を選ぶ" id="wh-country"><option value="">すべての国・地域</option>${countryOptions}</select>
+   <select aria-label="登録年を選ぶ" id="wh-year"><option value="">すべての登録年</option>${yearOptions}</select>
+   <select aria-label="表示する教材" id="wh-mode"><option value="">すべての教材</option><option value="model">3D・動画あり</option><option value="stamp">スタンプ獲得済み</option><option value="fresh">まだ読んでいない</option></select>
+   <button data-go="all" class="wh-reset">条件をクリア</button>
+  </div>
+  <div class="wh-status"><div class="results" aria-live="polite"></div><div class="wh-paging"></div></div>
   <div class="cards"></div>
+  <div class="wh-paging wh-bottom"></div>
  </section>`;
     if (cover) voyage.mount($(".story-cover"));
+    $("#wh-country").value=country;
+    $("#wh-year").value=year;
+    $("#wh-mode").value=mode;
+    $(".wh-toolbar").onchange=()=>{
+      country=$("#wh-country").value;
+      year=$("#wh-year").value;
+      mode=$("#wh-mode").value;
+      currentPage=0;
+      list();
+    };
+    $(".catalogue").addEventListener("change",e=>{
+      if (e.target.matches(".wh-paging select")) turnPage(Number(e.target.value));
+    });
     $(".searchbox").hidden = !query;
     $(".searchbox input").addEventListener("input", (e) => {
+      currentPage=0;
       query = e.target.value;
       list();
     });
@@ -240,7 +280,7 @@
     $(".finder").setAttribute("aria-expanded",String(!$(".searchbox").hidden));
     const choices = [
       ["all", "すべて", "Grid2x2"],
-      ["new", "新着", "Sparkles"],
+      ["new", "追加分", "Sparkles"],
       ["japan", "日本", "Map"],
       ["world", "海外", "Earth"],
       ["culture", ruby("文化遺産", "ぶんかいさん"), "Landmark"],
@@ -256,41 +296,33 @@
         )
         .join("");
   }
-  function normalize(s) {
-    return s
-      .normalize("NFKC")
-      .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
-      .replace(/[・、 　]/g, "")
-      .toLowerCase();
+  function turnPage(n){
+    currentPage=n;
+    list();
+    $(".wh-status").scrollIntoView({block:"start"});
+    $(".wh-paging select")?.focus({preventScroll:true});
   }
   function list() {
-    const term = normalize(query);
-    const filtered = places.filter((s) => {
-      const match =
-        category === "all" ||
-        (category === "new" && newSite(s)) ||
-        (category === "japan" && !s.country) ||
-        (category === "world" && s.country) ||
-        category === kind(s) ||
-        (category === "heart" && has("hearts", s.id));
-      return (
-        match &&
-        normalize(
-          [s.name, s.kana, s.official, s.pref, s.where, s.lead, s.story].join(
-            " ",
-          ),
-        ).includes(term)
-      );
+    filtered = shelf.filter(s => {
+      const domestic=s.codes.includes("JP");
+      const match=category==="all" || (category==="new" && !s.id) ||
+        (category==="japan" && domestic) || (category==="world" && !domestic) ||
+        category===s.type || (category==="heart" && atlas.has("hearts",s));
+      return match && (!country || s.codes.includes(country)) && (!year || s.year===Number(year))
+        && (mode!=="model" || s.id) && (mode!=="stamp" || atlas.has("stamps",s))
+        && (mode!=="fresh" || !atlas.has("seen",s)) && library.search(s,query);
     });
-    $(".results").textContent =
-      term || category !== "all" ? `${filtered.length} けん` : "";
-    $(".cards").innerHTML = filtered.length
-      ? filtered.map(card).join("")
-      : blank(
-          category === "heart" && !term
-            ? "ハートを おすと、ここに あつまるよ！"
-            : "ほかの ことばや しゅるいで さがしてみよう。",
-        );
+    const total=filtered.length,pages=Math.ceil(total/pageSize);
+    currentPage=Math.max(0,Math.min(pages-1,currentPage));
+    const start=currentPage*pageSize;
+    const slice=filtered.slice(start,start+pageSize);
+    $(".results").textContent=total>pageSize ? `${total.toLocaleString("ja-JP")}件中　${start+1}〜${start+slice.length}件` : `${total}件`;
+    const bar = pages<2 ? "" : `<button data-go="wh-prev" aria-label="前のページ" ${currentPage?"":"disabled"}>${icon("ArrowLeft",18)}</button>
+      <select aria-label="ページを選ぶ">${Array.from({length:pages},(_,i)=>`<option value="${i}" ${currentPage===i?"selected":""}>${i+1} / ${pages}</option>`).join("")}</select>
+      <button data-go="wh-next" aria-label="次のページ" ${currentPage+1<pages?"":"disabled"}>${icon("ArrowRight",18)}</button>`;
+    $$(".wh-paging",root).forEach(node=>node.innerHTML=bar);
+    $(".cards").innerHTML = total ? slice.map((s,i)=>s.id ? card(byId(s.id),i) : atlas.card(s,i)).join("")
+      : blank(category==="heart" && !query ? "ハートを おすと、ここに あつまるよ！" : "ほかの ことばや しゅるいで さがしてみよう。");
   }
   function blank(msg) {
     return `<div class="empty">${mascot}<p>${msg}</p>${button("all", "ぜんぶ 見る", "BookOpen")}</div>`;
@@ -305,7 +337,7 @@
  <div class="art${window.STUDY[s.id].photos[0].height > window.STUDY[s.id].photos[0].width ? " vertical-photo" : ""}"><img src="${s.image}" width="502" height="329" loading="${i < 8 ? "eager" : "lazy"}" alt="">${siteBadge(s)}
  ${has("stamps", s.id) ? `<span class="collected">${icon("Check", 19)} せいかい</span>` : ""}</div>
  <div class="caption">
- <span class="loc">${icon("MapPin", 17)}${pref}</span>
+ <span class="loc">${icon("MapPin", 17)}${pref} <small class="wh-model">3D</small></span>
  <h3 class="${s.name.length > 7 ? "long" : ""}">${title(s)}</h3>
  <span class="hook">${s.lead}</span>
  </div></button>
@@ -413,7 +445,7 @@
   }
 
   function notebook() {
-    const n = record.stamps.length;
+    const n = record.stamps.length+record.atlas.stamps.length;
     const ranks = [
       [0, "たんけん見ならい"],
       [1, "たんけんたいの なかま"],
@@ -423,6 +455,7 @@
       [27, "世界遺産マスター"],
       [30, "せかいの たんけん王"],
       [places.length, "せかいの たんけん大王"],
+      [library.entries.length, "全世界遺産マスター"],
     ];
     const rank = ranks.filter(([limit]) => n >= limit).pop()[1],
       next = ranks.find(([limit]) => n < limit);
@@ -431,8 +464,8 @@
  <div class="status">
  ${mascot}
  <div><strong>${rank}</strong><p>${next ? `あと ${next[0] - n} こで 「${next[1]}」だよ！` : "ぜんぶ あつめたね！ おめでとう！"}</p>
- <progress max="${places.length}" value="${n}" aria-label="あつめたスタンプ"></progress></div>
- <b>${n}<small> / ${places.length}</small></b></div>
+ <progress max="${library.entries.length}" value="${n}" aria-label="あつめたスタンプ"></progress></div>
+ <b>${n}<small> / ${library.entries.length}</small></b></div>
  ${explore.links(true)}
  <div class="book-tabs">${[
    ["stamps", "Stamp", "スタンプ"],
@@ -441,13 +474,19 @@
  ]
    .map(
      ([k, ic, t]) =>
-       `<button class="pill" data-go="tab" data-key="${k}" aria-pressed="${k === bookTab}">${icon(ic, 19)}${t} (${record[k].length})</button>`,
+       `<button class="pill" data-go="tab" data-key="${k}" aria-pressed="${k === bookTab}">${icon(ic, 19)}${t} (${record[k].length+record.atlas[k].length})</button>`,
    )
    .join("")}</div>
  <div class="collection"></div>
  <p class="fine">${canSave ? "きろくは、このブラウザの 中に のこるよ。" : "いまは きろくを のこせないよ。ページを とじると きえるよ。"}</p></section>`;
+    const added=record.atlas[bookTab].slice().reverse().map(uid=>library.byUid.get(uid));
     if (bookTab === "stamps") {
-      $(".collection").innerHTML = `<div class="stamp-grid">${places
+      $(".collection").innerHTML = `<h2 class="wh-book-label">世界の図鑑　${added.length} / ${library.entries.length-places.length}</h2>
+        <a class="wh-more" href="#catalogue">図鑑でスタンプを集めよう ${icon("ArrowRight",17)}</a>
+        <div class="stamp-grid">${added.map(s=>`<button class="stamp got" data-go="heritage" data-id="${s.uid}">
+          <span>${s.image?`<img src="${s.image}" loading="lazy" alt="">`:icon("Globe",30)}${icon("BadgeCheck",31,"#efa816")}</span>${escaped(s.name)}</button>`).join("")}</div>
+        <h2 class="wh-book-label">3D探検　${record.stamps.length} / ${places.length}</h2>
+        <div class="stamp-grid">${places
         .map(
           (
             s,
@@ -458,8 +497,8 @@
         .join("")}</div>`;
     } else {
       const seq = record[bookTab].slice().reverse().map(byId);
-      $(".collection").innerHTML = seq.length
-        ? `<div class="cards">${seq.map(card).join("")}</div>`
+      $(".collection").innerHTML = seq.length || added.length
+        ? `<div class="cards">${added.map(atlas.card).join("")}${seq.map(card).join("")}</div>`
         : blank(
             bookTab === "hearts"
               ? "おきにいりの えに ハートを つけてね！"
@@ -498,7 +537,7 @@
     if (!script) {
       script = document.createElement("script");
       script.dataset.narration = "";
-      script.src = "scripts/narration.js?v=12";
+      script.src = "scripts/narration.js?v=13";
       script.onerror = () => script.remove();
       document.head.append(script);
     }
@@ -541,6 +580,7 @@
   }
   function dismiss(navigating = false) {
     stopMedia();
+    if (!navigating && location.hash.startsWith("#heritage-")) history.replaceState(null, "", "#catalogue");
     if (!navigating && /^#study-\d+$/.test(location.hash)) {
       history.replaceState(null, "", "#home");
       voyage.navigation("home");
@@ -615,6 +655,7 @@
  ${back ? button("back", "クイズに もどる", "ArrowLeft", "sunny") : button("challenge", already ? "もう一ど クイズ" : "クイズに ちょうせん！", "CircleQuestionMark", "sunny", s.id)}
  ${!back && page !== "mission" ? `<a class="trail-extra" href="#mission-${s.id}">${icon("Flag",18)}ここで ミッションに ちょうせん${icon("ChevronRight",16)}</a>` : ""}
  <p class="voice-credit">よみあげ　VOICEVOX Nemo（女声6）</p>
+ ${atlas.registration(library.byLesson.get(s.id))}
  </div>
  </div>`,
       back,
@@ -829,7 +870,7 @@
        `<button class="course ${key}" data-go="round" data-key="${key}"><span>${icon(i, 32)}</span><div><h2>${name}</h2><p>${sub}</p></div>${icon("ChevronRight")}</button>`,
    )
    .join("")}</div>
- <div class="quiz-side">${mascot}<h2>スタンプ ${record.stamps.length} / ${places.length}</h2><p>まちがえても だいじょうぶ。<br>ずかんを よんで、もう一ど！</p>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
+ <div class="quiz-side">${mascot}<h2>3D探検のスタンプ ${record.stamps.length} / ${places.length}</h2><p>世界遺産図鑑では、全${library.entries.length.toLocaleString("ja-JP")}件のクイズに挑戦できるよ。</p><a class="btn soft" href="#catalogue">図鑑を開く</a>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
   }
   function shuffle(arr) {
     const copy = arr.slice();
@@ -979,13 +1020,14 @@
  <p>ポチの案内は端末内で教材を検索します。対応ブラウザでは選択時だけ内蔵AIで候補を並べ替えます。配布用のコースURLやQRコードに、メモや写真は含みません。</p>
  <p>${out("panoramas/LICENSE.txt","360°写真の出典")} ・ ${out("scripts/vendor/three-LICENSE.txt","Three.js")} ・ ${out("scripts/qrcode-LICENSE.txt","QR Code Generator")}</p>
  <h3>掲載内容</h3>
- <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキア、ティカル国立公園は複合遺産です。文化遺産93件、自然遺産32件、複合遺産5件を分けて探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。ビクトリアの滝はザンビアとジンバブエで共有する遺産で、地図とミッションではザンビアから訪れます。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
+ <p>ユネスコ世界遺産センターの2026年12月の一覧にある1,273件を収録。文化遺産991件、自然遺産240件、複合遺産42件です。国をまたぐ遺産は1件として数え、地球儀は代表地点を示します。エルサレムはユネスコの区分に合わせて別に表示しています。日本語名には独自の訳や略称を含みます。</p>
+ <p>UNESCO, World Heritage List (CC BY-SA 4.0) を日本語に翻訳・編集。${out("heritage-sources.html","登録情報の出典と利用条件")} ・ ${out("https://whc.unesco.org/en/list/","ユネスコの一覧")}</p>
  <h3>実写写真と広さの比較</h3>
- <p>世界遺産にゆかりのある実写写真を246点収録しています。${out("photos.html", "撮影者・出典と利用条件")}をご覧ください。「もっと くわしく」の比較では、ユネスコが公表した登録面積を使います。登録面積が確認できた123件を比較できます。タージ・マハルは庭園の概数を紹介し、水原華城やシギリヤなどとともに比較から外しました。</p>
+ <p>${out("photos.html","3D探検の写真246点")} ・ ${out("world-photos.html","追加した画像1,143点の出典と利用条件")}。衛星写真や歴史資料を含みます。登録範囲の面積を確認できた1,172件で広さを比べられます。</p>
  <p>画像生成やプログラムによるイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
- <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。全${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
+ <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。3D探検の${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録、ミッションの星はこのブラウザに保存します。端末間の同期はありません。</p>
  <h3>6つのランキング</h3>
  <p>図鑑の中で数値が分かるものを比べます。広さは登録面積、登録年は最初に世界遺産に登録された年です。高さ・標高・長さ・横幅は、各遺産の見どころから項目ごとに一例を選びました。写真と測定対象が異なることがあります。高さは下から上、標高は海面からの高さです。概数も含めて表示値で順位を決め、範囲や下限だけの値は除いています。</p>
@@ -1014,6 +1056,7 @@
   }
   function setSearch(open) {
     const field = $(".searchbox");
+    currentPage=0;
     field.hidden = !open;
     if (open) $("input", field).focus();
     else {
@@ -1068,7 +1111,16 @@
       case "map":
         go("map");
         break;
+      case "wh-prev": turnPage(currentPage-1); break;
+      case "wh-next": turnPage(currentPage+1); break;
+      case "heritage": atlas.open(id); break;
+      case "wh-heart":
+        atlas.toggle(id);
+        if (!panel.open && page==="book") notebook();
+        if (!panel.open && page==="home" && category==="heart") list();
+        break;
       case "filter":
+        currentPage=0;
         category = key;
         filters();
         list();
@@ -1081,10 +1133,9 @@
         setSearch(false);
         break;
       case "all":
-        category = "all";
-        query = "";
+        resetCatalogue();
         if (page === "home") {
-          setSearch(false);
+          home();
           $(".book-title").scrollIntoView({block:"center"});
         } else go("catalogue");
         break;
@@ -1092,11 +1143,11 @@
         showPlace(id);
         break;
       case "random": {
-        const visible = $$(".cards .card-link", root).map((el) => byId(el.dataset.id));
-        const pool = visible.length ? visible : places;
-        const unseen = pool.filter((s) => !has("seen", s.id));
+        const options=panel.open ? shelf : filtered;
+        if (!options.length) { notify("条件を変えて、もう一度さがそう");break; }
+        const unseen=options.filter(s=>!atlas.has("seen",s));
         sound.play("travel");
-        showPlace(shuffle(unseen.length ? unseen : pool)[0].id);
+        atlas.open(shuffle(unseen.length ? unseen : options)[0].uid);
         break;
       }
       case "study":

@@ -25,7 +25,7 @@
     [859,1611],[778,1977],[1762,1649],[925,1576],[676,1420],[898,1681],[451,2416],[759,1502],[746,1263],[1251,1870],
   ];
   // Shared illustrations, globe imagery and assets linked in the page head.
-  const commonKB = 8410;
+  const commonKB = 8977;
   const mb = kb => (kb/1000).toFixed(1)+" MB";
   function shell() {
     const linked = [...document.head.querySelectorAll("script[src],link[href]")].map(e=>e.src||e.href).filter(s=>s.startsWith(base));
@@ -35,7 +35,7 @@
       "images/voyage-venice.webp","images/voyage-giza.webp","images/voyage-andes.webp","images/voyage-portrait.webp",
       "images/plate-giza.webp","images/exhibit-himeji.webp","images/solstice.webp",
       "images/planet-day.webp","images/planet-night.webp",
-      ...lazy.map(name=>"scripts/"+name+".js?v=12")
+      ...lazy.map(name=>"scripts/"+name+".js?v=13")
     ].map(full))];
   }
   function pack(s) {
@@ -102,7 +102,7 @@
     const $ = selector=>root.querySelector(selector);
     root.innerHTML = `<section class="wrap ot-wrap">
       <div class="ot-head"><h1>おでかけ教材</h1><a href="#adventure">3Dたんけんへ</a></div>
-      <p>出かける前に、好きな場所の教材をこのブラウザに保存しよう。</p>
+      <p>3D探検の教材を選んで、このブラウザに保存しよう。</p>
       <div class="ot-layout">
         <section class="ot-pick"><h2>持っていく場所を選ぼう</h2>
           <label>行き先<select aria-label="保存する世界遺産">

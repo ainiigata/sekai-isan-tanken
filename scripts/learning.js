@@ -253,7 +253,7 @@
       if (!window.qrcode) {
         loadingQR ??= new Promise((resolve,reject) => {
           const js = document.createElement("script");
-          js.src = "scripts/qrcode.js?v=12";
+          js.src = "scripts/qrcode.js?v=13";
           js.onload = resolve;
           js.onerror = reject;
           document.head.append(js);
@@ -485,7 +485,7 @@
     const box = shell(root,api,"passport","たんけん パスポート",`
       <div class="lr-panel lr-stack lr-paper">
         <div class="lr-friends">${dog}<div><h2>旅の記録を のこそう！</h2>
-        <p>読んだ 場所 ${api.record.seen.length}　スタンプ ${stamps.length}　星 ${Object.values(api.record.trails).reduce((sum,n)=>sum+n,0)}</p></div></div>
+        <p>読んだ 場所 ${api.record.seen.length+api.record.atlas.seen.length}　スタンプ ${stamps.length+api.record.atlas.stamps.length}　星 ${Object.values(api.record.trails).reduce((sum,n)=>sum+n,0)}</p></div></div>
         <form class="lr-row">${select(valid(last) ? last : api.record.seen.at(-1) || 8,"記録する場所")}
           <button class="lr-btn lr-blue" type="submit">${api.icon("Pencil",18)} 発見を かく</button>
         </form>
@@ -494,7 +494,7 @@
       <div class="lr-row">${postcard(api)}${resume(api)}</div>
       <h2>わたしの 発見帳</h2>
       <div class="lr-tiles" data-album></div>
-      <h2>旅の スタンプ　${stamps.length} / ${api.sites.length}</h2>
+      <h2>3D探検のスタンプ　${stamps.length} / ${api.sites.length}</h2>
       <div class="lr-row">${stamps.slice().reverse().map(id=>link("#passport-"+id,
         `${api.icon("Stamp",20)} ${esc(byId(id).name)}`,"lr-stamp")).join("") ||
         link("#quiz","クイズで スタンプを 集めよう →")}</div>`);
@@ -629,6 +629,7 @@
     check(input?.format === format && object(input.record));
     const record = {};
     for (const key of series) record[key] = list(input.record[key]);
+    record.atlas = window.Heritage.cleanRecord(input.record.atlas);
     record.wins = input.record.wins;
     check(Number.isSafeInteger(record.wins) && record.wins >= 0);
     record.trails = keyed(input.record.trails, stars => {
@@ -658,6 +659,10 @@
     const local = snapshot(api);
     const merged = {};
     for (const key of series) merged[key] = [...new Set([...local.record[key],...imported.record[key]])];
+    merged.atlas = {};
+    for (const key of ["hearts","stamps","seen"]) {
+      merged.atlas[key] = [...new Set([...local.record.atlas[key],...imported.record.atlas[key]])];
+    }
     merged.wins = Math.max(local.record.wins,imported.record.wins);
     merged.trails = {...local.record.trails};
     for (const [id,n] of Object.entries(imported.record.trails))
@@ -698,7 +703,10 @@
         <h2>じぶんの マークを えらぼう</h2><p>いぬは、いままでの 記録を ひきついでいるよ。マークを かえると 画面を 読み直すよ。</p>
         <div class="lr-profiles">${[0,1,2,3].map(i => {
           let n = 0;
-          try {n = JSON.parse(localStorage.getItem("tanken.japan.v1"+(i?"."+i:"")))?.stamps?.length || 0;} catch {}
+          try {
+            const saved = JSON.parse(localStorage.getItem("tanken.japan.v1"+(i?"."+i:"")));
+            n = (saved?.stamps?.length || 0) + window.Heritage.cleanRecord(saved?.atlas).stamps.length;
+          } catch {}
           const selected = i === +api.name;
           return `<button class="lr-btn" type="button" data-profile="${i}" aria-pressed="${selected}">
             <b>${badge(i)}</b><small>スタンプ ${Number(n) || 0}こ</small>${selected?"✓ いまのマーク":""}</button>`;
@@ -772,7 +780,7 @@
         staged = cleanPack(JSON.parse(await selected.text()));
         status.innerHTML = `<div class="lr-stack lr-hint">
           <h3>${badge(api.name)}に追加しますか？</h3>
-          <p>スタンプ ${staged.record.stamps.length}こ、メモ ${noteIds(staged.notes).length}件、写真 ${Object.keys(staged.pictures).length}枚のファイルです。</p>
+          <p>スタンプ ${staged.record.stamps.length+staged.record.atlas.stamps.length}こ、メモ ${noteIds(staged.notes).length}件、写真 ${Object.keys(staged.pictures).length}枚のファイルです。</p>
           <p>同じ場所のメモや写真はこの端末を優先し、星やクリア回数は多い方を残します。別の人の記録なら、空のマークへ切り替えてください。</p>
           <div class="lr-row">${btn("confirm","記録を 追加する","lr-blue")}${btn("cancel","やめる")}</div></div>`;
       } catch {status.textContent = "この形式のファイルは読み込めません。書き出したJSONファイルを選んでください。";}

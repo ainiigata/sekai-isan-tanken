@@ -79,7 +79,10 @@ function checkImage(file, poster = false) {
     width = (size & 0x3fff) + 1;
     height = ((size >>> 14) & 0x3fff) + 1;
   }
-  assert.ok(width >= 300 && height >= 180 && b.length > 2000, "Image too small");
+  // The world register includes tall towers and very wide panoramas.
+  const largeEnough = file.startsWith("photos/world/") ?
+    Math.min(width,height)>=100 && Math.max(width,height)>=300 : width>=300 && height>=180;
+  assert.ok(largeEnough && b.length > 2000, "Image too small: "+file);
   if (poster) assert.equal(width * 9, height * 16, "Expected 16:9 poster");
 }
 
@@ -206,26 +209,30 @@ check("HTML", () => {
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
   for (const script of ["scripts/places.js", "scripts/films.js", "scripts/world.js",
     "scripts/study-data.js", "scripts/study.js", "scripts/measures.js", "scripts/trails.js",
+    "scripts/heritage-data.js","scripts/heritage.js",
     "scripts/questions.js", "scripts/adventure.js", "scripts/offline.js", "scripts/learning.js", "scripts/voyage.js"]) {
     assert.ok(scripts.includes(script) && scripts.indexOf(script) < scripts.indexOf("scripts/app.js"),
       script + " must load before app.js");
   }
   assert.match(app, /window\.FILMS/);
 });
-check("Edition 12 assets", () => {
+check("Edition 13 assets", () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
-  const versioned = ["styles/main.css", "styles/world.css", "styles/study.css",
-    "styles/trails.css", "scripts/places.js", "scripts/films.js", "scripts/sound.js",
-    "scripts/world.js", "scripts/study-data.js", "scripts/measures.js"];
+  const versioned = ["styles/main.css", "styles/study.css", "styles/trails.css",
+    "scripts/films.js", "scripts/sound.js", "scripts/measures.js"];
   for (const file of versioned) {
     assert.ok(refs.includes(file + "?v=10.1"), "Missing or stale " + file);
   }
-  const updated = ["scripts/app.js", "scripts/map.js", "scripts/study.js", "scripts/trails.js",
+  const updated = ["scripts/map.js", "scripts/study.js",
     "fonts/Mincho.woff2", "styles/folio.css", "styles/reader.css", "styles/exhibit.css", "scripts/voyage.js",
-    "scripts/adventure.js", "scripts/learning.js", "scripts/questions.js", "scripts/offline.js",
-    "styles/adventure.css", "styles/planet.css", "styles/learning.css", "styles/panorama.css", "styles/offline.css"];
+    "scripts/questions.js", "styles/adventure.css", "styles/learning.css", "styles/panorama.css", "styles/offline.css"];
   for (const file of updated) {
     assert.ok(refs.includes(file + "?v=12"), "Missing or stale " + file);
+  }
+  for (const file of ["scripts/places.js","scripts/study-data.js","scripts/heritage-data.js","scripts/heritage.js",
+    "scripts/app.js","scripts/trails.js","scripts/adventure.js","scripts/learning.js","scripts/offline.js",
+    "scripts/world.js","styles/world.css","styles/planet.css","styles/heritage.css"]) {
+    assert.ok(refs.includes(file + "?v=13"),"Missing or stale "+file);
   }
   assert.ok(text("styles/folio.css").includes("../fonts/Mincho.woff2?v=12"));
   assert.equal(read("fonts/Mincho.woff2").toString("ascii",0,4), "wOF2");
@@ -281,11 +288,10 @@ check("Film registry", () => {
   const order = films.map((f) => f.id);
   assert.deepEqual(ascending(order), ids);
   assert.deepEqual(order.slice(0, 30), ids.slice(100), "The newest 30 sites must appear first");
-  assert.match(app, /const\s+newSite\s*=\s*\(s\)\s*=>\s*s\.id\s*>=\s*101\s*&&\s*s\.id\s*<=\s*130/);
   assert.deepEqual(ascending(order.slice(0, worldIds.length)), worldIds, "International sites must come first");
   assert.deepEqual(order.slice(worldIds.length), japanOrder, "Japan display order changed");
   assert.match(app, /const\s+places\s*=\s*films\.map\(\s*\(\s*\{\s*id\s*\}\s*\)\s*=>\s*byId\(id\)\s*,?\s*\)/,
-    "The catalogue must follow the film registry");
+    "The 3D lessons must follow the film registry");
   assert.equal(new Set(films.map((f) => f.file)).size, ids.length);
   assert.deepEqual([...scenes.keys()].sort(), films.map((f) => f.file).sort());
 });
@@ -439,7 +445,7 @@ check("study registry", () => {
   assert.equal(Object.values(studies).filter((s) => s.area).length, 123);
   assert.deepEqual(Object.values(studies).filter((s) => !s.area).map((s) => s.id), noArea);
   assert.equal(photos.length, 246);
-  assert.equal(photos.length, fs.readdirSync(path.join(__dirname, "photos")).length);
+  assert.equal(photos.length, fs.readdirSync(path.join(__dirname, "photos"),{withFileTypes:true}).filter(f=>f.isFile()).length);
   assert.equal(photos.length, (credits.match(/<article id=/g) || []).length);
 });
 for (const site of sites) check("study " + site.id, () => {
@@ -477,6 +483,50 @@ for (const site of sites) check("study " + site.id, () => {
 if (!failures.length) console.log("OK:", ids.length, "study pages,", photos.length, "credited photos, 392 stats, 123 area records and sources.");
 
 
+require("./scripts/heritage-data.js");
+require("./scripts/heritage.js");
+const {entries,byUid,byLesson,countries,regions,search,cleanRecord} = window.Heritage;
+const worldCredits = text("world-photos.html");
+check("World Heritage List, December 2026", () => {
+  assert.equal(entries.length,1273);
+  assert.equal(byUid.size,entries.length);
+  assert.deepEqual(ascending(byLesson.keys()),ids);
+  assert.equal(new Set(entries.map(s=>s.name)).size,entries.length);
+  assert.equal(new Set(entries.filter(s=>!s.id).map(s=>s.note)).size,1143);
+  assert.equal(new Set(entries.flatMap(s=>s.codes).filter(c=>c!=="XX")).size,173);
+  assert.equal(entries.filter(s=>s.codes.length>1).length,51);
+  assert.equal(entries.filter(s=>s.codes.includes("JP")).length,27);
+  assert.equal(entries.filter(s=>s.year===2026).length,25);
+  assert.equal(entries.filter(s=>s.area).length,1172);
+  assert.deepEqual(["culture","nature","mixed"].map(t=>entries.filter(s=>s.type===t).length),[991,240,42]);
+  assert.equal(fs.readdirSync(path.join(__dirname,"photos/world")).length,1143);
+  assert.equal((worldCredits.match(/<article id=/g)||[]).length,1143);
+  for (const [uid,term] of [[600,"ぱり"],[320,"サグラダ・ファミリア"],[1418,"ふじさん"],[1,"Galapagos"],[1321,"フランス"],[2,"Ｑｕｉｔｏ"]])
+    assert.ok(search(byUid.get(uid),term),term);
+  assert.deepEqual(cleanRecord({stamps:[1,28,28,99999,"hello"]}),{hearts:[],seen:[],stamps:[28]});
+});
+for (const s of entries) check("UNESCO "+s.uid,()=>{
+  assert.ok(Number.isInteger(s.uid) && s.uid>0 && nonempty(s.name) && nonempty(s.en));
+  assert.ok(Number.isInteger(s.year) && s.year>=1978 && s.year<=2026);
+  assert.ok(s.codes.length && s.codes.every(c=>countries[c] && regions[c]));
+  assert.ok(s.criteria.length && s.criteria.every(n=>Number.isInteger(n) && n>=1 && n<=10));
+  assert.ok(s.pin.length===2 && s.pin.every(Number.isFinite) && Math.abs(s.pin[0])<=180 && Math.abs(s.pin[1])<=90);
+  if (s.area!==undefined) assert.ok(Number.isFinite(s.area) && s.area>0);
+  if (s.id) {
+    const lesson = sites.find(item=>item.id===s.id);
+    assert.equal(s.year,lesson.year);
+    assert.equal(s.type,lesson.mixed?"mixed":lesson.nature?"nature":"culture");
+    assert.equal(s.country,lesson.country||"JP");
+    if (lesson.country) assert.ok(lesson.source.includes("/list/"+s.uid+"/"));
+    assert.equal(s.image,studies[s.id].photos[0].file);
+  } else {
+    assert.ok(nonempty(s.note) && s.note.endsWith("。"));
+    assert.equal(s.image,"photos/world/"+s.uid+".webp");
+    assert.ok(worldCredits.includes(`<article id="p${s.uid}"><img src="${s.image}"`));
+    if (!contentOnly) checkImage(s.image);
+  }
+});
+if (!failures.length) console.log("OK: 1,273 UNESCO properties, 1,143 new descriptions and photo credits, 1,172 reported areas.");
 if (failures.length) {
   console.error("Failed checks (" + failures.length + ")\n" + failures.join("\n"));
   process.exitCode = 1;

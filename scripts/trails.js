@@ -6,14 +6,18 @@ window.makeTrails = function ({
 }) {
 
   const details = s => window.STUDY[s.id];
-  const area = s => details(s).area?.ha;
+  const register = window.Heritage;
+  const rankedSites = [...places,...register.entries.filter(s=>!s.id)];
+  const area = s => s.uid ? s.area : details(s).area?.ha;
+  const rankName = s => s.uid ? escaped(s.name) : title(s);
+  const destination = s => s.uid ? `data-go="heritage" data-id="${s.uid}"` : `data-go="site" data-id="${s.id}"`;
   const code = s => s.country || "JP";
-  const country = s => s.country ? escaped(s.pref) : "日本";
-  const flag = s => `<span aria-hidden="true" class="tr-flag">${String.fromCodePoint(
+  const country = s => s.uid ? escaped(register.countries[s.country])+(s.codes.length>1 ? " ほか" : "") : s.country ? escaped(s.pref) : "日本";
+  const flag = s => s.country==="XX" ? "" : `<span aria-hidden="true" class="tr-flag">${String.fromCodePoint(
     ...[...code(s)].map(c => 127397 + c.charCodeAt(0)),
   )}</span>`;
   const amount = n => n.toLocaleString("ja-JP", { maximumFractionDigits: 8 });
-  const pic = (s, eager = false) => `<img ${eager ? "" : 'loading="lazy"'} decoding="async" src="${s.image}" alt="">`;
+  const pic = (s, eager = false) => s.image ? `<img ${eager ? "" : 'loading="lazy"'} decoding="async" src="${s.image}" alt="">` : register.map(s);
   const back = (to, label) => `<a class="tr-back" href="#${to}">${icon("ArrowLeft",18)}${label}</a>`;
   const home = back("catalogue", "図鑑へ");
   const stage = s => record.trails[s.id] || 0;
@@ -58,14 +62,14 @@ window.makeTrails = function ({
   const scopes = [["all","せかい中"],["japan","日本"],["world","がいこく"]];
   const typeIndex = s => groups.findIndex(([key]) => key === kind(s));
   const inScope = (s,i) => !i || (i===1 ? !s.country : !!s.country);
-  const baseRanks = metrics.map(({key}) => places.flatMap(s => {
+  const baseRanks = metrics.map(({key}) => (key==="area" || key==="year" ? rankedSites : places).flatMap(s => {
     const [index, metres] = window.MEASURES?.[key]?.[s.id] || [];
     const value = key==="area" ? area(s) : key==="year" ? s.year : metres;
     if (!Number.isFinite(value) || value<=0) return [];
-    const [label, original] = details(s).stats[index] || [];
+    const [label, original] = details(s)?.stats[index] || [];
     return [{ s, value, label, original, group:typeIndex(s) }];
   }));
-  const missingAreas = places.filter(s => !area(s));
+  const missingAreas = rankedSites.filter(s => !area(s));
 
   // Tiny landscape diagrams also show which direction is being measured.
   function metricPicture(key) {
@@ -104,17 +108,18 @@ window.makeTrails = function ({
     const approx = original.includes("約") ? "約 " : "";
     return book.read(original) + (units ? `<small>${approx||"＝ "}${units}</small>` : "");
   }
-  function rankList(list,key) {
+  function rankList(list,key,start=0,end=list.length) {
     let rank = 0;
-    return list.map((entry,i)=>{
+    return list.slice(0,end).map((entry,i)=>{
       const {s,value,label,group}=entry;
       if (!i || list[i-1].value!==value) rank=i+1;
+      if (i<start) return "";
       const badge=groups[group];
       return `<li class="tr-ranked ${i<3?"tr-best":""}" data-value="${value}">
-        <button data-go="site" data-id="${s.id}">
+        <button ${destination(s)}>
           <span class="tr-rank" data-rank="${rank}">${rank<=3 ? icon("Crown",17,"currentColor") : ""}${rank}<small>位</small></span>
           ${pic(s,i<3)}
-          <span class="tr-name"><small>${flag(s)}${country(s)}<span class="tr-tag ${badge[0]}">${icon(badge[2],13)}${badge[1].split("(")[0]}</span></small>${title(s)}
+          <span class="tr-name"><small>${flag(s)}${country(s)}<span class="tr-tag ${badge[0]}">${icon(badge[2],13)}${badge[1].split("(")[0]}</span></small>${rankName(s)}
           ${label ? `<span class="tr-measured">${book.read(label)}</span>` : ""}</span>
           <span class="tr-amount">${displayValue(entry,key)}</span>
           ${icon("ChevronRight",19)}
@@ -127,7 +132,7 @@ window.makeTrails = function ({
     if (key==="area") return `<details class="tr-note">
       <summary>広さを くらべなかった ${missingAreas.length}けんは？</summary>
       <p>たてものや にわだけの 広さを まぜないように、世界遺産に なった はんいの 広さが わかる ところを えらんだよ。</p>
-      <div>${missingAreas.map(s => `<button data-go="site" data-id="${s.id}">${title(s)} ${icon("ChevronRight",14)}</button>`).join("")}</div>
+      <div>${missingAreas.map(s => `<button ${destination(s)}>${rankName(s)} ${icon("ChevronRight",14)}</button>`).join("")}</div>
     </details>`;
     return `<details class="tr-note"><summary>どうやって くらべたの？</summary>
       <p>ずかんの「もっと くわしく」から、すうじを 一つずつ えらんだよ。しゃしんに うつって いない ものも あるよ。</p>
@@ -149,7 +154,10 @@ window.makeTrails = function ({
     const pool=baseRanks[metric].filter(e=>inScope(e.s,scope));
     const direction=(key==="year" ? 1 : -1)*(order ? -1 : 1);
     const list=pool.filter(e=>!group || group===e.group)
-      .sort((a,b)=>direction*(a.value-b.value)||a.s.id-b.s.id);
+      .sort((a,b)=>direction*(a.value-b.value)||(a.s.uid||a.s.id)-(b.s.uid||b.s.id));
+    const batch=48;
+    let shown=batch;
+    const moreLabel=()=>`次の${Math.min(batch,list.length-shown)}件を見る（残り${list.length-shown}件）`;
     const empty=`<div class="tr-empty"><b>この くみあわせは まだ ないよ。</b>
       <button data-tr="all-ranks">${icon("RotateCw",19)}この ランキングを ぜんぶ 見る</button></div>`;
     root.innerHTML=`<section class="wrap inner tr-page tr-gold tr-compare">
@@ -172,11 +180,21 @@ window.makeTrails = function ({
       </div>
       <h2 class="tr-results" aria-live="polite">${book.read(name)}<span>${list.length}けん</span>
         <small>${key==="area" ? "とうろくされた はんい" : key==="year" ? "同じ 年なら 同じ じゅんい" : "ばしょごとに 一つずつ えらんだよ"}</small></h2>
-      <ol class="tr-ranking">${rankList(list,key)}</ol>
+      <ol class="tr-ranking">${rankList(list,key,0,shown)}</ol>
+      ${list.length>shown ? `<button class="wh-rank-more btn soft">${moreLabel()}</button>` : ""}
       ${list.length ? "" : empty}
       ${criteriaNote(key)}
       ${links(true)}
     </section>`;
+    const more=root.querySelector(".wh-rank-more");
+    if (more) more.onclick=()=>{
+      const rows=root.querySelector(".tr-ranking");
+      rows.insertAdjacentHTML("beforeend",rankList(list,key,shown,shown+batch));
+      rows.children[shown].querySelector("button").focus({preventScroll:true});
+      shown+=batch;
+      if (shown>=list.length) more.remove();
+      else more.textContent=moreLabel();
+    };
   }
   function changeRanking(action,index) {
     if (action==="all-ranks") {

@@ -21,6 +21,16 @@
   color:#3c6471;
 }
 .map-tabs a[aria-current] {background:#07855e;color:white;box-shadow:0 3px 0 #006a52}
+.world-switcher,.world-all,.world-all a {display:flex;align-items:center;justify-content:center;gap:7px}
+.world-switcher {flex-wrap:wrap;gap:10px 28px;margin:0 auto 18px}
+.world-atlas .world-switcher .map-tabs {margin:0}
+.world-all {font:600 clamp(13px,1.6vw,16px)/1.4 var(--sans);color:var(--ink)}
+.world-all a {min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--paper)}
+.world-all a:hover,.world-all a:focus-visible {background:var(--navy);color:white}
+@media(max-width:420px){
+  .world-all,.world-all a {gap:4px}
+  .world-all a {padding:0 6px}
+}
 .travel-cover {
   background:linear-gradient(90deg,#eafafffa,#eafaff85 48%,transparent 64%),url(../images/world.webp) right 26% / auto 148% no-repeat,#d6f3fe;
   border-radius:21px;
