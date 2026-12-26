@@ -44,6 +44,27 @@ window.Heritage = (() => {
       ...s.codes.map(c=>aliases[c]),legacy?.name,legacy?.kana,legacy?.pref,legacy?.where,
       legacy?.official,legacy?.lead,legacy?.story].filter(Boolean).join("|")));
   }
+  // Count the same UNESCO records as the catalogue's country filter. The
+  // marker XX (Jerusalem) has no country assignment in the register.
+  const totals = new Map();
+  for (const s of entries) {
+    for (const code of new Set(s.codes)) {
+      if (code==="XX") continue;
+      if (!totals.has(code)) totals.set(code,{code,all:0,culture:0,nature:0,mixed:0});
+      const row=totals.get(code);
+      row.all++;
+      row[s.type]++;
+    }
+  }
+  function countryRanks(type="all", reverse=false) {
+    const rows=[...totals.values()].filter(row=>row[type]>0)
+      .sort((a,b)=>(reverse ? 1 : -1)*(a[type]-b[type]) || countries[a.code].localeCompare(countries[b.code],"ja"));
+    let rank=0;
+    return rows.map((row,i)=>{
+      if (!i || rows[i-1][type]!==row[type]) rank=i+1;
+      return {...row,rank,value:row[type]};
+    });
+  }
   let previous,terms;
   function search(s,query) {
     if (!query) return true;
@@ -191,5 +212,5 @@ window.Heritage = (() => {
     }
     return {has,mark,card,open,toggle,favorite,registration};
   }
-  return {entries,byUid,byLesson,countries,regions,search,reading,studyData,cleanRecord,install,map,guide};
+  return {entries,byUid,byLesson,countries,regions,countryRanks,search,reading,studyData,cleanRecord,install,map,guide};
 })();

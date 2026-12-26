@@ -1,5 +1,5 @@
 "use strict";
-/* 同じ図鑑の写真・クイズ・資料を使う。国境をまたぐ遺産は地図と同じ代表国で数える。 */
+/* ミッションは地図の代表国で、国別登録数は図鑑のすべての登録国で集計する。 */
 window.makeTrails = function ({
   root, places, kind, icon, showPlace, byId, title, book, escaped, shuffle,
   save, record, earn, fx, sound, canSave,
@@ -31,7 +31,7 @@ window.makeTrails = function ({
   function links(single = false) {
     return `<div class="tr-links ${single ? "tr-single" : ""}">
       ${single ? "" : `<a href="#ranking"><span>${icon("Trophy",30,"#ffe271")}</span>
-        <div>ランキング<small>広さ・高さなど 6つで くらべよう！</small></div>${icon("ChevronRight",20)}</a>`}
+        <div>ランキング<small>国別の 数や 広さなど 7つで くらべよう！</small></div>${icon("ChevronRight",20)}</a>`}
       <a href="#missions"><span>${icon("Compass",30,"#91f5d5")}</span>
         <div>国べつミッション<small>星を あつめよう！　${total()} / ${places.length*3}</small></div>${icon("ChevronRight",20)}</a>
     </div>`;
@@ -54,6 +54,8 @@ window.makeTrails = function ({
       hint:"はしから はしまでの はばを くらべよう。まるい ものは、まん中を とおる はばだよ。" },
     { key:"year", name:"登録年(とうろくねん)", order:["早い じゅん","おそい じゅん"],
       hint:"世界遺産(せかいいさん)の なかまに 入った 年だよ。たてものが できた 年とは ちがうよ。" },
+    { key:"country", name:"国別登録数(くにべつとうろくすう)", order:["多い じゅん","少ない じゅん"],
+      hint:"国の 名前を おすと 図鑑(ずかん)が 開くよ。いっしょに 守る 遺産(いさん)は、それぞれの 国で 1件と 数えるよ。" },
   ];
   const groups = [
     ["all", "ぜんぶ","Grid2x2"], ["culture","文化遺産(ぶんかいさん)","Landmark"],
@@ -62,7 +64,7 @@ window.makeTrails = function ({
   const scopes = [["all","せかい中"],["japan","日本"],["world","がいこく"]];
   const typeIndex = s => groups.findIndex(([key]) => key === kind(s));
   const inScope = (s,i) => !i || (i===1 ? !s.country : !!s.country);
-  const baseRanks = metrics.map(({key}) => (key==="area" || key==="year" ? rankedSites : places).flatMap(s => {
+  const baseRanks = metrics.map(({key}) => key==="country" ? null : (key==="area" || key==="year" ? rankedSites : places).flatMap(s => {
     const [index, metres] = window.MEASURES?.[key]?.[s.id] || [];
     const value = key==="area" ? area(s) : key==="year" ? s.year : metres;
     if (!Number.isFinite(value) || value<=0) return [];
@@ -77,6 +79,10 @@ window.makeTrails = function ({
     const sea = '<path fill="#60ccec" d="M1 41q6-4 12 0t12 0t12 0t12 0t13 0v7H1Z"/>';
     const sun = '<circle cx="12" cy="10" r="7" fill="#ffbc31"/>';
     const art = {
+      country: `<circle cx="23" cy="23" r="21" fill="#42a4d3"/>
+        <path fill="#82cb76" d="M5 12 16 4l11-2-4 7-9 1 3 5-3 5 9 4-4 8-5 3-2-10-8-5Zm26-8 9 7-7 7-6-3-5 3-4-5 8-3Z"/>
+        <path fill="#213e55" stroke="#fff6de" stroke-width="2" d="M26 46V29h11V18h12v16h11v12Z"/>
+        <path fill="#ffba2c" d="m43 0 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/>`,
       area: `<path fill="#c48a49" d="M2 27 29 13 62 24V31L35 47 2 35Z"/>
         <path fill="#8bcd63" d="M2 27 29 10 62 22 35 39Z"/>
         <path d="m13 31 26-17m-15 21 27-17M12 21l32 12M20 16l33 12" stroke="#fff9cb" stroke-width="2"/>
@@ -139,42 +145,102 @@ window.makeTrails = function ({
       <p>ぜんぶ メートルに そろえて ならべたよ。「やく」は だいたいの 大きさだよ。「5〜10 m」や「10 mより 長い」など、すうじが 一つに きまらない ものは 入れて いないよ。</p>
     </details>`;
   }
+  const types = groups.slice(1).map(([type,label])=>[type,label.slice(0,2)]);
+  function countryResults(list, group, order, orders) {
+    const [type,label]=groups[group];
+    const peak=Math.max(...list.map(row=>row.value));
+    const japan=list.find(row=>row.code==="JP");
+    const options=[...list].sort((a,b)=>register.countries[a.code].localeCompare(register.countries[b.code],"ja"))
+      .map(({code,rank})=>`<option value="${code}">${escaped(register.countries[code])}　${rank}位</option>`).join("");
+    const category=group ? label.split("(")[0] : "世界遺産";
+    const segments=group ? types.filter(([t])=>t===type) : types;
+    return `<div class="tr-country-tools">
+      <select aria-label="国をえらんで順位を見る"><option value="">国をさがす</option><option value="top">先頭にもどる</option>${options}</select>
+      <button type="button" class="tr-japan" ${japan ? "" : "disabled"}>${flag({country:"JP"})}日本 ${japan ? japan.rank+"位 "+icon("ChevronDown",16) : "0件"}</button>
+      <div role="group" aria-label="ならべかた">${chips("order",orders,order)}</div>
+    </div>
+    <h2 class="tr-results" aria-live="polite">${category}の登録数<span>${list.length}か国</span>
+      <small>2026年12月</small></h2>
+    <details class="tr-count-method">
+      <summary>数え方と 出典</summary>
+      <p>えらんだ 種類の 世界遺産が 1件以上ある 国を ならべたよ。同じ 数なら 同じ 順位だよ。</p>
+      <p>たとえば、日本にある 国立西洋美術館は、ル・コルビュジエが 設計した 建物の 一つ。7か国が いっしょに 登録しているので、7か国の それぞれに 1件ずつ 入るよ。</p>
+      <p>国別に 分けていない エルサレム旧市街と その城壁群は、この ランキングには 入れていないよ。<a href="heritage-sources.html#countries" target="_blank" rel="noopener">図鑑の出典を見る ${icon("ExternalLink",15)}</a></p>
+    </details>
+    <ol class="tr-countries" aria-label="国別登録数ランキング">
+      ${list.map(row=>{
+        const {code,rank,value}=row;
+        const nation=escaped(register.countries[code]);
+        const split=group ? "" : types.map(([t,name])=>`<span class="${t}">${name} <b>${row[t]}</b></span>`).join("");
+        const description=group ? "" : types.map(([t,name])=>name+row[t]+"件").join("、");
+        return `<li data-rank="${rank}" data-value="${value}">
+          <a data-country="${code}" href="#catalogue-${code}${group?"-"+type:""}" aria-label="${rank}位　${nation}　${category}${value}件　${description}　図鑑で見る">
+            <span class="tr-position">${rank<=3 ? icon("Crown",16,"currentColor") : ""}${rank}<small>位</small></span>
+            <span class="tr-nation">${flag({country:code})}<strong>${nation}</strong></span>
+            <span class="tr-chart" aria-hidden="true">${segments.map(([t])=>`<i class="${t}" style="width:${100*row[t]/peak}%"></i>`).join("")}</span>
+            ${split ? `<span class="tr-split">${split}</span>` : ""}
+            <strong class="tr-count">${value}<small>件</small></strong>${icon("ChevronRight",18)}
+          </a>
+        </li>`;
+      }).join("")}
+    </ol>`;
+  }
+  function countryControls() {
+    const select=root.querySelector(".tr-country-tools select");
+    const jump=code=>{
+      if (code==="top") return top();
+      if (!/^[A-Z]{2}$/.test(code)) return;
+      const link=root.querySelector(`.tr-countries [data-country="${code}"]`);
+      if (!link) return;
+      link.focus({preventScroll:true});
+      link.scrollIntoView({block:"center",behavior:"instant"});
+    };
+    select.onchange=()=>{ jump(select.value); select.value=""; };
+    root.querySelector(".tr-japan").onclick=()=>jump("JP");
+    root.querySelector(".tr-countries").onclick=e=>{
+      const target=e.target.closest("[data-country]");
+      if (target) history.replaceState({rankCode:target.dataset.country},"");
+    };
+    const lastCode=history.state?.rankCode;
+    if (lastCode) requestAnimationFrame(()=>jump(lastCode));
+  }
   const rankChoice = { metric:0, group:0, scope:0, order:0 };
   function ranking(route="ranking") {
     const [,key,group,scope,order] = route.split("-");
     rankChoice.metric=Math.max(0, metrics.findIndex(m=>m.key===key));
     rankChoice.group=Math.max(0, groups.findIndex(g=>g[0]===group));
-    rankChoice.scope=Math.max(0, scopes.findIndex(g=>g[0]===scope));
+    rankChoice.scope=key==="country" ? 0 : Math.max(0, scopes.findIndex(g=>g[0]===scope));
     rankChoice.order=Number(order==="reverse");
     drawRanks();
   }
   function drawRanks() {
     const {metric, group, scope, order}=rankChoice;
     const {key, name, hint, order:orders}=metrics[metric];
-    const pool=baseRanks[metric].filter(e=>inScope(e.s,scope));
+    const byCountry=key==="country";
+    const pool=byCountry ? register.countryRanks() : baseRanks[metric].filter(e=>inScope(e.s,scope));
     const direction=(key==="year" ? 1 : -1)*(order ? -1 : 1);
-    const list=pool.filter(e=>!group || group===e.group)
+    const list=byCountry ? register.countryRanks(groups[group][0],order) : pool.filter(e=>!group || group===e.group)
       .sort((a,b)=>direction*(a.value-b.value)||(a.s.uid||a.s.id)-(b.s.uid||b.s.id));
     const batch=48;
     let shown=batch;
     const moreLabel=()=>`次の${Math.min(batch,list.length-shown)}件を見る（残り${list.length-shown}件）`;
     const empty=`<div class="tr-empty"><b>この くみあわせは まだ ないよ。</b>
       <button data-tr="all-ranks">${icon("RotateCw",19)}この ランキングを ぜんぶ 見る</button></div>`;
-    root.innerHTML=`<section class="wrap inner tr-page tr-gold tr-compare">
-      ${home}
-      <div class="tr-heading"><span>${icon("Trophy",32,"#ffe177")}</span><h1>くらべて ランキング</h1></div>
-      <a href="#compare3d" class="btn soft scale-link">${icon("Landmark",19)}3Dで 大きさくらべ</a>
+    root.innerHTML=`<section class="wrap inner tr-page tr-gold tr-compare${byCountry?" tr-by-country":""}">
+      ${byCountry ? back("ranking","ほかの順位") : home}
+      <div class="tr-heading"><span>${icon("Trophy",32,"#ffe177")}</span><h1>${byCountry ? "国別登録数ランキング" : "くらべて ランキング"}</h1></div>
+      ${byCountry ? "" : `<a href="#compare3d" class="btn soft scale-link">${icon("Landmark",19)}3Dで 大きさくらべ</a>`}
       <div class="tr-metrics" role="group" aria-label="何を くらべる？">
         ${metrics.map((m,i)=>`<button class="tr-${m.key}" data-tr="metric" data-n="${i}" aria-pressed="${metric===i}">${metricPicture(m.key)}<span>${book.read(m.name)}</span></button>`).join("")}
       </div>
       <div class="tr-scale">${icon("Lightbulb",22,"#ffe07a")}<span>${book.read(hint)}</span></div>
       <div class="tr-by-kind" role="group" aria-label="世界遺産の しゅるい">
         ${groups.map(([cls,label,symbol],i)=>{
-          const count=pool.filter(e=>!i || e.group===i).length;
-          return `<button class="${cls}" data-tr="group" data-n="${i}" aria-pressed="${i===group}">${icon(symbol,21)}<span>${book.read(label)}</span><small>${count}けん</small></button>`;
+          const count=pool.filter(e=>byCountry ? e[cls]>0 : !i || e.group===i).length;
+          return `<button class="${cls}" data-tr="group" data-n="${i}" aria-pressed="${i===group}">${icon(symbol,21)}<span>${book.read(label)}</span><small>${count}${byCountry?"か国":"けん"}</small></button>`;
         }).join("")}
       </div>
-      <div class="tr-order">
+      ${byCountry ? countryResults(list,group,order,orders) : `<div class="tr-order">
         <div role="group" aria-label="ばしょ">${chips("scope",scopes.map(g=>g[1]),scope)}</div>
         <div role="group" aria-label="ならべかた">${chips("order",orders,order)}</div>
       </div>
@@ -183,9 +249,10 @@ window.makeTrails = function ({
       <ol class="tr-ranking">${rankList(list,key,0,shown)}</ol>
       ${list.length>shown ? `<button class="wh-rank-more btn soft">${moreLabel()}</button>` : ""}
       ${list.length ? "" : empty}
-      ${criteriaNote(key)}
+      ${criteriaNote(key)}`}
       ${links(true)}
     </section>`;
+    if (byCountry) return countryControls();
     const more=root.querySelector(".wh-rank-more");
     if (more) more.onclick=()=>{
       const rows=root.querySelector(".tr-ranking");
@@ -205,7 +272,10 @@ window.makeTrails = function ({
     } else {
       if (rankChoice[action]===index) return;
       rankChoice[action]=index;
-      if (action==="metric") rankChoice.order=0;
+      if (action==="metric") {
+        rankChoice.order=0;
+        if (metrics[index].key==="country") rankChoice.scope=0;
+      }
     }
     const {metric,group,scope,order}=rankChoice;
     let hash="#ranking";
@@ -215,7 +285,14 @@ window.makeTrails = function ({
     if (order) hash+="-reverse";
     try { window.history.replaceState(null,"",hash); } catch { /* Local file preview */ }
     drawRanks();
-    root.querySelector(`[data-tr="${action}"][data-n="${index}"]`)?.focus({preventScroll:true});
+    if (action==="metric") top();
+    if (metrics[metric].key==="country" && action==="order") {
+      const tools=root.querySelector(".tr-country-tools");
+      const delta=root.querySelector(".tr-results").getBoundingClientRect().top-tools.offsetHeight-8;
+      if (delta<0) window.scrollBy({top:delta,behavior:"instant"});
+    }
+    const pressed=root.querySelector(`[data-tr="${action}"][data-n="${index}"]`);
+    if (pressed?.offsetWidth) pressed.focus({preventScroll:true});
   }
 
 

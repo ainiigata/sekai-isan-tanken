@@ -221,26 +221,30 @@ check("HTML", () => {
   }
   assert.match(app, /window\.FILMS/);
 });
-check("Edition 14 assets", () => {
+check("Edition 15 assets", () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
-  const versioned = ["styles/main.css", "styles/study.css", "styles/trails.css",
+  const versioned = ["styles/main.css", "styles/study.css",
     "scripts/films.js", "scripts/sound.js", "scripts/measures.js"];
   for (const file of versioned) {
     assert.ok(refs.includes(file + "?v=10.1"), "Missing or stale " + file);
   }
   const updated = ["scripts/map.js",
-    "fonts/Mincho.woff2", "styles/folio.css", "styles/reader.css", "styles/exhibit.css", "scripts/voyage.js",
+    "fonts/Mincho.woff2", "styles/folio.css", "styles/reader.css", "styles/exhibit.css",
     "scripts/questions.js", "styles/adventure.css", "styles/learning.css", "styles/panorama.css", "styles/offline.css"];
   for (const file of updated) {
     assert.ok(refs.includes(file + "?v=12"), "Missing or stale " + file);
   }
   for (const file of ["scripts/places.js", "scripts/study-data.js", "scripts/heritage-data.js",
-    "scripts/trails.js", "scripts/world.js", "styles/world.css", "styles/planet.css"]) {
+    "scripts/world.js", "styles/world.css", "styles/planet.css"]) {
     assert.ok(refs.includes(file + "?v=13"),"Missing or stale "+file);
   }
-  for (const file of ["scripts/study.js", "scripts/stories.js", "scripts/heritage.js", "scripts/app.js",
-    "scripts/adventure.js", "scripts/learning.js", "scripts/offline.js", "styles/heritage.css"]) {
+  for (const file of ["scripts/study.js", "scripts/stories.js", "scripts/adventure.js", "scripts/learning.js",
+    "styles/heritage.css"]) {
     assert.ok(refs.includes(file + "?v=14"), "Missing or stale " + file);
+  }
+  for (const file of ["scripts/trails.js", "styles/trails.css", "scripts/heritage.js", "scripts/app.js",
+    "scripts/voyage.js", "scripts/offline.js"]) {
+    assert.ok(refs.includes(file + "?v=15"), "Missing or stale " + file);
   }
   for (const name of ["narration", "world-captions"]) {
     assert.ok(app.includes("scripts/" + name + ".js?v=14"), "Stale caption loader: " + name);
@@ -418,7 +422,7 @@ require("./scripts/study.js");
 const credits = text("photos.html");
 const studies = window.STUDY;
 require("./scripts/measures.js");
-check("Six rankings and separate heritage types", () => {
+check("Six site measurements and separate heritage types", () => {
   const totals = { culture:0, nature:0, mixed:0 };
   for (const s of sites) {
     totals[s.mixed ? "mixed" : s.nature ? "nature" : "culture"]++;
@@ -519,6 +523,51 @@ check("World Heritage List, December 2026", () => {
     assert.ok(search(byUid.get(uid),term),term);
   assert.deepEqual(cleanRecord({stamps:[1,28,28,99999,"hello"]}),{hearts:[],seen:[],stamps:[28]});
 });
+check("Country rankings across all 173 countries", () => {
+  // Count a shared site once for each participating country, even when that
+  // country is not the first code. XX is not a country.
+  const codes = [...new Set(entries.flatMap(s => s.codes))].filter(code => code !== "XX");
+  const counts = new Map(codes.map(code => {
+    const sites = entries.filter(s => s.codes.includes(code));
+    const count = type => sites.filter(s => s.type === type).length;
+    return [code, {all:sites.length, culture:count("culture"), nature:count("nature"), mixed:count("mixed")}];
+  }));
+  assert.equal(counts.size, 173);
+  assert.deepEqual(counts.get("JP"), {all:27, culture:22, nature:5, mixed:0});
+  const {countryRanks} = window.Heritage;
+  assert.deepEqual(countryRanks(), countryRanks("all", false));
+  for (const [type, size, leaders, top, japanRank] of [
+    ["all", 173, ["IT"], 62, 11],
+    ["culture", 153, ["IT"], 56, 10],
+    ["nature", 111, ["CN"], 15, 11],
+    ["mixed", 32, ["AU", "CN"], 4, undefined],
+  ]) {
+    const eligible = codes.filter(code => counts.get(code)[type] > 0);
+    const values = eligible.map(code => counts.get(code)[type]);
+    for (const reverse of [false, true]) {
+      const label = type + (reverse ? " ascending" : " descending");
+      const rows = countryRanks(type, reverse);
+      assert.equal(rows.length, size, label);
+      assert.deepEqual(rows.map(r => r.code).sort(), eligible.slice().sort(), label);
+      const ordered = ascending(values);
+      if (!reverse) ordered.reverse();
+      assert.deepEqual(rows.map(r => r.value), ordered, label);
+      for (const {code, rank, value, all, culture, nature, mixed} of rows) {
+        const at = label + " " + code;
+        const expected = counts.get(code);
+        assert.deepEqual({all, culture, nature, mixed}, expected, at);
+        assert.equal(value, expected[type], at);
+        // Competition ranks are the first position of each value (1, 1, 3).
+        assert.equal(rank, ordered.indexOf(value) + 1, at);
+      }
+      if (!reverse) {
+        assert.equal(rows[0].value, top, label);
+        assert.deepEqual(rows.filter(r => r.rank === 1).map(r => r.code).sort(), leaders, label);
+        assert.equal(rows.find(r => r.code === "JP")?.rank, japanRank, label + " JP");
+      }
+    }
+  }
+});
 for (const s of entries) check("UNESCO "+s.uid,()=>{
   assert.ok(Number.isInteger(s.uid) && s.uid>0 && nonempty(s.name) && nonempty(s.en));
   assert.ok(Number.isInteger(s.year) && s.year>=1978 && s.year<=2026);
@@ -540,7 +589,7 @@ for (const s of entries) check("UNESCO "+s.uid,()=>{
     if (!contentOnly) checkImage(s.image);
   }
 });
-if (!failures.length) console.log("OK: 1,273 UNESCO properties, 1,143 new descriptions and photo credits, 1,172 reported areas.");
+if (!failures.length) console.log("OK: 1,273 UNESCO properties, 1,143 new descriptions and photo credits, 1,172 reported areas, 173 country rankings by type and order.");
 
 const newUids = ascending(entries.filter(s => !s.id).map(s => s.uid));
 check("Atlas lesson registry", () => {

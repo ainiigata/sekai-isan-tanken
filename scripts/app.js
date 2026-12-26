@@ -155,11 +155,22 @@
     `<div class="heading ${color}"><h1>${icon(symbol, 36)}${txt}</h1><p>${sub}</p></div>`;
   let focusPlace = 0,
     unmountMap;
-  function navigate() {
+  function navigate(event) {
     explorer?.stop();
     unmountMap?.();
     unmountMap = null;
     const key = location.hash.substring(1);
+    const nation = /^catalogue-([A-Z]{2})(?:-(culture|nature|mixed))?$/.exec(key);
+    if (nation && library.countries[nation[1]]) {
+      resetCatalogue();
+      country=nation[1];
+      category=nation[2] || "all";
+      rankCatalogue=true;
+      const previous=event?.oldURL && new URL(event.oldURL).hash;
+      if (previous?.startsWith("#ranking-country")) history.replaceState({fromRanking:previous},"");
+    } else if (rankCatalogue) {
+      resetCatalogue();
+    }
     const next = explorer?.matches(key) ? "adventure" : /^ranking(?:-|$)/.test(key) ? "ranking"
       : ["missions", "world"].includes(key) ? key
       : /^mission-[0-9]+$/.test(key) ? (byId(key.slice(8)) ? "mission" : "missions") : key === "world-films" ? "theater"
@@ -222,17 +233,20 @@
   const curated=picks.map(uid=>library.byUid.get(uid)).filter(Boolean);
   const shelf=curated.concat(library.entries.filter(s=>!picks.includes(s.uid)).sort((a,b)=>b.year-a.year || a.uid-b.uid));
   const pageSize=24;
-  let country="",year="",mode="",currentPage=0,filtered=[];
+  let country="",year="",mode="",currentPage=0,filtered=[],rankCatalogue=false;
   function resetCatalogue(){
     country=year=mode=query="";
     category="all";
     currentPage=0;
+    rankCatalogue=false;
   }
   function home() {
-    const cover = !/^#(?:catalogue$|heritage-)/.test(location.hash);
+    const cover = !/^#(?:catalogue(?:-|$)|heritage-)/.test(location.hash);
+    const returnRoute=history.state?.fromRanking || "#ranking-country"+(category==="all"?"":"-"+category);
     root.innerHTML = `
  ${cover ? '<section class="story-cover" aria-label="ポチと旅する世界遺産"></section>' + voyage.features() : ""}
  <section class="wrap catalogue" id="list">
+  ${rankCatalogue ? `<a class="tr-return" href="${escaped(returnRoute)}">${icon("ArrowLeft",18)}国別登録数ランキングへ</a>` : ""}
   ${explorer?.welcome() || ""}
   <div class="controls">
    <div class="index-head">
@@ -257,6 +271,13 @@
   <div class="wh-paging wh-bottom"></div>
  </section>`;
     if (cover) voyage.mount($(".story-cover"));
+    if (rankCatalogue && history.state?.fromRanking) {
+      $(".tr-return").onclick=e=>{
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.back();
+      };
+    }
     $("#wh-country").value=country;
     $("#wh-year").value=year;
     $("#wh-mode").value=mode;
@@ -306,6 +327,10 @@
     $(".wh-paging select")?.focus({preventScroll:true});
   }
   function list() {
+    if (location.hash.startsWith("#catalogue-") && (query || mode || year ||
+        location.hash!=="#catalogue-"+country+(category==="all" ? "" : "-"+category))) {
+      history.replaceState(null,"","#catalogue");
+    }
     filtered = shelf.filter(s => {
       const domestic=s.codes.includes("JP");
       const match=category==="all" || (category==="new" && !s.id) ||
@@ -1054,7 +1079,8 @@
  <p>追加の1,143件は Open JTalk と HTS Voice “Mei” で読み上げを作成しました。MMDAgent Project Team（名古屋工業大学）／ ${out("https://creativecommons.org/licenses/by/3.0/","CC BY 3.0")}・${out("movies/src/MEI-LICENSE.txt","ライセンス")}。話速と声の高さを調整しています。合成音声には読み違いが含まれることがあります。</p>
  <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。図鑑全件に読み上げがあります。3D探検の${places.length}件には字幕付きの30秒アニメもあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録、ミッションの星はこのブラウザに保存します。端末間の同期はありません。</p>
- <h3>6つのランキング</h3>
+ <h3>7つのランキング</h3>
+ <p>国別登録数では、複数の国がいっしょに登録した遺産を各国に1件ずつ数えます。国別の区分がないエルサレム旧市街とその城壁群は、この集計から除いています。${out("heritage-sources.html#countries","国別の数え方と出典")}</p>
  <p>図鑑の中で数値が分かるものを比べます。広さは登録面積、登録年は最初に世界遺産に登録された年です。高さ・標高・長さ・横幅は、各遺産の見どころから項目ごとに一例を選びました。写真と測定対象が異なることがあります。高さは下から上、標高は海面からの高さです。概数も含めて表示値で順位を決め、範囲や下限だけの値は除いています。</p>
  <h3>制作・クレジット</h3>
  <p>オリジナル音楽「ちいさな旅じたく」。アニメのナレーションと図鑑の読み上げには ${out("https://voicevox.hiroshiba.jp/nemo/", "VOICEVOX Nemo")}（女声6）を使用しました。</p>

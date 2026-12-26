@@ -1,6 +1,6 @@
 # 世界遺産たんけん隊
 
-[旅の表紙](https://ainiigata.github.io/sekai-isan-tanken/#home) ・ [図鑑を開く](https://ainiigata.github.io/sekai-isan-tanken/#catalogue) ・ [せかいの たび](https://ainiigata.github.io/sekai-isan-tanken/#world) ・ [海外編の動画](https://ainiigata.github.io/sekai-isan-tanken/#world-films) ・ [6つのランキング](https://ainiigata.github.io/sekai-isan-tanken/#ranking) ・ [国別ミッション](https://ainiigata.github.io/sekai-isan-tanken/#missions)
+[旅の表紙](https://ainiigata.github.io/sekai-isan-tanken/#home) ・ [図鑑を開く](https://ainiigata.github.io/sekai-isan-tanken/#catalogue) ・ [せかいの たび](https://ainiigata.github.io/sekai-isan-tanken/#world) ・ [海外編の動画](https://ainiigata.github.io/sekai-isan-tanken/#world-films) ・ [7つのランキング](https://ainiigata.github.io/sekai-isan-tanken/#ranking) ・ [国別ミッション](https://ainiigata.github.io/sekai-isan-tanken/#missions)
 
 [ユネスコの世界遺産一覧](https://whc.unesco.org/en/list/)にある**全1,273件**を、日本語の図鑑と地球儀で探検できます。2026年12月時点で、文化遺産991件・自然遺産240件・複合遺産42件です。国をまたぐ遺産は各国から検索でき、全体では1件と数えます。
 
@@ -55,7 +55,7 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 3. 気になる写真を大きくして観察したら、「よみあげ」でお話を聞いてみましょう。「もっと くわしく」では、数字や二つの問いを手がかりに、その場所のふしぎを調べられます。
 4. [どうがシアター](index.html#theater)には字幕付きのオリジナルアニメが全130本あります。種類や「まだ見ていない」作品で絞り込めます。3D探検の各教材には関連する YouTube 動画へのリンクがあります。確認画面の先は外部サイトです。保護者の方と一緒にご覧ください。
 5. [たんけんクイズ](index.html#quiz)では、おまかせと写真当ては全1,273件、海外は1,246件、自然は240件、文化は991件、複合は42件から、スタンプのない場所を優先して各5問が出ます。3択に正解すると、その場所のスタンプがもらえます。
-6. [くらべて ランキング](index.html#ranking)で、広さ、高さ、標高、長さ、横幅、登録年を切り替えます。「日本」や「がいこく」と遺産の種類を組み合わせて、順位を逆にしてみましょう。
+6. [くらべて ランキング](index.html#ranking)で、広さ、高さ、標高、長さ、横幅、登録年を比べます。[国別登録数](index.html#ranking-country)では日本の順位にジャンプしたり、件数の少ない順に並べ替えたりできます。
 7. [国別ミッション](index.html#missions)では、行ってみたい国を選び、写真・クイズ・数字の順に3問に挑戦します。初めてなら、[セネガルのジュッジの鳥の楽園](index.html#mission-122)で、ペリカンの魚のとり方を調べてみましょう。
 
 アニメを全画面で見ているときは、右上の「× とじる」で動画を止めて元の画面に戻れます。下の「小さく」を押すと、再生位置を保ったままいつもの大きさに戻ります。
@@ -72,11 +72,11 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 
 「もっと くわしく」には、遺産ごとの豆知識、選ばれた理由、観察の問いがあります。「数字」で東京からの距離と地球一周に対する割合を見て、「出典」で代表地点を確かめられます。複数の場所や国からなる遺産には、その数も示しています。登録面積がわかる場合は「広さ」で別の遺産と比べられます。[距離の計算と登録年の読み方](heritage-sources.html#numbers)もご覧ください。
 
-### 6つのランキング
+### 7つのランキング
 
-この図鑑に登場する世界遺産の中で、同じ項目の数字が分かるものを比べます。大きい順と小さい順を切り替えられます。同じ数字なら同じ順位です。例えば、同じ年に登録された遺産が1位に3件並んだら、次は4位です。
+各項目の数字が分かる遺産や国を、大きい順と小さい順で比べられます。同じ数字なら同じ順位です。例えば、1位が3件並んだら、次は4位です。
 
-| 項目 | 件数 | 比べるもの |
+| 項目 | 対象数 | 比べるもの |
 | --- | ---: | --- |
 | [広さ](index.html#ranking) | 1,172 | 登録された範囲全体の面積 |
 | [高さ](index.html#ranking-height) | 35 | 塔の高さ、滝の落差など、上下の差 |
@@ -84,6 +84,9 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 | [長さ](index.html#ranking-length) | 45 | 城壁、石の道、サンゴ礁などの長さ |
 | [横幅](index.html#ranking-width) | 23 | 滝や建物の幅、円形のものの直径など |
 | [登録年](index.html#ranking-year) | 1,273 | 現在の登録番号の登録年 |
+| [国別登録数](index.html#ranking-country) | 173か国 | 各国の世界遺産の件数 |
+
+2026年12月時点で、日本とアメリカ合衆国は各27件で同率11位です。文化・自然・複合で絞ると、その種類が1件以上ある国だけを表示します。国の行を押すと、選んだ国と種類に合う遺産を図鑑で見られます。共有の遺産は各国に1件ずつ数え、エルサレム旧市街とその城壁群は[国別集計の対象外](heritage-sources.html#countries)です。
 
 たとえば富士山のページからは、[標高](index.html#ranking-altitude-culture-japan)には山頂の3,776 m、[高さ](index.html#ranking-height-culture-japan)には白糸の滝の約20 mを選びました。万里の長城は[北京市文物局の資料](https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742735/364326/index.html)をもとに、各時代の壁と堀の合計を採用しました。
 
@@ -277,7 +280,7 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 | `scripts/offline.js` と `sw.js` | 教材の個別保存・削除と、オフライン時の読み込み |
 | `scripts/study-data.js` と `scripts/study.js` | 写真、数値、比較、観察課題、出典と学習ページの表示 |
 | `scripts/measures.js` | 高さ・標高・長さ・横幅の測定項目。図鑑番号ごとに `stats` の0始まりの添字とメートル換算値を指定します。 |
-| `scripts/trails.js` と `styles/trails.css` | 6種類のランキング、国別ミッションの一覧、3問の出題と進み具合の表示 |
+| `scripts/trails.js` と `styles/trails.css` | 7種類のランキング、国別ミッションの一覧、3問の出題と進み具合の表示 |
 | `scripts/world.js`、`styles/world.css`、`images/land.svg` | 海外103件と日本の位置、5エリアの拡大図、番号付きの写真、海外スタンプ |
 | `scripts/map.js` と `styles/map.css` | 9エリアの地図と代表地点 |
 | `scripts/motion.js` と `scripts/sound.js` | 花びらや光、紙吹雪、7場面の音楽と10種類の効果音 |
@@ -322,5 +325,5 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 2. `scripts/world.js` の `areas` で該当エリアに国コードと番号の表示位置を追加します。たとえばインドはアジアの `IN` です。数値は地図の左端と上端からの割合（%）です。全体図の点と地域の件数は自動で追加されます。地域名、色、国コードは `window.tripRegions` を通して国別ミッションでも使います。`overview` は地域ボタンの位置です。すでにある国に2件目を加える場合は、番号の位置と検査を遺産別に変更してください。
 3. 学習データと実写写真の情報を `scripts/study-data.js` に、画像を `photos/` に追加し、`photos.html` に撮影者、出典、ライセンスを明記します。登録面積を確認できた場合は `area` に面積（`ha`）、資料のURL（`url`）、対象範囲の説明（`label`）を入れます。絵を `images/内部ID.webp` に、読み上げ文を `movies/src/guide.json` に追加します。動画の台本と作画、音声ファイルの作成は[制作手順](movies/src/README.md)を参照してください。
 4. `scripts/films.js` の日本編より前に作品を加えます。地図では `scripts/world.js` の `firstStops` に最初の13件の順序を保存し、その後は内部IDの小さい順に並べます。上の対応表も更新します。
-5. `node check.cjs` でデータや素材を照合します。スマートフォンとパソコンの画面幅で、世界全体とエリア別のラベルが重ならず、番号と写真から同じ図鑑が開くことを確かめます。読み上げ、アニメ、クイズに加え、6種類のランキングの単位・種類別の件数とミッションの3問、再読み込み後の記録も確かめます。
+5. `node check.cjs` でデータや素材を照合します。スマートフォンとパソコンの画面幅で、世界全体とエリア別のラベルが重ならず、番号と写真から同じ図鑑が開くことを確かめます。読み上げ、アニメ、クイズに加え、7種類のランキングの単位・種類別の件数とミッションの3問、再読み込み後の記録も確かめます。
 6. 3Dの設問と模型、字幕の文と開始秒、オフライン教材の概算容量を同じIDで追加します。`node check-3d.cjs` で検査し、通常表示と軽量表示の両方でスライダーの両端を見比べます。

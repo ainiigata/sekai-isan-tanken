@@ -16,7 +16,8 @@ window.createVoyage = ({icon, showPlace, reduced}) => {
     ["たしかめる", [
       ["quiz","CircleQuestionMark","クイズ"],["missions","Flag","国別ミッション"],
       ["courses","Compass","冒険コース"],["guide","PawPrint","ポチに聞く"],
-      ["compare3d","Grid2x2","大きさくらべ"], ["ranking","Trophy","ランキング"]
+      ["compare3d","Grid2x2","大きさくらべ"], ["ranking","Trophy","ランキング"],
+      ["ranking-country","Earth","国別登録数ランキング"]
     ]],
     ["旅の記録", [
       ["passport","BookHeart","発見帳"],["museum","Landmark","3D博物館"],
@@ -53,7 +54,7 @@ window.createVoyage = ({icon, showPlace, reduced}) => {
     const current=({world:"globe",map:"globe",panorama:"globe",museum:"adventure",explore:"adventure",
       compare3d:"adventure",book:"passport",profiles:"passport",study:"catalogue"})[section]||section;
     document.querySelectorAll("#header nav a").forEach(a=>mark(a,current));
-    cover.querySelectorAll("a").forEach(a=>mark(a,key));
+    cover.querySelectorAll("a").forEach(a=>mark(a,key.startsWith("ranking-country") ? "ranking-country" : section==="ranking" ? section : key));
     document.body.dataset.route=section;
   }
   let current=0;

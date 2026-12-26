@@ -25,7 +25,7 @@
     [859,1611],[778,1977],[1762,1649],[925,1576],[676,1420],[898,1681],[451,2416],[759,1502],[746,1263],[1251,1870],
   ];
   // Shared illustrations, globe imagery and assets linked in the page head.
-  const commonKB = 9958;
+  const commonKB = 9973;
   const mb = kb => (kb/1000).toFixed(1)+" MB";
   function shell() {
     const linked = [...document.head.querySelectorAll("script[src],link[href]")].map(e=>e.src||e.href).filter(s=>s.startsWith(base));
