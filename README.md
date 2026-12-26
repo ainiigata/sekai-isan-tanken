@@ -4,9 +4,37 @@
 
 しば犬のポチと、日本27件・海外103件の**世界遺産130件**をめぐる写真ずかんです。実写写真246点と、大きさや年代などの数値データ392項目を収録しています。どの場所にも、詳しい学習ページ、読み上げ、30秒のアニメ、クイズがあります。
 
-今回加わった[海外編第5弾の30件](#海外編-第5弾)から、気になる場所を選んでみましょう。[ラオスのルアンパバーン](index.html#study-101)では二つの川が出会う町を、[ホンジュラスのコパンのマヤ遺跡](index.html#study-130)では王たちの歴史を刻んだ階段を探検できます。
+まずは[厳島神社の3D模型](https://ainiigata.github.io/sekai-isan-tanken/#explore-8)で、潮を引かせてみましょう。水の下に何が見えますか？ 「上から」に切り替えたら、鳥居を支える柱が何本あるか数えてみてください。
 
 ![富士山としば犬のポチ](images/japan.webp)
+
+## ポチの3Dたんけん
+
+[3D一覧](https://ainiigata.github.io/sekai-isan-tanken/#adventure) ・ [地球儀](https://ainiigata.github.io/sekai-isan-tanken/#globe) ・ [博物館](https://ainiigata.github.io/sekai-isan-tanken/#museum) ・ [実写360°](https://ainiigata.github.io/sekai-isan-tanken/#panorama) ・ [発見帳](https://ainiigata.github.io/sekai-isan-tanken/#passport)
+
+全130件に、遺産の特徴を一つずつ取り上げた学習用の立体模型があります。写真と見比べながら、指や矢印キーで向きを変え、スライダーを動かしてみましょう。形、動き、色、縮尺、歴史的な姿は仕組みを伝えるために簡略化しています。寸法や登録範囲の根拠は、各図鑑の「もっと くわしく」をご覧ください。
+
+| こんなとき | 試してみること |
+| --- | --- |
+| 初めての探検 | [ギザ](https://ainiigata.github.io/sekai-isan-tanken/#explore-28)を真上から見る。[姫路城](https://ainiigata.github.io/sekai-isan-tanken/#explore-2)の外から見える屋根と中の床を数える。[富士山](https://ainiigata.github.io/sekai-isan-tanken/#explore-17)の水を追う。 |
+| 算数や理科の時間 | [大きさくらべ](https://ainiigata.github.io/sekai-isan-tanken/#compare3d)で、石垣を含めると建物の高さの順がどう変わるか調べる。登録面積を等面積の正方形で比べる。 |
+| 家庭で一緒に | [7本のコース](https://ainiigata.github.io/sekai-isan-tanken/#courses)で国をまたいで同じ問いに挑戦する。親子でヒントを出す役と模型を操作する役を交代する。 |
+| 学校の授業 | [先生のコース](https://ainiigata.github.io/sekai-isan-tanken/#courses-class)で3か所を選び、URLやQRコードで配る。発見帳では模型の写真と記録をA4に印刷できる。[ピラミッドの工作](https://ainiigata.github.io/sekai-isan-tanken/#passport-craft)も試せる。 |
+| 旅のあと | 国別ミッションで星が3つそろった模型を博物館に並べる。展示を3つ選び、解説を書いてツアーを開く。 |
+
+### 保存とプライバシー
+
+- [たんけん隊員](https://ainiigata.github.io/sekai-isan-tanken/#profiles)で4人分の記録を分けられます。従来の星やスタンプは「いぬ」が引き継ぎます。メモや写真はブラウザの中に保存します。保護者の方は記録ファイルの書き出しと読み込みができます。プロフィールにパスワードはありません。
+- 「写真をとる」は模型の画像を作ります。カメラは使いません。絵はがきや質問への回答は収録した教材を使います。ポチに入力した質問は外部に送信しません。対応ブラウザで内蔵AIを選ぶと、端末内で出典付きの回答候補を並べ替えます。
+- [おでかけ教材](https://ainiigata.github.io/sekai-isan-tanken/#offline)で保存を選ぶと、同じブラウザの隊員全員で、選んだ教材をオフラインでも開けます。動画は任意です。実写360°や外部の出典・動画には通信が必要です。出かける前に同じ端末で開いておきましょう。
+
+### 対応端末
+
+3Dは開いたときに読み込みます。WebGL 2が使えない場合は、同じ模型を軽量表示します。音探しには消音でも使える方向表示があります。読み上げの字幕は音声の区切りから表示時刻を推定しています。
+
+ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平面検出にはカメラなどへのアクセス許可が必要です。保護者と一緒に安全な場所でご利用ください。VRでは座ったままボタンで観察位置を切り替えられます。
+
+実写360°はベネチア3景とテーブルマウンテン1景です。手持ちの全天球写真もその画面だけで開けます。模型と実写の橋や植物は、同じ地域で観察できる特徴を比べる題材です。
 
 ## あそびかた
 
@@ -214,12 +242,18 @@
 
 ## 手元で動かす
 
-フォルダ構成を保ったまま `index.html` を開きます。ローカル配信で確認する場合は、このフォルダで `python3 -m http.server 8080 --bind 127.0.0.1` を実行し、[ローカル版](http://127.0.0.1:8080/) を開きます。ビルド手順や追加パッケージは不要です。
+このフォルダで `python3 -m http.server 8080 --bind 127.0.0.1` を実行し、[ローカル版](http://127.0.0.1:8080/) を開きます。ビルド手順や追加パッケージは不要です。ファイルを直接開くと、端末への教材保存など一部の機能が制限されます。
 
 | ファイル | 内容 |
 | --- | --- |
 | `scripts/places.js` | 日本の1〜27は文化庁掲載順、海外は28以降。全130件の解説、問題、出典、動画情報。正答番号は0から始まります。 |
 | `scripts/app.js` | 画面、移動、絞り込み、読み上げ、クイズ、記録 |
+| `scripts/adventure.js` と `scripts/expedition.js` | 3Dの画面切替、教材の検索、観察と比較の操作 |
+| `scripts/model-kit.js`、`models-first.js`、`models-world.js`、`questions.js` | 模型の部品、ID 1〜43と44〜130の模型、観察のお題 |
+| `scripts/stage.js` と `scripts/planet.js` | 描画、カメラ、AR・VR、地球儀、博物館、ポチ |
+| `scripts/learning.js` と `scripts/narration.js` | 発見帳、コース、質問、記録の管理、読み上げ字幕 |
+| `scripts/panorama.js` と `panoramas/` | 実写360°の表示と注目点 |
+| `scripts/offline.js` と `sw.js` | 教材の個別保存・削除と、オフライン時の読み込み |
 | `scripts/study-data.js` と `scripts/study.js` | 写真、数値、比較、観察課題、出典と学習ページの表示 |
 | `scripts/measures.js` | 高さ・標高・長さ・横幅の測定項目。図鑑番号ごとに `stats` の0始まりの添字とメートル換算値を指定します。 |
 | `scripts/trails.js` と `styles/trails.css` | 6種類のランキング、国別ミッションの一覧、3問の出題と進み具合の表示 |
@@ -230,6 +264,7 @@
 | `movies/` | 動画、字幕、サムネイル。[再制作の手順と出典](movies/src/README.md) |
 | `styles/main.css` | 画面とアニメーション。端末の「視差効果を減らす」に対応 |
 | `check.cjs` | `node check.cjs` でデータ・画像・動画・地図の対応を検査 |
+| `check-3d.cjs` | `node check-3d.cjs` で全130件の設問と各5段階の模型を検査 |
 
 静的ファイルを GitHub Pages の main ブランチ、ルートから配信しています。JavaScript・CSS・画像などは相対パスです。
 
@@ -244,6 +279,7 @@
 - 地図は Natural Earth の [Admin 0](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) と [Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) を加工しました（[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/)）。
 - 書体は [Zen Maru Gothic](fonts/Maru-LICENSE.txt)、[Mochiy Pop One](fonts/Mochiy-LICENSE.txt) の文字を絞った版です。新しい漢字を追加する場合、収録されていない文字には端末の書体が使われます。
 - アイコンは [Lucide](scripts/icons-LICENSE.txt) とオリジナルの図案です。
+- 3Dの描画は [Three.js r160](scripts/vendor/three-LICENSE.txt)、コースのQRコードは [QR Code Generator](scripts/qrcode-LICENSE.txt) を使用しています。実写360°は [Poly HavenのCC0写真](panoramas/LICENSE.txt)を縮小し、WebPに変換しました。
 - 動画のナレーションと図鑑の読み上げには [VOICEVOX Nemo](https://voicevox.hiroshiba.jp/nemo/)（女声6）を使用しました。[利用規約](https://voicevox.hiroshiba.jp/nemo/term/) に従い、音声を含む動画などを別の場所で使用する際にも「VOICEVOX Nemo」の表記を添えてください。
 
 ## 海外の世界遺産を追加するとき
@@ -253,3 +289,4 @@
 3. 学習データと実写写真の情報を `scripts/study-data.js` に、画像を `photos/` に追加し、`photos.html` に撮影者、出典、ライセンスを明記します。登録面積を確認できた場合は `area` に面積（`ha`）、資料のURL（`url`）、対象範囲の説明（`label`）を入れます。絵を `images/内部ID.webp` に、読み上げ文を `movies/src/guide.json` に追加します。動画の台本と作画、音声ファイルの作成は[制作手順](movies/src/README.md)を参照してください。
 4. `scripts/films.js` の日本編より前に作品を加えます。地図では `scripts/world.js` の `firstStops` に最初の13件の順序を保存し、その後は内部IDの小さい順に並べます。上の表と `scripts/app.js` の `newSite` で新着の範囲を更新します。
 5. `node check.cjs` でデータや素材を照合します。スマートフォンとパソコンの画面幅で、世界全体とエリア別のラベルが重ならず、番号と写真から同じ図鑑が開くことを確かめます。読み上げ、アニメ、クイズに加え、6種類のランキングの単位・種類別の件数とミッションの3問、再読み込み後の記録も確かめます。
+6. 3Dの設問と模型、字幕の文と開始秒、オフライン教材の概算容量を同じIDで追加します。`node check-3d.cjs` で検査し、通常表示と軽量表示の両方でスライダーの両端を見比べます。

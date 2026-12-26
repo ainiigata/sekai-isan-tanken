@@ -1,0 +1,76 @@
+.ot-wrap {
+  margin-block: 32px 52px;
+}
+.ot-head,.ot-saved article div {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ot-head {justify-content:space-between; margin-bottom:10px;}
+.ot-wrap h1 {font-size:clamp(25px,3.4vw,35px);color:#06685b;}
+.ot-wrap h2 {font-size:clamp(19px,2.2vw,23px);margin-bottom:14px;color:#0e5d93;}
+.ot-wrap h3 {font-size:17px;}
+.ot-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0;}
+.ot-layout section {
+  min-width:0;
+  border-radius:22px;
+  background:#fff;
+  border:2px solid #dbe9e9;
+  box-shadow:var(--shadow);
+  padding:clamp(15px,2.3vw,28px);
+}
+.ot-pick select {
+  display:block;width:100%;color:var(--ink);
+  font:700 16px var(--body);background:#fff;
+  border-radius:13px;padding:11px 9px;
+  border:2px solid #b7d4e3;
+  margin:6px 0 16px;
+}
+.ot-pack,.ot-help p,.ot-network {font-size:15px;line-height:1.8;}
+.ot-check {
+  display:flex;align-items:center;gap:8px;
+  margin:13px 0;min-height:44px;
+}
+.ot-check input {accent-color:#097b62;width:22px;height:22px;flex:none;}
+.ot-estimate,.ot-amount {color:#087258;}
+.ot-estimate {font-size:15px;}
+.ot-wrap :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:41px;line-height:1.5;color:#0c6192;
+  padding:7px 12px;border:2px solid #d4e6ef;
+  border-radius:23px;
+  font:400 14px/1.5 var(--pop);
+  background:#fff;
+}
+.ot-wrap .ot-store {
+  font-size:17px;
+  background:#08775f;
+  border-color:#08775f;
+  color:white;
+  min-height:48px;
+  width:100%;
+  margin-block:14px;
+}
+.ot-wrap button:disabled {opacity:.6;}
+.ot-wrap .ot-clear,.ot-wrap [data-drop] {color:#ae341f;border-color:#f1d2cb;}
+.ot-clear {margin-top:14px;}
+.ot-status,.ot-network {color:#845514;font-size:15px;}
+.ot-status:not(:empty) {padding:10px 13px;background:#fff6d2;border-radius:13px;}
+.ot-saved {max-height:400px;overflow-y:auto;}
+.ot-saved article {padding:13px 6px;border-bottom:1px solid #dae6ed;}
+.ot-saved small {display:block;font-size:14px;color:#566d7d;margin:2px 0 10px;}
+.ot-help {max-width:870px;margin:30px auto;}
+.ot-help p {margin-bottom:8px;}
+.ot-blocked {
+  display:block;position:fixed;
+  z-index:30;bottom:12px;left:50%;transform:translateX(-50%);
+  width:min(93vw,440px);border-radius:16px;
+  font:800 15px/1.6 var(--body);
+  background:#164361;color:white;padding:14px 18px;
+  text-align:center;
+}
+@media (max-width:760px) {
+  .ot-layout {grid-template-columns:1fr;}
+  .ot-wrap {margin-block:18px;width:93%;}
+}

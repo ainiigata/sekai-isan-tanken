@@ -25,8 +25,9 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
     const image = `<img src="${p.file}" alt="${clean(p.caption)}" decoding="async">`;
     const expanded = mode === "zoom" || mode === "studyZoom";
     const zoomButton = expanded ? `<button type="button" data-go="magnify" aria-pressed="false">${icon("ZoomIn", 18)}2ばい</button>` : "";
-    const choices = list.length === 1 && !expanded ? "" : `<div class="photo-switch" role="group" aria-label="えらんで 見くらべる">
+    const choices = `<div class="photo-switch" role="group" aria-label="えらんで 見くらべる">
       ${zoomButton}${list.length === 1 ? "" : list.map((photo, i) => `<button type="button" data-go="photo" data-id="${s.id}" data-key="${i}" aria-pressed="${index === i}">${icon(photo.art ? "Pencil" : "Camera", 16)}${photo.art ? "イラスト" : "しゃしん" + (data[s.id].photos.length > 1 ? " " + (i + 1) : "")}</button>`).join("")}
+      ${expanded ? "" : `<button type="button" class="try3d" data-go="open-model" data-id="${s.id}">${icon("Binoculars",16)}3D</button>`}
     </div>`;
     const view = expanded ? `<div class="photo-full" tabindex="0" aria-label="大きくしたら ゆびで うごかそう">${image}</div>` :
       `<button class="photo-view" data-go="zoom" data-id="${s.id}" aria-label="${p.art ? "イラスト" : "しゃしん"}を 大きくする">
@@ -146,5 +147,9 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
       ${button("back", "おはなしに もどる", "ArrowLeft", "primary")}
     </article>`, back);
   }
-  return { gallery, swap, study, zoom, magnify, read };
+  function photograph(id, index) {
+    if (data[id].photos[index]) current.set(id, index);
+    return data[id].photos[current.get(id)] ? current.get(id) : 0;
+  }
+  return { gallery, swap, study, zoom, magnify, read, photograph };
 };

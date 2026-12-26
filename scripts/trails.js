@@ -155,6 +155,7 @@ window.makeTrails = function ({
     root.innerHTML=`<section class="wrap inner tr-page tr-gold tr-compare">
       ${home}
       <div class="tr-heading"><span>${icon("Trophy",32,"#ffe177")}</span><h1>くらべて ランキング</h1></div>
+      <a href="#compare3d" class="btn soft scale-link">${icon("Landmark",19)}3Dで 大きさくらべ</a>
       <div class="tr-metrics" role="group" aria-label="何を くらべる？">
         ${metrics.map((m,i)=>`<button class="tr-${m.key}" data-tr="metric" data-n="${i}" aria-pressed="${metric===i}">${metricPicture(m.key)}<span>${book.read(m.name)}</span></button>`).join("")}
       </div>
@@ -343,6 +344,7 @@ window.makeTrails = function ({
         <div class="tr-actions">
           ${next ? `<a class="btn sunny" href="#mission-${next.id}">つぎは ${country(next)}へ${icon("ArrowRight",18)}</a>` :
             `<a class="btn sunny" href="#book">${icon("Stamp",20)}スタンプを見る</a>`}
+          <a href="#museum">${icon("Landmark",18)}はくぶつかんに かざる</a>
           <button data-tr="again">${icon("RotateCw",18)}もう一ど</button>
           <a href="#missions">えらびなおす</a>
         </div>

@@ -1,0 +1,28 @@
+360°写真の出典と利用条件
+
+以下の写真は Poly Haven が CC0 1.0 で公開しています。
+利用条件　https://polyhaven.com/license
+CC0 1.0　https://creativecommons.org/publicdomain/zero/1.0/
+配布元の 8192 × 4096 画素の Tonemapped JPG を 4096 × 2048 画素に縮小し WebP に変換しました。
+
+イタリア・ベネチア（図鑑40）
+san_giuseppe_bridge.webp
+San Giuseppe Bridge — Greg Zaal (All), Rico Cilliers (Backplates)
+https://polyhaven.com/a/san_giuseppe_bridge
+https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/san_giuseppe_bridge.jpg
+
+piazza_san_marco.webp
+Piazza San Marco — Greg Zaal (All), Rico Cilliers (Backplates)
+https://polyhaven.com/a/piazza_san_marco
+https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/piazza_san_marco.jpg
+
+venice_sunset.webp
+Venice Sunset — Greg Zaal (All)
+https://polyhaven.com/a/venice_sunset
+https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/venice_sunset.jpg
+
+南アフリカ・テーブルマウンテン（図鑑65）
+table_mountain_1.webp
+Table Mountain 1 — Greg Zaal (All), Rico Cilliers (Backplates)
+https://polyhaven.com/a/table_mountain_1
+https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/table_mountain_1.jpg

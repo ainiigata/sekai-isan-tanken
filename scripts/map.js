@@ -43,6 +43,7 @@
   ];
   // Each area stores a camera center, minimum frame in map units, then
   // [landmark ID, label X %, label Y %]. Only labels move off the actual points.
+  window.tankenLandmarks = landmarks;
   const areas = [
     [
       "日本",

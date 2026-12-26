@@ -29,13 +29,19 @@
   const filmFor = (id) => films.find((f) => f.id === Number(id));
   const pages = [
     ["home", "BookOpen", "ずかん", "#1388dc"],
+    ["adventure", "Binoculars", "3D", "#057e84"],
     ["map", "Map", "ちず", "#10a571"],
     ["theater", "CirclePlay", "どうが", "#f06045"],
     ["quiz", "CircleQuestionMark", "クイズ", "#8e65ce"],
     ["book", "Stamp", "スタンプ", "#ec9122"],
   ];
 
-  const localKey = "tanken.japan.v1";
+  let profile = "0";
+  try {
+    const saved = localStorage.getItem("tanken-profile");
+    if (/^[0-3]$/.test(saved)) profile = saved;
+  } catch {}
+  const localKey = "tanken.japan.v1" + (profile === "0" ? "" : "." + profile);
   let canSave = true;
   let record = { hearts: [], seen: [], stamps: [], films: [], wins: 0, trails: {} };
   try {
@@ -57,8 +63,10 @@
   function save() {
     try {
       localStorage.setItem(localKey, JSON.stringify(record));
+      return true;
     } catch {
       canSave = false;
+      return false;
     }
   }
   function earn(k, id) {
@@ -115,6 +123,12 @@
     root, places, kind, icon, showPlace, byId, title, book, escaped, shuffle,
     save, record, earn, fx, sound, canSave: () => canSave,
   });
+  const explorer = window.createAdventure?.({
+    root, sites: all, title, escaped, icon, save, record, recordKey:localKey,
+    name:profile, earn, notify, sound, fx, book, showPlace, filmFor,
+    pendingQuiz: id => session?.seeking === id && !session.answered,
+    go: hash => go(hash.replace(/^#/, "")),
+  });
   function notify(m) {
     const el = $("#notice");
     el.textContent = m;
@@ -153,22 +167,25 @@
   let focusPlace = 0,
     unmountMap;
   function navigate() {
+    explorer?.stop();
     unmountMap?.();
     unmountMap = null;
     const key = location.hash.substring(1);
-    const next = /^ranking(?:-|$)/.test(key) ? "ranking"
+    const next = explorer?.matches(key) ? "adventure" : /^ranking(?:-|$)/.test(key) ? "ranking"
       : ["missions", "world"].includes(key) ? key
       : /^mission-[0-9]+$/.test(key) ? (byId(key.slice(8)) ? "mission" : "missions") : key === "world-films" ? "theater"
       : pages.some((p) => p[0] === key) ? key : "home";
     if (panel.open) dismiss(true);
+    else if (speaking) stopMedia();
     if (page) sound.play(["map", "world"].includes(next) ? "travel" : "page");
     page = next;
     nav();
     root.innerHTML = "";
     document.body.dataset.view = page;
-    sound.scene(page.startsWith("mission") ? "quiz" : page === "ranking" ? "world" : page);
+    sound.scene(page.startsWith("mission") ? "quiz" : ["ranking", "adventure"].includes(page) ? "world" : page);
     const view = {
       home: home,
+      adventure: () => explorer ? explorer.open(key) : home(),
       map: mapView,
       world: worldView,
       theater: () => key === "world-films" ? theater("film-filter", "world") : theater(),
@@ -194,7 +211,7 @@
   window.addEventListener("hashchange", navigate);
   document.querySelector("nav").addEventListener("click", (e) => {
     const link = e.target.closest("a");
-    if (link?.hash === "#" + page) {
+    if (link?.hash === "#" + page && (page !== "adventure" || link.hash === location.hash)) {
       e.preventDefault();
       if (page === "home") {
         category = "all";
@@ -219,9 +236,11 @@
    </div></div>
   </div>
   <button type="button" class="dog" aria-label="しば犬のポチと はなす" data-go="about"></button>
+  <a class="pochi-lens" href="#adventure">${icon("Binoculars",20)}3Dで あそぶ</a>
   <svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,16Q85,40 183,25T381,25T604,23T837,28T1049,23T1250,23T1440,17V52H0Z"/></svg>
  </section>
  <section class="wrap catalogue" id="list">
+  ${explorer?.welcome() || ""}
   ${explore.links()}
   <div class="controls">
    <h2 class="book-title"><span class="book-ico">${icon("BookOpen", 34, "#54bafd")}</span>${ruby("世界遺産", "せかいいさん")}ずかん</h2>
@@ -325,6 +344,7 @@
   function mapTabs() {
     return `<div class="map-tabs" role="group" aria-label="ちずを えらぶ">
       <a href="#map" ${page === "map" ? 'aria-current="page"' : ""}>${icon("Map",20)}日本の ちず</a>
+      <a href="#globe">${icon("Globe",20)}地球ぎ</a>
       <a href="#world" ${page === "world" ? 'aria-current="page"' : ""}>${icon("Earth",20)}せかいの ちず</a>
     </div>`;
   }
@@ -479,7 +499,41 @@
   }
 
   // A single native modal keeps keyboard focus within the current activity.
-  let speaking = null;
+  let speaking = null, speakerButton;
+  function resetSpeaker() {
+    if (!speakerButton) return;
+    document.querySelector(".voice-caption")?.remove();
+    speakerButton.innerHTML = icon("Volume2") + "よみあげ";
+    speakerButton.removeAttribute("aria-pressed");
+    speakerButton = null;
+  }
+  function guideCaption(clip, id, button) {
+    const attach = () => {
+      if (clip !== speaking || !window.Narration?.[id]) return;
+      const label = document.createElement("p");
+      label.className = "voice-caption";
+      button.parentElement.after(label);
+      const lines = window.Narration[id];
+      const update = () => {
+        if (!label.isConnected) return;
+        let line = 0;
+        while (line + 1 < lines.length && lines[line + 1][0] <= clip.currentTime) line++;
+        label.textContent = lines[line][1];
+      };
+      clip.addEventListener("timeupdate", update);
+      update();
+    };
+    if (window.Narration) return attach();
+    let script = document.querySelector("script[data-narration]");
+    if (!script) {
+      script = document.createElement("script");
+      script.dataset.narration = "";
+      script.src = "scripts/narration.js?v=11";
+      script.onerror = () => script.remove();
+      document.head.append(script);
+    }
+    script.addEventListener("load", attach, { once: true });
+  }
   function stopMedia() {
     const v = $("video", panel);
     if (v) {
@@ -490,6 +544,7 @@
       speaking.onended = speaking.onerror = null;
       speaking.pause();
       speaking = null;
+      resetSpeaker();
     }
     sound.duck(false);
   }
@@ -520,7 +575,7 @@
     panel.close();
     panel.innerHTML = "";
     dialogPage = "";
-    sound.scene(page.startsWith("mission") ? "quiz" : page === "ranking" ? "world" : page);
+    sound.scene(page.startsWith("mission") ? "quiz" : ["ranking", "adventure"].includes(page) ? "world" : page);
     if (page === "home") list();
     if (page === "book") notebook();
     if (page === "world") window.updateWorldStamps(abroad, has);
@@ -602,6 +657,9 @@
     // Use the same checked pronunciations on phones and computers.
     const clip = new Audio("voices/" + id + ".m4a");
     speaking = clip;
+    speakerButton = b;
+    b.setAttribute("aria-pressed", "true");
+    guideCaption(clip, id, b);
     sound.duck(true);
     b.innerHTML = icon("Pause") + "とめる";
     const done = (failed = false) => {
@@ -609,6 +667,7 @@
       clip.onended = clip.onerror = null;
       speaking = null;
       sound.duck(false);
+      resetSpeaker();
       b.innerHTML = failed ? icon("Volume2") + "もう一ど きく" : initialLabel;
     };
     clip.onended = () => done();
@@ -735,6 +794,7 @@
    ${heart(site)}
  </div>
  <div class="movie-after">
+   ${button("open-model", "3Dで ためす", "Binoculars", "outline", id)}
    ${button("site", "ずかんで よむ", "BookOpen", "outline", id)}
    ${button("challenge", "クイズに ちょうせん", "CircleQuestionMark", "sunny", id)}
    <button class="btn tomato-btn" data-go="film-next" data-id="${nextId}" aria-label="つぎの どうが　${byId(nextId).kana}">つぎの どうが${icon("ArrowRight", 21)}</button>
@@ -824,6 +884,7 @@
   }
   function ask(resume = false) {
     sound.scene("quiz");
+    session.seeking = null;
     const { deck, single, i, key } = session;
     const s = deck[i];
     const photo = key === "photo";
@@ -871,10 +932,12 @@
       session.wrong.push(k);
       wrongMark(k);
       sound.play("retry");
-      feedback.innerHTML = `<p>おしい！ もう一ど えらんでね。</p>`;
+      feedback.innerHTML = `<p>おしい！ ${session.wrong.length === 1 ? s.hint : s.lead}</p>
+        ${button("open-model","3Dで しらべる","Binoculars","soft",s.id)}`;
       return;
     }
     session.answered = true;
+    $(".adv-resume", root)?.remove();
     if (!session.wrong.length) session.score++;
     const fresh = earn("stamps", s.id);
     if (fresh) session.earned++;
@@ -935,6 +998,10 @@
       `<div class="paper info">
  <h2 id="panelTitle">おうちの方へ</h2>
  <p>写真を見て「どこが気になる？」と聞いてみてください。「もっと くわしく」で大きさを比べ、クイズで確かめる遊び方がおすすめです。</p>
+ <h3>3Dたんけん</h3>
+ <p>形や動きは仕組みを学ぶための模型です。地形、縮尺、歴史的な姿、音の演出は実物と異なります。資料は各図鑑の「もっと くわしく」で確認できます。AR・VRは対応機器で保護者と安全な場所で使ってください。モデル写真やメモは端末内に保存されます。共用端末のプロフィールはパスワードで保護されていません。</p>
+ <p>ポチの案内は端末内で教材を検索します。対応ブラウザでは選択時だけ内蔵AIで候補を並べ替えます。配布用のコースURLやQRコードに、メモや写真は含みません。</p>
+ <p>${out("panoramas/LICENSE.txt","360°写真の出典")} ・ ${out("scripts/vendor/three-LICENSE.txt","Three.js")} ・ ${out("scripts/qrcode-LICENSE.txt","QR Code Generator")}</p>
  <h3>掲載内容</h3>
  <p>2026年12月に確認した日本の全${japan.length}件と、海外${countryCount}か国から選んだ${abroad.length}件を掲載しています。名称の一部を読みやすく短縮しました。海外の登録名は日本語訳を掲載し、各図鑑からユネスコ世界遺産センターの登録情報にリンクしています。マチュ・ピチュ、トンガリロ、ロックアイランド群、カッパドキア、ティカル国立公園は複合遺産です。文化遺産93件、自然遺産32件、複合遺産5件を分けて探せます。複数の地域にまたがる遺産は、代表的な場所を紹介しています。ビクトリアの滝はザンビアとジンバブエで共有する遺産で、地図とミッションではザンビアから訪れます。正式名称・登録年・詳しい出典は各ページの「もっと くわしく」を開いてください。</p>
  <h3>実写写真と広さの比較</h3>
@@ -1056,6 +1123,14 @@
       case "study":
         book.study(byId(id), detailReturn(id));
         break;
+      case "open-model":
+        if (dialogPage === "quiz") session.seeking = id;
+        if (location.hash === "#explore-"+id) {
+          dismiss();
+          if (session?.seeking === id) navigate();
+        }
+        else go("explore-"+id);
+        break;
       case "photo":
         book.swap(byId(id), b);
         break;
@@ -1098,12 +1173,14 @@
         speak(id, b);
         break;
       case "challenge":
-        start("one", id);
+        if (session?.seeking === id && !session.answered) ask(true);
+        else start("one", id);
         break;
       case "round":
         start(key);
         break;
       case "hint":
+        session.seeking = id;
         showPlace(id, () => ask(true));
         break;
       case "answer":
