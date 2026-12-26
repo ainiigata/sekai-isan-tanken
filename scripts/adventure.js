@@ -17,7 +17,7 @@ window.createAdventure = api => {
   function load(file){
     if(!files.has(file))files.set(file,new Promise((resolve,reject)=>{
       const tag=document.createElement("script");
-      tag.src="scripts/"+file+".js?v=13";
+      tag.src="scripts/"+file+".js?v=14";
       tag.onload=resolve;
       tag.onerror=()=>{tag.remove();files.delete(file);reject(Error(file+" の読み込みに失敗"))};
       document.head.append(tag);

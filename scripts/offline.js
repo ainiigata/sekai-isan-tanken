@@ -6,7 +6,7 @@
   const cacheName = "tanken.trips:"+base;
   const full = path => new URL(path,base).href;
   const esc = v => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const lazy = ["vendor/three.min","model-kit","models-first","models-world","planet","stage","qrcode","expedition","panorama","narration"];
+  const lazy = ["vendor/three.min","model-kit","models-first","models-world","planet","stage","qrcode","expedition","panorama","narration","world-captions"];
   // Kilobytes per site [photos + illustration + audio + poster, optional movie].
   // Measured from the bundled assets. Avoid a HEAD request per file on mobile.
   const sizes = [
@@ -25,7 +25,7 @@
     [859,1611],[778,1977],[1762,1649],[925,1576],[676,1420],[898,1681],[451,2416],[759,1502],[746,1263],[1251,1870],
   ];
   // Shared illustrations, globe imagery and assets linked in the page head.
-  const commonKB = 8977;
+  const commonKB = 9958;
   const mb = kb => (kb/1000).toFixed(1)+" MB";
   function shell() {
     const linked = [...document.head.querySelectorAll("script[src],link[href]")].map(e=>e.src||e.href).filter(s=>s.startsWith(base));
@@ -35,7 +35,7 @@
       "images/voyage-venice.webp","images/voyage-giza.webp","images/voyage-andes.webp","images/voyage-portrait.webp",
       "images/plate-giza.webp","images/exhibit-himeji.webp","images/solstice.webp",
       "images/planet-day.webp","images/planet-night.webp",
-      ...lazy.map(name=>"scripts/"+name+".js?v=13")
+      ...lazy.map(name=>"scripts/"+name+".js?v=14")
     ].map(full))];
   }
   function pack(s) {

@@ -28,6 +28,8 @@
   const filmFor = (id) => films.find((f) => f.id === Number(id));
   const pages = ['home','adventure','map','theater','quiz','book'];
   const library=window.Heritage;
+  const reader = id=>id<0 ? library.reading(-id) : byId(id);
+  const quizSites=library.entries.map(s=>library.reading(s.uid));
   let profile = "0";
   try {
     const saved = localStorage.getItem("tanken-profile");
@@ -84,7 +86,8 @@
   const icon = (name, size = 22, fill = "none") =>
     `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${window.ICONS[name]}</svg>`;
   const ruby = (s, y) => `<ruby>${s}<rt>${y}</rt></ruby>`;
-  const title = (s) => s.country && !/[一-龥]/.test(s.name)
+  const lessonText = (s, line) => s.uid ? library.guide(escaped(line)) : escaped(line);
+  const title = (s) => s.uid ? `<span class="abroad-name wh-title${s.name.length>18?" long":""}">${lessonText(s,s.name)}</span>` : s.country && !/[一-龥]/.test(s.name)
     ? '<span class="abroad-name">' + s.name.replaceAll("・", "・<wbr>") + "</span>"
     : ruby(s.name, s.kana);
   const kind = s => s.mixed ? "mixed" : s.nature ? "nature" : "culture";
@@ -112,7 +115,7 @@
     session,
     dialogBack,
     restoreFocus;
-  const atlas = library.install({record,icon,save,show,showPlace,escaped,siteBadge,out,sound,fx,panel,notify,shuffle});
+  const atlas = library.install({record,icon,save,showPlace,escaped,siteBadge,out,sound,notify});
   const explore = window.makeTrails({
     root, places, kind, icon, showPlace, byId, title, book, escaped, shuffle,
     save, record, earn, fx, sound, canSave: () => canSave,
@@ -514,15 +517,17 @@
     document.querySelector(".voice-caption")?.remove();
     speakerButton.innerHTML = icon("Volume2") + "よみあげ";
     speakerButton.removeAttribute("aria-pressed");
+    speakerButton.setAttribute("aria-pressed","false");
     speakerButton = null;
   }
   function guideCaption(clip, id, button) {
+    const key=id<0?"WorldCaptions":"Narration";
     const attach = () => {
-      if (clip !== speaking || !window.Narration?.[id]) return;
+      if (clip !== speaking || !window[key]?.[Math.abs(id)]) return;
       const label = document.createElement("p");
       label.className = "voice-caption";
       button.parentElement.after(label);
-      const lines = window.Narration[id];
+      const lines = window[key][Math.abs(id)];
       const update = () => {
         if (!label.isConnected) return;
         let line = 0;
@@ -532,12 +537,12 @@
       clip.addEventListener("timeupdate", update);
       update();
     };
-    if (window.Narration) return attach();
-    let script = document.querySelector("script[data-narration]");
+    if (window[key]) return attach();
+    let script = document.querySelector(`script[data-narration="${key}"]`);
     if (!script) {
       script = document.createElement("script");
-      script.dataset.narration = "";
-      script.src = "scripts/narration.js?v=13";
+      script.dataset.narration = key;
+      script.src = id<0 ? "scripts/world-captions.js?v=14" : "scripts/narration.js?v=14";
       script.onerror = () => script.remove();
       document.head.append(script);
     }
@@ -626,36 +631,35 @@
       dismiss();
   });
   function showPlace(id, back) {
-    const s = byId(id),
-      f = filmFor(s.id);
-    earn("seen", s.id);
+    const s = reader(id), f = filmFor(s.id);
+    if (s.uid) atlas.mark("seen",s); else earn("seen",s.id);
     sound.scene(s.nature ? "forest" : "book");
-    const already = has("stamps", s.id);
+    const already = atlas.has("stamps",s);
     show(
       "detail",
-      `<div class="place">
+      `<div class="place${s.uid?" wh-lesson":""}">
  <div class="place-art">
  ${book.gallery(s, "detail")}
  <div class="meta">${siteBadge(s)}<span>${s.year}年 とうろく</span></div>
  <h2 id="panelTitle" style="--title-length:${s.name.length}">${title(s)}</h2>
- <div class="address">${icon("MapPin", 20)}${s.where} ${!back ? `<button class="on-map" data-go="locate" data-id="${s.id}">ちずで見る</button>` : ""}</div>
+ <div class="address">${icon("MapPin", 20)}${escaped(s.where)} ${!back && !s.uid ? `<button class="on-map" data-go="locate" data-id="${s.id}">ちずで見る</button>` : ""}</div>
  <button class="open-study" data-go="study" data-id="${s.id}">
    ${icon("NotebookTabs", 28)}<span>もっと くわしく<small>${s.id === 28 ? "断面図で中の部屋を見てみよう" : "大きさ・広さ・ふしぎを しらべる"}</small></span>${icon("ChevronRight")}
  </button>
  <div class="watch-buttons">
  ${f ? button("watch", "30びょう アニメ", "CirclePlay", "tomato-btn", s.id) : ""}
- ${button("youtube", "YouTube で 見る", "ExternalLink", "outline", s.id)}
+ ${s.uid ? `<a class="btn outline" href="#globe-${s.uid}">${icon("Globe",18)}地球儀で見る</a>` : button("youtube", "YouTube で 見る", "ExternalLink", "outline", s.id)}
  </div>
  </div>
  <div class="place-text">
- <div class="tools">${heart(s)}${button("speak", "よみあげ", "Volume2", "soft", s.id)}</div>
- <h3>${s.lead}</h3>
- <p class="story">${s.story}</p>
- <div class="tip">${icon("Lightbulb", 26)}<p>${s.hint}${/えの 中|えを 見て/.test(s.hint) ? '<small class="illustration-hint">「イラスト」を おして みよう。</small>' : ""}</p></div>
+ <div class="tools">${s.uid ? atlas.favorite(s) : heart(s)}${button("speak", "よみあげ", "Volume2", "soft", s.id)}</div>
+ <h3>${lessonText(s,s.lead)}</h3>
+ <p class="story">${lessonText(s,s.story)}</p>
+ <div class="tip">${icon("Lightbulb", 26)}<p>${lessonText(s,s.hint)}${!s.uid && /えの 中|えを 見て/.test(s.hint) ? '<small class="illustration-hint">「イラスト」を おして みよう。</small>' : ""}</p></div>
  ${back ? button("back", "クイズに もどる", "ArrowLeft", "sunny") : button("challenge", already ? "もう一ど クイズ" : "クイズに ちょうせん！", "CircleQuestionMark", "sunny", s.id)}
- ${!back && page !== "mission" ? `<a class="trail-extra" href="#mission-${s.id}">${icon("Flag",18)}ここで ミッションに ちょうせん${icon("ChevronRight",16)}</a>` : ""}
- <p class="voice-credit">よみあげ　VOICEVOX Nemo（女声6）</p>
- ${atlas.registration(library.byLesson.get(s.id))}
+ ${s.uid && !back ? button("wh-facts","国・種類・登録年の クイズ","Earth","soft trail-extra",s.id) : !back && page !== "mission" ? `<a class="trail-extra" href="#mission-${s.id}">${icon("Flag",18)}ここで ミッションに ちょうせん${icon("ChevronRight",16)}</a>` : ""}
+ <p class="voice-credit">よみあげ　${s.uid ? out("movies/src/MEI-LICENSE.txt","HTS Voice Mei ／ MMDAgent Project Team") : "VOICEVOX Nemo（女声6）"}</p>
+ ${atlas.registration(s.uid ? s : library.byLesson.get(s.id))}
  </div>
  </div>`,
       back,
@@ -668,8 +672,8 @@
       b.innerHTML = initialLabel;
       return;
     }
-    // Use the same checked pronunciations on phones and computers.
-    const clip = new Audio("voices/" + id + ".m4a");
+    // Use the same recording on phones and computers.
+    const clip = new Audio(id<0 ? "voices/world/"+(-id)+".m4a" : "voices/"+id+".m4a");
     speaking = clip;
     speakerButton = b;
     b.setAttribute("aria-pressed", "true");
@@ -870,7 +874,7 @@
        `<button class="course ${key}" data-go="round" data-key="${key}"><span>${icon(i, 32)}</span><div><h2>${name}</h2><p>${sub}</p></div>${icon("ChevronRight")}</button>`,
    )
    .join("")}</div>
- <div class="quiz-side">${mascot}<h2>3D探検のスタンプ ${record.stamps.length} / ${places.length}</h2><p>世界遺産図鑑では、全${library.entries.length.toLocaleString("ja-JP")}件のクイズに挑戦できるよ。</p><a class="btn soft" href="#catalogue">図鑑を開く</a>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
+ <div class="quiz-side">${mascot}<h2>スタンプ ${record.stamps.length + record.atlas.stamps.length} / ${library.entries.length}</h2><p>世界遺産図鑑では、全${library.entries.length.toLocaleString("ja-JP")}件のクイズに挑戦できるよ。</p><a class="btn soft" href="#catalogue">図鑑を開く</a>${button("book", "スタンプちょう", "Stamp", "sunny")}</div></div></section>`;
   }
   function shuffle(arr) {
     const copy = arr.slice();
@@ -880,17 +884,35 @@
     }
     return copy;
   }
+  function factRound(id) {
+    const s=reader(id), labels={culture:"文化遺産",nature:"自然遺産",mixed:"複合遺産"};
+    function prompt(question,answer,values,why,hint) {
+      return {...s,question,why,hint,options:[answer,...shuffle([...new Set(values)].filter(v=>v!==answer)).slice(0,2)]};
+    }
+    const deck=[
+      prompt("どの 種類の 世界遺産かな？",labels[s.type],Object.values(labels),s.story,"ずかんで、とうろくされた 年の 左に ある マークを 見てね。"),
+      prompt("世界遺産に なった 年は？",s.year+"年",library.entries.map(v=>v.year+"年"),s.year+"年に 世界遺産に なったよ。","ずかんの「もっと くわしく」で 数字を 調べてみよう。")
+    ];
+    if(s.country!=="XX") {
+      const pool=Object.keys(library.countries).filter(c=>c!=="XX" && !s.codes.includes(c));
+      deck.unshift(prompt(s.codes.length>1?"いっしょに 守る 国の 一つは どこ？":"どの 国に ある？",
+        library.countries[s.country],pool.map(c=>library.countries[c]),s.pref+" に あるよ。","ずかんの 地図の ピンの 横に、国の 名前が あるよ。"));
+    }
+    session={key:"facts",id,deck,i:0,score:0,earned:0,single:false};
+    ask();
+  }
   function start(key, id) {
+    if (key==="facts") return factRound(id);
     const single = key === "one";
     const deck = single
-      ? [byId(id)]
+      ? [reader(id)]
       : shuffle(
-          places.filter((s) =>
+          quizSites.filter((s) =>
             key === "world" ? s.country : ["culture", "nature", "mixed"].includes(key) ? kind(s) === key : true,
           ),
         )
           .sort(
-            (a, b) => Number(has("stamps", a.id)) - Number(has("stamps", b.id)),
+            (a, b) => Number(atlas.has("stamps", a)) - Number(atlas.has("stamps", b)),
           )
           .slice(0, 5);
     session = { key, deck, single, i: 0, score: 0, earned: 0 };
@@ -908,26 +930,28 @@
       const opts = photo
         ? shuffle([
             s,
-            ...shuffle(places.filter((o) => o.id !== s.id)).slice(0, 2),
+            ...shuffle(quizSites.filter((o) => o.id !== s.id && o.kana!==s.kana)).slice(0, 2),
           ])
-        : s.options;
+        : s.uid ? shuffle(s.options) : s.options;
       session.choices = photo ? opts.map((o) => o.kana) : opts;
-      session.right = photo ? opts.indexOf(s) : s.correct;
+      session.right = photo ? opts.indexOf(s) : s.uid ? opts.indexOf(s.options[0]) : s.correct;
     }
+    const question = photo ? "この しゃしんの ばしょは どこ？" : lessonText(s,s.question);
+    const cloze = !photo && s.uid && key !== "facts";
     show(
       "quiz",
-      `<div class="task">
+      `<div class="task${s.uid?" wh-task":""}">
  <div class="step">${single ? "たんけんクイズ" : `だい ${i + 1} もん / ${deck.length} もん`}</div>
  <div class="quiz-columns">
   <div class="quiz-figure"><img src="${s.image}" alt="${photo ? "この ばしょは どこかな？" : s.kana}">
   <h3>${photo ? "どこかな？" : title(s)}</h3>
   ${button("hint", "ずかんを よむ", "BookOpen", "soft", s.id)}</div>
-  <div class="qa"><h2 id="panelTitle">${photo ? "この しゃしんの ばしょは どこ？" : s.question}</h2>
-  <div class="options">${session.choices.map((text, k) => `<button data-go="answer" data-id="${k}"><b>${k + 1}</b>${text}</button>`).join("")}</div>
+  <div class="qa"><h2 id="panelTitle">${cloze ? `<small>【 ？ 】に 入る ことばは？</small>${question.replace("【 ？ 】",'<span class="gap">【 ？ 】</span>')}` : question}</h2>
+  <div class="options">${session.choices.map((text, k) => `<button data-go="answer" data-id="${k}"><b>${k + 1}</b><span>${lessonText(s,text)}</span></button>`).join("")}</div>
   <div class="feedback" aria-live="polite"></div></div>
  </div>
  </div>`,
-      single ? () => showPlace(s.id) : null,
+      single || key==="facts" ? () => showPlace(s.id) : null,
     );
     session.wrong.forEach((k) => wrongMark(k));
   }
@@ -946,14 +970,14 @@
       session.wrong.push(k);
       wrongMark(k);
       sound.play("retry");
-      feedback.innerHTML = `<p>おしい！ ${session.wrong.length === 1 ? s.hint : s.lead}</p>
-        ${button("open-model","3Dで しらべる","Binoculars","soft",s.id)}`;
+      feedback.innerHTML = `<p>おしい！ ${lessonText(s,session.wrong.length === 1 || key === "facts" ? s.hint : s.lead)}</p>
+        ${s.uid ? button("hint","ずかんで しらべる","BookOpen","soft",s.id) : button("open-model","3Dで しらべる","Binoculars","soft",s.id)}`;
       return;
     }
     session.answered = true;
     $(".adv-resume", root)?.remove();
     if (!session.wrong.length) session.score++;
-    const fresh = earn("stamps", s.id);
+    const fresh = s.uid ? atlas.mark("stamps",s) : earn("stamps", s.id);
     if (fresh) session.earned++;
     sound.play(fresh ? "stamp" : "correct");
     const b = $$(".options button", panel)[k];
@@ -961,7 +985,7 @@
     $("b", b).innerHTML = icon("Check", 20);
     $$(".options button", panel).forEach((btn) => (btn.disabled = true));
     const caption = key === "photo" ? s.lead : s.why;
-    feedback.innerHTML = `<div class="win">${icon("BadgeCheck", 24)}${fresh ? "せいかい！ スタンプ ゲット！" : "せいかい！"}</div><p>${caption}</p>
+    feedback.innerHTML = `<div class="win">${icon("BadgeCheck", 24)}${fresh ? "せいかい！ スタンプ ゲット！" : "せいかい！"}</div><p>${lessonText(s,caption)}</p>
  ${single ? button("book", "スタンプを 見る", "Stamp", "sunny") : button("next", i + 1 < deck.length ? "つぎの もんだい" : "けっかを 見る", "ArrowRight", "primary")}`;
     $("[data-go=hint]", panel).hidden = true;
     fx.burst(b, s.id === 7 ? 0 : 36);
@@ -987,7 +1011,7 @@
       `<div class="paper"><div class="winner">${icon("Trophy", 62, "#ffdb44")}</div>
  <h2 id="panelTitle">${session.deck.length}もん クリア！</h2>
  <p>1かいで せいかいしたのは <b>${session.score}</b> もん。<br>あたらしい スタンプは <b>${session.earned}</b> こだよ！</p>
- <div class="prizes">${session.deck.map((s) => `<img src="${s.image}" alt="${s.kana}">`).join("")}</div>
+ <div class="prizes">${(session.key==="facts" ? session.deck.slice(0,1) : session.deck).map((s) => `<img src="${s.image}" alt="${s.kana}">`).join("")}</div>
  <div class="actions">${`<button class="btn outline" data-go="round" data-key="${session.key}">${icon("RotateCw")}もう一ど あそぶ</button>` + button("book", "スタンプちょう", "Stamp", "sunny")}</div></div>`,
     );
     fx.burst($(".winner", panel), 64);
@@ -1027,7 +1051,8 @@
  <p>画像生成やプログラムによるイラストとアニメは学習用のイメージです。建物の形、景色の組み合わせや縮尺は実際と異なります。首里城はかつての姿を描いています。</p>
  ${out("https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/index.html", "文化庁「日本の世界遺産一覧」")}
  <h3>動画・音声・記録</h3>
- <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。3D探検の${places.length}件に字幕付きの30秒アニメと図鑑の読み上げがあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
+ <p>追加の1,143件は Open JTalk と HTS Voice “Mei” で読み上げを作成しました。MMDAgent Project Team（名古屋工業大学）／ ${out("https://creativecommons.org/licenses/by/3.0/","CC BY 3.0")}・${out("movies/src/MEI-LICENSE.txt","ライセンス")}。話速と声の高さを調整しています。合成音声には読み違いが含まれることがあります。</p>
+ <p>海外の動画には英語などの作品もあります。YouTube は確認画面から外部サイトを開きます。広告や関連動画が表示されるため、大人の方と一緒にご覧ください。図鑑全件に読み上げがあります。3D探検の${places.length}件には字幕付きの30秒アニメもあります。再生ボタンを押すと音声が流れます。図鑑の解説は、耳で聞いてわかりやすいように一部言いかえています。</p>
  <p>お気に入り、読んだ場所、スタンプ、視聴やクイズの記録、ミッションの星はこのブラウザに保存します。端末間の同期はありません。</p>
  <h3>6つのランキング</h3>
  <p>図鑑の中で数値が分かるものを比べます。広さは登録面積、登録年は最初に世界遺産に登録された年です。高さ・標高・長さ・横幅は、各遺産の見どころから項目ごとに一例を選びました。写真と測定対象が異なることがあります。高さは下から上、標高は海面からの高さです。概数も含めて表示値で順位を決め、範囲や下限だけの値は除いています。</p>
@@ -1151,7 +1176,7 @@
         break;
       }
       case "study":
-        book.study(byId(id), detailReturn(id));
+        book.study(reader(id), detailReturn(id));
         break;
       case "open-model":
         if (dialogPage === "quiz") session.seeking = id;
@@ -1171,8 +1196,8 @@
         const previous = dialogBack;
         const scroll = panel.scrollTop;
         const studying = dialogPage === "study";
-        book.zoom(byId(id), () => {
-          if (studying) book.study(byId(id), previous);
+        book.zoom(reader(id), () => {
+          if (studying) book.study(reader(id), previous);
           else showPlace(id, previous);
           panel.scrollTop = scroll;
           $(".photo-view", panel)?.focus({ preventScroll: true });
@@ -1206,8 +1231,9 @@
         if (session?.seeking === id && !session.answered) ask(true);
         else start("one", id);
         break;
+      case "wh-facts": factRound(id); break;
       case "round":
-        start(key);
+        start(key,session?.id);
         break;
       case "hint":
         session.seeking = id;

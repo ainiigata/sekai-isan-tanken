@@ -113,13 +113,13 @@ function seconds(header) {
   assert.ok(ticks > 0 && scale > 0, "Empty track");
   return ticks / scale;
 }
-function checkMedia(file, title) {
+function checkMedia(file, title, credit = "VOICEVOX Nemo") {
   const bytes = uniqueFile(file);
   assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
   assert.ok(one(bytes, "mdat").length > 10000, "Missing media payload");
   const movie = one(bytes, "moov");
   const duration = seconds(one(movie, "mvhd"));
-  assert.ok(movie.includes(Buffer.from("VOICEVOX Nemo")), "Missing narration credit");
+  assert.ok(movie.includes(Buffer.from(credit)), "Missing narration credit: " + credit);
   if (title) {
     assert.ok(movie.includes(Buffer.from(title)), "Title does not match film registry");
     assert.ok(Math.abs(duration - 30) < 0.1, "Expected a 30-second film");
@@ -143,6 +143,7 @@ function checkMedia(file, title) {
     return codec;
   });
   assert.deepEqual(codecs.sort(), title ? ["avc1", "mp4a"] : ["mp4a"]);
+  return duration;
 }
 
 global.window = {};
@@ -209,30 +210,40 @@ check("HTML", () => {
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
   for (const script of ["scripts/places.js", "scripts/films.js", "scripts/world.js",
     "scripts/study-data.js", "scripts/study.js", "scripts/measures.js", "scripts/trails.js",
-    "scripts/heritage-data.js","scripts/heritage.js",
+    "scripts/heritage-data.js", "scripts/stories.js", "scripts/heritage.js",
     "scripts/questions.js", "scripts/adventure.js", "scripts/offline.js", "scripts/learning.js", "scripts/voyage.js"]) {
     assert.ok(scripts.includes(script) && scripts.indexOf(script) < scripts.indexOf("scripts/app.js"),
       script + " must load before app.js");
   }
+  for (const name of ["places", "study-data", "heritage-data", "stories"]) {
+    assert.ok(scripts.indexOf("scripts/" + name + ".js") < scripts.indexOf("scripts/heritage.js"),
+      name + " must load before heritage.js");
+  }
   assert.match(app, /window\.FILMS/);
 });
-check("Edition 13 assets", () => {
+check("Edition 14 assets", () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
   const versioned = ["styles/main.css", "styles/study.css", "styles/trails.css",
     "scripts/films.js", "scripts/sound.js", "scripts/measures.js"];
   for (const file of versioned) {
     assert.ok(refs.includes(file + "?v=10.1"), "Missing or stale " + file);
   }
-  const updated = ["scripts/map.js", "scripts/study.js",
+  const updated = ["scripts/map.js",
     "fonts/Mincho.woff2", "styles/folio.css", "styles/reader.css", "styles/exhibit.css", "scripts/voyage.js",
     "scripts/questions.js", "styles/adventure.css", "styles/learning.css", "styles/panorama.css", "styles/offline.css"];
   for (const file of updated) {
     assert.ok(refs.includes(file + "?v=12"), "Missing or stale " + file);
   }
-  for (const file of ["scripts/places.js","scripts/study-data.js","scripts/heritage-data.js","scripts/heritage.js",
-    "scripts/app.js","scripts/trails.js","scripts/adventure.js","scripts/learning.js","scripts/offline.js",
-    "scripts/world.js","styles/world.css","styles/planet.css","styles/heritage.css"]) {
+  for (const file of ["scripts/places.js", "scripts/study-data.js", "scripts/heritage-data.js",
+    "scripts/trails.js", "scripts/world.js", "styles/world.css", "styles/planet.css"]) {
     assert.ok(refs.includes(file + "?v=13"),"Missing or stale "+file);
+  }
+  for (const file of ["scripts/study.js", "scripts/stories.js", "scripts/heritage.js", "scripts/app.js",
+    "scripts/adventure.js", "scripts/learning.js", "scripts/offline.js", "styles/heritage.css"]) {
+    assert.ok(refs.includes(file + "?v=14"), "Missing or stale " + file);
+  }
+  for (const name of ["narration", "world-captions"]) {
+    assert.ok(app.includes("scripts/" + name + ".js?v=14"), "Stale caption loader: " + name);
   }
   assert.ok(text("styles/folio.css").includes("../fonts/Mincho.woff2?v=12"));
   assert.equal(read("fonts/Mincho.woff2").toString("ascii",0,4), "wOF2");
@@ -248,9 +259,9 @@ check("Edition 13 assets", () => {
   assert.deepEqual(chapters.map(([,id,key])=>[sites.find(s=>s.id===Number(id))?.name,key]),
     [["ベネチア","venice"],["ギザのピラミッド","giza"],["マチュ・ピチュ","andes"]]);
   for (const script of ["vendor/three.min", "model-kit", "models-first", "models-world",
-      "stage", "planet", "expedition", "panorama", "qrcode", "narration"]) {
-    assert.ok(text("scripts/"+script+".js").length);
-    assert.ok(text("scripts/offline.js").includes('"'+script+'"'), script+" missing from offline package");
+      "stage", "planet", "expedition", "panorama", "qrcode", "narration", "world-captions"]) {
+    if (!contentOnly || script !== "world-captions") assert.ok(text("scripts/"+script+".js").length);
+    assert.ok(offline.includes('"'+script+'"'), script+" missing from offline package");
   }
   for (const [,key] of text("scripts/panorama.js").matchAll(/key:"([a-z0-9_]+)"/g)) {
     assert.equal(read("panoramas/"+key+".webp").toString("ascii",8,12), "WEBP");
@@ -433,11 +444,12 @@ check("Six rankings and separate heritage types", () => {
 });
 const photos = Object.values(studies).flatMap((d) => d.photos);
 let htmlOut = "";
-const studyBook = window.makeStudyBook({
+const makeBook = () => window.makeStudyBook({
   all: sites, escaped: String, title: (s) => s.name,
   out: (url, label) => label + url, icon: () => "", button: () => "",
   show: (kind, html) => { htmlOut = html; }, panel: { addEventListener() {} },
 });
+const studyBook = makeBook();
 check("study registry", () => {
   assert.deepEqual(Object.keys(studies).map(Number), ids);
   assert.equal(new Set(sites.filter((s) => s.country).map((s) => s.country)).size, worldIds.length);
@@ -484,7 +496,9 @@ if (!failures.length) console.log("OK:", ids.length, "study pages,", photos.leng
 
 
 require("./scripts/heritage-data.js");
+require("./scripts/stories.js");
 require("./scripts/heritage.js");
+if (!contentOnly) require("./scripts/world-captions.js");
 const {entries,byUid,byLesson,countries,regions,search,cleanRecord} = window.Heritage;
 const worldCredits = text("world-photos.html");
 check("World Heritage List, December 2026", () => {
@@ -527,6 +541,75 @@ for (const s of entries) check("UNESCO "+s.uid,()=>{
   }
 });
 if (!failures.length) console.log("OK: 1,273 UNESCO properties, 1,143 new descriptions and photo credits, 1,172 reported areas.");
+
+const newUids = ascending(entries.filter(s => !s.id).map(s => s.uid));
+check("Atlas lesson registry", () => {
+  assert.deepEqual(ascending(Object.keys(window.WorldStories).map(Number)), newUids);
+  assert.equal(new Set(newUids.map(uid => window.WorldStories[uid][1])).size, 1143);
+  if (!contentOnly) {
+    assert.deepEqual(ascending(Object.keys(window.WorldCaptions).map(Number)), newUids);
+    const voices = fs.readdirSync(path.join(__dirname, "voices/world")).sort();
+    assert.deepEqual(voices, newUids.map(uid => uid + ".m4a").sort());
+  }
+});
+for (const uid of newUids) {
+  check("Atlas story " + uid, () => {
+    const s = window.Heritage.reading(uid);
+    assert.equal(s.uid, uid);
+    assert.equal(s.id, -uid);
+    assert.ok([s.lead, s.story, s.hint, s.question, s.why, s.whyQuestion, s.whyAnswer].every(nonempty),
+      "Missing reading, hint, quiz or follow-up");
+    assert.match(s.hint, /？$/);
+    assert.match(s.whyQuestion, /？$/);
+    assert.match(s.whyAnswer, /[。！]$/);
+    assert.doesNotMatch(s.story, /[\[\]]/u, "Unresolved quiz options");
+    assert.equal(s.options.length, 3);
+    assert.ok(s.options.every(nonempty));
+    assert.equal(new Set(s.options.map(option => option.trim())).size, 3, "Duplicate options");
+    assert.ok(Number.isInteger(s.correct) && s.correct >= 0 && s.correct < s.options.length);
+    assert.equal(s.question.split("【 ？ 】").length, 2, "Expected one quiz gap");
+    const filled = s.question.replace("【 ？ 】", s.options[s.correct]);
+    assert.ok(s.story.includes(filled) && filled.endsWith(s.why), "Answer differs from story");
+    const data = window.Heritage.studyData(s);
+    assert.deepEqual(data.lessons[0], [s.whyQuestion, s.whyAnswer]);
+    assert.equal(data.tryIt, s.hint);
+    assert.equal(data.photos[0].file, byUid.get(uid).image);
+  });
+  if (!contentOnly) check("Atlas reading " + uid, () => {
+    const s = window.Heritage.reading(uid);
+    const lines = window.WorldCaptions[uid];
+    const duration = checkMedia("voices/world/" + uid + ".m4a", null,
+      "HTS Voice Mei - MMDAgent Project Team (CC BY 3.0)");
+    // Match the complete sentence clips synthesized by movies/src/read_world.py.
+    assert.deepEqual(lines.map(line => line[1]), [s.lead, ...s.story.match(/[^。！？]+[。！？]?/gu)]);
+    assert.equal(lines[0][0], 0);
+    assert.ok(lines.every(([t], i) =>
+      Number.isFinite(t) && t < duration && (!i || t > lines[i - 1][0])), "Invalid caption time");
+  });
+}
+// Rebuild with Heritage loaded. Negative UNESCO keys share the book with the
+// original 130 positive lesson IDs, including the unrelated Giza lesson 28.
+check("Combined study book", () => {
+  const book = makeBook();
+  for (const id of [-28, -600, 28]) {
+    const s = id < 0 ? window.Heritage.reading(-id) : sites.find(site => site.id === id);
+    book.study(s, () => {});
+    assert.ok(!/undefined|NaN/.test(htmlOut), "Incomplete page for " + id);
+    assert.equal((htmlOut.match(/<option /g) || []).length, entries.filter(s => s.area).length - 1);
+    assert.equal(htmlOut.includes('class="plate-section"'), id === 28);
+    if (id < 0) {
+      for (const value of ["UNESCO " + s.uid, s.image, "world-photos.html#p" + s.uid, s.source,
+        book.read(s.hint,s), book.read(s.whyQuestion,s), book.read(s.whyAnswer,s)]) {
+        assert.ok(htmlOut.includes(value), "Missing " + value + " on page " + id);
+      }
+      assert.ok(htmlOut.includes('<option value="28"'));
+    } else {
+      assert.ok(htmlOut.includes('<option value="-28"'));
+    }
+  }
+});
+if (!failures.length) console.log("OK: 1,143 atlas stories, quizzes, observation hints, follow-ups and integrated study book.");
+if (!failures.length && !contentOnly) console.log("OK: 1,143 atlas audio guides and timed sentence captions.");
 if (failures.length) {
   console.error("Failed checks (" + failures.length + ")\n" + failures.join("\n"));
   process.exitCode = 1;

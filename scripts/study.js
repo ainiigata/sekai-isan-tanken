@@ -1,17 +1,22 @@
 "use strict";
 // The book and the research page share one photograph selection.
 window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel }) => {
-  const data = window.STUDY;
+  const data = Object.create(window.STUDY);
+  // The same layout renders both sets. Keep the 3D registry unchanged.
+  const extras = window.Heritage?.entries.filter(s=>!s.id).map(s=>window.Heritage.reading(s.uid)) || [];
+  for (const s of extras) data[s.id] = window.Heritage.studyData(s);
+  const numberOf = s=>s.uid ? "UNESCO "+s.uid : "No. "+exhibitNumber(s);
+  const credits = s=>s.uid ? "world-photos.html#p"+s.uid : "photos.html#p"+s.id+"-0";
   const format = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 8 });
   const number = (x) => format.format(x);
   const clean = (line) => escaped(line).replace(/\([ぁ-ゖァ-ヶー]+\)/gu, "");
-  const read = (line) => escaped(line).replace(
+  const read = (line, s) => s?.uid && !line.includes("(") ? window.Heritage.guide(escaped(line)) : escaped(line).replace(
     /([一-龥々〇ヶノ]+)\(([ぁ-ゖァ-ヶー]+)\)/gu, "<ruby>$1<rt>$2</rt></ruby>",
   );
   const current = new Map();
   const options = (s, withArt) => {
     const list = data[s.id].photos;
-    return withArt ? [...list, {
+    return withArt && !s.uid ? [...list, {
       art: true, file: s.art, caption: "イラストで えがいた " + s.kana,
     }] : list;
   };
@@ -28,23 +33,23 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
     const index = Math.min(current.get(s.id) ?? initial, list.length - 1);
     const p = list[index];
     const caption = read(p.caption);
-    const credit = p.exhibit ? "展示模型のイメージ図。実物とは形や縮尺が異なります。" :
+    const credit = s.uid ? out(p.credit,"画像の作者・出典・利用条件") : p.exhibit ? "展示模型のイメージ図。実物とは形や縮尺が異なります。" :
       p.art ? "学習用のイラストです" :
       `<a href="photos.html#p${s.id}-${index}" target="_blank" rel="noopener">写真　${escaped(p.artist)} ／ ${escaped(p.license)}</a>`;
-    const image = `<img src="${p.file}" alt="${clean(p.caption)}" decoding="async" ${p.exhibit ? 'data-exhibit="2"' : ""}>`;
+    const image = `<img src="${p.file}" alt="${clean(s.uid && p.caption===s.en ? s.name : p.caption)}" decoding="async" ${p.exhibit ? 'data-exhibit="2"' : ""}>`;
     const expanded = mode === "zoom" || mode === "studyZoom";
     const zoomButton = expanded ? `<button type="button" data-go="magnify" aria-pressed="false">${icon("ZoomIn", 18)}2ばい</button>` : "";
     const choices = `<div class="photo-switch" role="group" aria-label="えらんで 見くらべる">
       ${zoomButton}${list.length === 1 ? "" : list.map((photo, i) => `<button type="button" data-go="photo" data-id="${s.id}" data-key="${i}" aria-pressed="${index === i}" ${photo.exhibit ? 'class="exhibit-choice"' : ""}>${icon(photo.exhibit ? "Landmark" : photo.art ? "Pencil" : "Camera", 16)}${photo.exhibit ? "展示模型" : photo.art ? "イラスト" : "写真" + (data[s.id].photos.length > 1 ? " " + (i + 1) : "")}</button>`).join("")}
-      ${expanded ? "" : `<button type="button" class="try3d" data-go="open-model" data-id="${s.id}">${icon("Binoculars",16)}3D</button>`}
+      ${expanded || s.uid ? "" : `<button type="button" class="try3d" data-go="open-model" data-id="${s.id}">${icon("Binoculars",16)}3D</button>`}
     </div>`;
     const view = expanded ? `<div class="photo-full" tabindex="0" aria-label="大きくしたら ゆびで うごかそう">${image}</div>` :
       `<button class="photo-view" data-go="zoom" data-id="${s.id}" aria-label="${p.art ? "イラスト" : "しゃしん"}を 大きくする">
         <span aria-hidden="true" class="photo-haze" style="background-image:url('${p.file}')"></span>
         ${image}<span class="circle">${icon("ZoomIn", 20)}</span></button>`;
     const heading = mode === "detail" && !updating ?
-      `<div class="exhibit-locator"><span>${s.country ? "" : "日本　"}${escaped(s.pref)}</span><small>No. ${exhibitNumber(s)}</small></div>
-       <p class="exhibit-question">${s.id === 2 ? "外からは五重。中は何階？" : read(data[s.id].lessons[0][0])}</p>` : "";
+      `<div class="exhibit-locator"><span>${s.country ? "" : "日本　"}${escaped(s.uid ? s.region : s.pref)}</span><small>${numberOf(s)}</small></div>
+       <p class="exhibit-question">${s.id === 2 ? "外からは五重。中は何階？" : read(data[s.id].lessons[0][0],s)}</p>` : "";
     return `${heading}<figure class="photo-book${p.exhibit ? " exhibit-image" : ""}" data-mode="${mode}">
       ${view}${choices}
       <figcaption aria-live="polite">${caption}</figcaption>
@@ -89,10 +94,10 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
       <h3>${icon("Search")} <span>${read("数字(すうじ)で 見てみよう")}</span></h3>
       <dl>${d.stats.map(([name, value]) =>
         `<div><dt>${read(name)}</dt><dd>${read(value)}</dd></div>`).join("")}</dl>
-      <div class="analogy">${icon("Lightbulb", 25)}<p>${read(d.compare)}</p></div>
+      <div class="analogy">${icon("Lightbulb", 25)}<p>${read(d.compare,s)}</p></div>
     </div>`;
   }
-  const sites = all.filter((s) => data[s.id].area);
+  const sites = [...all,...extras].filter((s) => data[s.id].area);
   function comparison(s, other) {
     const pairs = [s, other].sort((a, b) => data[b.id].area.ha - data[a.id].area.ha);
     const [large, small] = pairs;
@@ -126,7 +131,7 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
       <summary>${icon("Grid2x2", 19)}ほかの ばしょと くらべる ${icon("ChevronDown", 19)}</summary>
       <label>くらべる あいて
         <select data-select="${s.id}">${sites.map((item) => item.id === s.id ? "" :
-          `<option value="${item.id}" ${item.id === choices[0].id ? "selected" : ""}>${escaped(item.kana)}</option>`).join("")}</select>
+          `<option value="${item.id}" ${item.id === choices[0].id ? "selected" : ""}>${escaped(item.uid ? item.name : item.kana)}</option>`).join("")}</select>
       </label>
       <div class="area-result" aria-live="polite">${comparison(s, choices[0])}</div>
     </details>` : "";
@@ -151,9 +156,9 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
     if (!unique.has(s.source)) unique.set(s.source, "世界遺産の登録情報");
     return `<details class="study-sources">
       <summary>正式な 名前と しらべた しりょう ${icon("ChevronDown", 18)}</summary>
-      <p>${escaped(s.official)}<br>${escaped(s.pref)} ・ ${s.year}年登録</p>
+      <p>${escaped(s.official)}<br>${escaped(s.pref)} ・ ${s.year}年登録${d.point ? "<br>"+escaped(d.point) : ""}</p>
       <ul>${[...unique.entries()].map(([url, label]) => `<li>${out(url, label)}</li>`).join("")}
-      <li>${out("photos.html#p" + s.id + "-0", "写真の作者・出典・利用条件")}</li></ul>
+      <li>${out(credits(s), "写真の作者・出典・利用条件")}</li></ul>
     </details>`;
   }
   // The Egyptian Ministry of Tourism and Antiquities describes the three
@@ -253,17 +258,17 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
       ...(d.area || s.id===34 ? [["area","広さ"]] : []),["study-sources","出典"],
     ];
     show("study", `<article class="research">
-      <div class="study-rule"><span>世界遺産図鑑　No. ${exhibitNumber(s)}</span>
+      <div class="study-rule"><span>世界遺産図鑑　${numberOf(s)}</span>
         <div role="group" aria-label="見出しに移動">${jumps.map(([key,label],i) =>
         `<button data-jump="${key}"><b>0${i+1}</b>${label}</button>`).join("")}</div>
       </div>
       ${s.id===28 ? plate(s) : `<header><span>${escaped(s.pref)}</span><h2 id="panelTitle" style="--title-length:${s.name.length}">${title(s)}</h2></header>`}
       <div class="study-lead">${gallery(s, "study")}${facts(s)}</div>
       <div class="discoveries">${d.lessons.map(([q, answer], i) => `<section>
-        <h3><span>${i + 1}</span>${read(q)}</h3>
-        <p>${read(answer)}</p>
+        <h3><span>${i + 1}</span>${read(q,s)}</h3>
+        <p>${read(answer,s)}</p>
       </section>`).join("")}</div>
-      <div class="field-note">${icon("Binoculars", 29)}<div><h3>きみも たんけん！</h3><p>${read(d.tryIt)}</p></div></div>
+      <div class="field-note">${icon("Binoculars", 29)}<div><h3>きみも たんけん！</h3><p>${read(d.tryIt,s)}</p></div></div>
       ${area(s)}${sources(s)}
       ${button("back", "おはなしに もどる", "ArrowLeft", "primary")}
     </article>`, back);

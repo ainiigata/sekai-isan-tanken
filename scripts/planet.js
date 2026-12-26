@@ -717,7 +717,7 @@
       $(".pg-arrival").innerHTML = `<div class="pg-feature">
         ${thumbnail(s)}<div><small>${esc(place(s))} ・ ${kind(s)}</small><h2>${name}</h2>
         <span>${s.year}年登録 ・ 東京から 約${distance} km</span></div>
-        </div>${s.note?`<p>${esc(s.note)}</p>`:""}<div class="pg-play">
+        </div>${s.note?`<p>${esc(window.Heritage.reading(s.uid).story)}</p>`:""}<div class="pg-play">
           <button class="pg-main" data-pg="fly">✈ 飛んでみる</button>
           ${s.id?`<a class="pg-gold" href="#explore-${s.id}">3Dでたんけん</a><a href="#study-${s.id}">図鑑</a>`:""}
           <a ${s.id?"":'class="pg-gold"'} href="#heritage-${s.uid}">詳しく見る</a>

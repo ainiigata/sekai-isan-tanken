@@ -40,7 +40,7 @@ window.Heritage = (() => {
     s.mixed = s.type === "mixed";
     s.area = window.STUDY[s.id]?.area?.ha || s.area;
     s.image = legacy ? window.STUDY[s.id].photos[0].file : s.photo ? "photos/world/"+s.uid+".webp" : "";
-    index.set(s.uid,normalize([s.name,s.kana,s.en,s.pref,keywords[s.uid],s.note,s.region,labels[s.type],
+    index.set(s.uid,normalize([s.name,s.kana,s.en,s.pref,keywords[s.uid],s.note,window.WorldStories[s.uid]?.[0],s.region,labels[s.type],
       ...s.codes.map(c=>aliases[c]),legacy?.name,legacy?.kana,legacy?.pref,legacy?.where,
       legacy?.official,legacy?.lead,legacy?.story].filter(Boolean).join("|")));
   }
@@ -62,31 +62,99 @@ window.Heritage = (() => {
   }));
   const coordinates = ([lon,lat])=> (lat<0?"南緯":"北緯")+Math.abs(lat).toFixed(2)+"°　"+(lon<0?"西経":"東経")+Math.abs(lon).toFixed(2)+"°";
   const map = s=>`<span class="wh-map" role="img" aria-label="${coordinates(s.pin)}の地図"><img src="images/land.svg" alt=""><i style="left:${(s.pin[0]+180)/3.6}%;top:${(90-s.pin[1])/1.8}%"></i></span>`;
+  // Add readings at display time so the spoken text and quiz answers stay identical.
+  const kana = {
+    宮殿:"きゅうでん",修道院:"しゅうどういん",大聖堂:"だいせいどう",聖堂:"せいどう",教会:"きょうかい",
+    神殿:"しんでん",寺院:"じいん",城壁:"じょうへき",要塞:"ようさい",塔:"とう",彫刻:"ちょうこく",
+    建築:"けんちく",建物:"たてもの",天井:"てんじょう",屋根:"やね",劇場:"げきじょう",階段:"かいだん",
+    広場:"ひろば",中庭:"なかにわ",庭園:"ていえん",部屋:"へや",倉庫:"そうこ",井戸:"いど",
+    運河:"うんが",水路:"すいろ",港町:"みなとまち",鉄道:"てつどう",鉱山:"こうざん",石炭:"せきたん",
+    景観:"けいかん",歴史:"れきし",地区:"ちく",旧市街:"きゅうしがい",地域:"ちいき",集落:"しゅうらく",
+    遺跡:"いせき",世界遺産:"せかいいさん",王国:"おうこく",帝国:"ていこく",文明:"ぶんめい",文化:"ぶんか",
+    古代:"こだい",中世:"ちゅうせい",時代:"じだい",世紀:"せいき",皇帝:"こうてい",兵士:"へいし",
+    商人:"しょうにん",職人:"しょくにん",貿易:"ぼうえき",先住民:"せんじゅうみん",人類:"じんるい",
+    仏教:"ぶっきょう",信仰:"しんこう",宗教:"しゅうきょう",儀式:"ぎしき",芸術:"げいじゅつ",壁画:"へきが",
+    砂丘:"さきゅう",砂漠:"さばく",渓谷:"けいこく",火山:"かざん",氷河:"ひょうが",高原:"こうげん",
+    山脈:"さんみゃく",山地:"さんち",岩山:"いわやま",地層:"ちそう",地下:"ちか",地面:"じめん",地球:"ちきゅう",
+    石灰岩:"せっかいがん",大理石:"だいりせき",化石:"かせき",海岸:"かいがん",河岸:"かがん",半島:"はんとう",
+    太陽:"たいよう",島々:"しまじま",熱帯:"ねったい",草原:"そうげん",森林:"しんりん",国立公園:"こくりつこうえん",
+    保護区:"ほごく",植物:"しょくぶつ",動物:"どうぶつ",家畜:"かちく",種類:"しゅるい",絶滅:"ぜつめつ",
+    進化:"しんか",自然:"しぜん",季節:"きせつ",景色:"けしき",様子:"ようす",場所:"ばしょ",想像:"そうぞう",
+    大切:"たいせつ",材料:"ざいりょう",工夫:"くふう",道具:"どうぐ",荷物:"にもつ",仲間:"なかま",人々:"ひとびと"
+  };
+  const words = new RegExp(Object.keys(kana).sort((a,b)=>b.length-a.length).join("|"),"gu");
+  const guide = escapedText => escapedText.replace(words,w=>`<ruby>${w}<rt>${kana[w]}</rt></ruby>`);
   const labelsByCriterion = [
-    "人間の創造力が生んだ傑作である",
-    "人々の交流から建築や町づくりの技術が広がった",
-    "ある時代の文化や文明を伝える貴重な証拠が残る",
-    "歴史の大切な時代を示す建物や景観がある",
-    "自然に合わせた暮らし方や土地・海の使い方を伝える",
-    "世界の歴史に残る出来事や信仰、芸術などと深く結びつく",
-    "特別な自然現象や、きわめて美しい景色が見られる",
-    "地球の歴史や大地ができるしくみを伝える",
-    "生き物が進化し、自然のつながりが変わる様子を示す",
-    "絶滅のおそれがある種など、多様な生き物の大切なすみかである"
+    "人の すばらしい 発想や 技から 生まれた 傑作だよ",
+    "人々が 出会い、建築や 町づくりの 技を 伝え合った ことが わかるよ",
+    "ある 時代の 文化や 文明を 知る 大切な 手がかりが 残っているよ",
+    "歴史が 大きく 動いた 時代の ことを、建物や 景色が 伝えているよ",
+    "自然に 合わせた 暮らし方や、土地や 海の 使い方が わかるよ",
+    "世界の 歴史に 残る 出来事や 信仰、芸術などと 深く 結びついているよ",
+    "おどろくような 自然の 力や、とくに 美しい 景色が 見られるよ",
+    "地球の 歴史や 大地が できる しくみを 知ることが できるよ",
+    "生き物が 進化したり、自然の つながりが 変わったりする 様子が わかるよ",
+    "絶滅しそうな 生き物など、さまざまな 生き物の 大切な すみかだよ"
   ];
   const digits = ["i","ii","iii","iv","v","vi","vii","viii","ix","x"];
-  const formatArea = n=>n.toLocaleString("ja-JP",{maximumFractionDigits:7});
+  // Only the reading and study controls use negative keys. Saved atlas data
+  // and direct links always refer to the positive UNESCO reference.
+  const readings = new Map();
+  function reading(uid) {
+    if (readings.has(uid)) return readings.get(uid);
+    const s = byUid.get(uid);
+    if (!s) return;
+    if (s.id) return lessons.get(s.id);
+    const [lead, original, hint, whyQuestion, whyAnswer, parts] = window.WorldStories[uid];
+    const tag = original.match(/\[([^\]]+)\]/);
+    const options = tag[1].split("/");
+    const story = original.replace(tag[0], options[0]);
+    const sentences = original.match(/[^。！？]+[。！？]?/gu);
+    const index = sentences.findIndex(v=>v.includes(tag[0]));
+    const gap = sentences[index].replace(tag[0], "【 ？ 】");
+    const question = (gap.length<19 && index ? sentences[index-1] : "") + gap;
+    const why = sentences[index].replace(tag[0],options[0]);
+    const place=s.uid===148 ? "エルサレム（ヨルダンが推薦）" : s.pref;
+    const item = {...s, id:-uid, kana:s.name, where:place, official:s.name+" ／ "+s.en,
+      lead, story, hint, question, why, options, correct:0, whyQuestion, whyAnswer, parts,
+      source:"https://whc.unesco.org/en/list/"+s.uid+"/"};
+    readings.set(uid,item);
+    return item;
+  }
+  function studyData(s) {
+    const [lon,lat]=s.pin;
+    const rad=Math.PI/180;
+    const hav=Math.sin((lat-35.68)*rad/2)**2 +
+      Math.cos(35.68*rad)*Math.cos(lat*rad)*Math.sin((lon-139.76)*rad/2)**2;
+    const km=Math.round(12742*Math.asin(Math.min(1,Math.sqrt(hav))));
+    const stats=[
+      ["世界遺産(せかいいさん)に なった 年",s.year+"年"],
+      ["東京(とうきょう)からの きょり","約(やく)"+km.toLocaleString("ja-JP")+" km"],
+      ...(s.parts>1 ? [["登録(とうろく)された 場所(ばしょ)の 数",s.parts+"か所"]] : []),
+      ...(s.codes.length>1 ? [["いっしょに 守る 国",s.codes.length+"か国"]] : []),
+      ["登録基準(とうろくきじゅん)の 数",s.criteria.length+"項目(こうもく)"]
+    ];
+    const point=s.uid===1567?"ティエプヴァル記念碑付近":s.uid===868?"ル・ピュイ大聖堂付近":"代表地点";
+    const compare="地球を ぐるりと 一周すると 約4万 km。東京から ここまでは、地球の 表面に そって 一番 短い 道を 行くと、一周の 約"+Number((km/400).toFixed(1))+"％だよ。";
+    const goals=s.criteria.map(i=>labelsByCriterion[i-1]).join("。")+"。";
+    const lessons=[[s.whyQuestion,s.whyAnswer],["世界遺産(せかいいさん)に えらばれた ポイントは？",goals]];
+    const sources=[["ユネスコ世界遺産センター（英語）",s.source],["登録基準の読み方と図鑑の出典","heritage-sources.html"]];
+    const area=s.area ? {ha:s.area,url:s.source,label:"この世界遺産として登録された範囲の合計"} : null;
+    return {stats,compare,lessons,tryIt:s.hint,sources,area,point:point+"　"+coordinates(s.pin),
+      photos:[{file:s.image,caption:scenes[s.uid]||s.en,credit:"world-photos.html#p"+s.uid}]};
+  }
   function reason(s) {
     return `<details class="wh-criteria"><summary>なぜ世界遺産になったの？ <small>登録基準 ${s.criteria.map(i=>"("+digits[i-1]+")").join(" ")}</small></summary>
-      <ul>${s.criteria.map(i=>`<li><b>(${digits[i-1]})</b> ${labelsByCriterion[i-1]}。</li>`).join("")}</ul></details>`;
+      <ul>${s.criteria.map(i=>`<li><b>(${digits[i-1]})</b> ${guide(labelsByCriterion[i-1])}。</li>`).join("")}</ul></details>`;
   }
   function install(api) {
-    const {record,icon,save,show,showPlace,escaped,siteBadge,out,sound,fx,panel,notify,shuffle}=api;
-    const has = (k,s)=>s.id ? record[k].includes(s.id) : record.atlas[k].includes(s.uid);
+    const {record,icon,save,showPlace,escaped,siteBadge,out,sound,notify}=api;
+    const has = (k,s)=>s.id>0 ? record[k].includes(s.id) : record.atlas[k].includes(s.uid);
     const mark = (key,s)=>{
-      if (has(key,s)) return true;
+      if (has(key,s)) return false;
       record.atlas[key].push(s.uid);
-      return save();
+      if (!save()) notify("このブラウザでは記録を保存できません");
+      return true;
     };
     const favorite = s=>`<button class="heart circle" data-go="wh-heart" data-id="${s.uid}" aria-label="${escaped(s.name)}をお気に入り" aria-pressed="${has("hearts",s)}">${icon("Heart",22)}</button>`;
     function toggle(uid) {
@@ -108,77 +176,12 @@ window.Heritage = (() => {
           <div class="art">${thumb(s)}${siteBadge(s)}
             ${has("stamps",s)?`<span class="collected">${icon("Check",17)}せいかい</span>`:""}</div>
           <div class="caption"><span class="loc">${icon("MapPin",16)}${escaped(countries[s.country])}${s.codes.length>1?" ほか":""}<small>${s.year}年</small></span>
-          <h3 class="${s.name.length>9?"long":""}">${escaped(s.name)}</h3><span class="hook">${escaped(s.note)}</span></div>
+          <h3 class="${s.name.length>9?"long":""}">${escaped(s.name)}</h3><span class="hook">${escaped(window.WorldStories[s.uid][0])}</span></div>
         </button>${favorite(s)}</article>`;
     }
-    function quiz(s){
-      const question = panel.querySelector(".wh-question");
-      let step=0;
-      const countriesPool=Object.keys(countries).filter(c=>c!=="XX" && !s.codes.includes(c));
-      const near=countriesPool.filter(c=>regions[c]===s.region);
-      const distractors=shuffle(near.length>1?near:countriesPool).slice(0,2);
-      const years=[...new Set(entries.map(e=>e.year))].filter(y=>y!==s.year);
-      const prompts=[
-        ["どの種類の世界遺産かな？",labels[s.type],Object.values(labels)],
-        ["何年に世界遺産になった？",s.year+"年",[s.year,...shuffle(years).slice(0,2)].map(y=>y+"年")]
-      ];
-      if (s.country!=="XX") prompts.unshift([s.codes.length>1?"登録に関わる国はどこ？":"どの国にある？",countries[s.country],[s.country,...distractors].map(c=>countries[c])]);
-      const questions=shuffle(prompts);
-      function render(){
-        const [text,answer,choices]=questions[step];
-        question.innerHTML=`<h3>${icon("CircleQuestionMark",22)} ${text}</h3>
-          <div>${shuffle(choices).map(c=>`<button>${escaped(c)}</button>`).join("")}</div>
-          <p role="status"></p>`;
-        question.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-          const status=question.querySelector("p");
-          if (b.textContent!==answer) {
-            b.disabled=true;
-            status.textContent="上の解説を見て、もう一度考えてみよう。";
-            sound.play("retry");
-            return;
-          }
-          question.querySelectorAll("button").forEach(btn=>btn.disabled=true);
-          b.classList.add("right");
-          const earned=!has("stamps",s);
-          const stored=mark("stamps",s);
-          sound.play(earned?"stamp":"correct");
-          fx.burst(b,16);
-          status.textContent="正解！ "+(stored?(earned?"スタンプをもらったよ！":"スタンプ獲得済み"):"このブラウザでは記録を保存できません");
-          if (step+1<questions.length){
-            const next=document.createElement("button");
-            next.textContent="もう1問 →";
-            next.onclick=()=>{step++;render();question.querySelector("button").focus();};
-            status.append(next);
-          }
-        });
-      }
-      render();
-    }
     function open(uid) {
-      const s=byUid.get(uid);
-      if (!s) return;
-      if (s.id) return showPlace(s.id);
-      mark("seen",s);
-      const place=s.uid===148?"エルサレム（ヨルダンが推薦）":s.pref;
-      const details=s.area?`<dt>登録面積</dt><dd>${formatArea(s.area)} ha</dd>`:"";
-      const point=s.uid===1567?"ティエプヴァル記念碑付近":s.uid===868?"ル・ピュイ大聖堂付近":"代表地点";
-      show("heritage",`<article class="wh-entry">
-        <header><span>${siteBadge(s)}　${s.year}年登録</span>${favorite(s)}</header>
-        <div class="wh-spread">
-          <div class="wh-heading"><p>${escaped(place)}</p><h2 id="panelTitle">${escaped(s.name)}</h2><small lang="en">${escaped(s.en)}</small></div>
-          <figure>${s.image?`<img class="wh-scene" src="${s.image}" alt="${escaped(scenes[s.uid] || s.name)}"><figcaption>${scenes[s.uid] || ""}${out("world-photos.html#p"+s.uid,"画像の出典・利用条件")}</figcaption>`:map(s)}</figure>
-          <div class="wh-info">
-            <p>${escaped(s.note)}</p>
-            <dl>${details}<dt>${point}</dt><dd>${coordinates(s.pin)}</dd></dl>
-            <a class="wh-depart" href="#globe-${uid}">${icon("Globe",22)}地球儀で見る ${icon("ArrowRight",19)}</a>
-          </div>
-        </div>
-        ${reason(s)}
-        <section class="wh-question" aria-label="確認クイズ"></section>
-        <footer>${out("https://whc.unesco.org/en/list/"+s.uid+"/","ユネスコの登録情報　No. "+s.uid)}
-          <a href="#book">${icon("Stamp",17)}スタンプ帳</a></footer>
-      </article>`);
-      quiz(s);
+      const item=reading(uid);
+      if (item) showPlace(item.id);
     }
     function registration(s) {
       return `<div class="wh-registration">${reason(s)}
@@ -186,7 +189,7 @@ window.Heritage = (() => {
         <div class="wh-reg-links"><a href="#globe-${s.uid}">${icon("Globe",17)}地球儀で見る</a>
         ${out("https://whc.unesco.org/en/list/"+s.uid+"/","ユネスコの登録情報　No. "+s.uid)}</div></div>`;
     }
-    return {has,card,open,toggle,registration};
+    return {has,mark,card,open,toggle,favorite,registration};
   }
-  return {entries,byUid,byLesson,countries,regions,search,cleanRecord,install,map};
+  return {entries,byUid,byLesson,countries,regions,search,reading,studyData,cleanRecord,install,map,guide};
 })();
