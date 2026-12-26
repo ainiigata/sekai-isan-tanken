@@ -31,7 +31,7 @@
     return [...new Set([
       ...linked, "index.html","photos.html","images/world.webp","images/land.svg","images/guide.webp",
       "images/emblem.svg","images/japan.webp","fonts/Maru.woff2?v=10.1","fonts/Pop.woff2?v=10.1",
-      ...lazy.map(name=>"scripts/"+name+".js?v=11")
+      ...lazy.map(name=>"scripts/"+name+".js?v=11.1")
     ].map(full))];
   }
   function pack(s) {

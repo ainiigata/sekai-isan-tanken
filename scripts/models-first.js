@@ -223,7 +223,7 @@ window.firstModel = function(id,t,h){
     const fuji=id===17,clr=fuji?0x4373a4:0x589448;
     N(12,j=>{const y=j*.4,r=4.68-j*.335;
       const color=j>=9&&fuji?white:clr;
-      const cut=Math.min(1,t*1.76);
+      const cut=Math.min(1,t*2.5);
       // Remove a sector of the mountain to expose the cross section without flattening it.
       h.mesh(0,y,0,'Cylinder',[r-.335,r,.4,32,1,false,p*cut/2,p*(2-cut)],color);
       if(cut>.96)B(0,y,-.06,2*r-.32,.399,.12,j>=9&&fuji?white:fuji&&j===3?brown:color);
@@ -232,7 +232,7 @@ window.firstModel = function(id,t,h){
       L(-.9,3.8,0,.5,1.54,0,.15,blue);L(.5,1.54,0,3.6,.66,0,.17,blue);
       N(9,i=>B(2.75+i*.16,.15,.04,.075,1.16,.12,0x81eeff));
       S(3.35,-.47,.38,1.27,.06,1,0x26d0da);
-      const u=Math.max(0,(t-.38)/.62);
+      const u=Math.max(0,(t-.40)/.60);
       const [x,y]=u<.33?[-.9+1.4*u/.33,3.8-2.26*u/.33]:u<.8?[.5+(u-.33)*3.1/.47,1.54-(u-.33)*.88/.47]:[3.6,.66-(u-.8)*5];
       bead(x,y,.28,0x2ccffe,.22);
     }else N(4,i=>{L(-3,.1,.12,1+i*.51,.35,.12,.13,ink);L(i-1,.26,.12,i-2,1.58+.42*i,.12,.105,sand);

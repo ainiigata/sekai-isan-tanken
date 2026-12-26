@@ -528,7 +528,7 @@
     if (!script) {
       script = document.createElement("script");
       script.dataset.narration = "";
-      script.src = "scripts/narration.js?v=11";
+      script.src = "scripts/narration.js?v=11.1";
       script.onerror = () => script.remove();
       document.head.append(script);
     }

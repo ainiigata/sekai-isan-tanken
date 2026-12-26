@@ -47,14 +47,16 @@
         cyl(0,1.95,0,1.045,1.045,.1,0xffcf44);
       }
     });
-    if(mode==="inside")return Diorama.build(id,t,(i,t,{box,line,cyl})=>{
-      const a=cyl(0,2.15,0,0,5,4.5,0xeebb62,4);a.rotation.y=Math.PI/4;
-      a.scale.z=.42;a.position.z=-.59;
-      box(0,-.31,0,7.15,.79,3.1,0xa76535);
-      for(const [x,y] of [[.35,1.9],[-.67,1.18],[-.39,-.37]])box(x,y,1.63,.92,.4,.22,0x36363e);
-      line(-2.68,1.28,1.64,-.39,-.37,1.64,.08,0x543f27);
-      line(-1.99,.81,1.64,.35,1.9,1.64,.09,0x82542b);
-      line(-1.25,1.18,1.64,-.67,1.18,1.64,.07,0x82542b);
+    if(mode==="inside")return Diorama.build(id,t,(i,t,{box,line,mesh})=>{
+      // Flat cut face at z=0 keeps the tunnels visible when the section rotates.
+      const cross=new THREE.Shape();
+      cross.moveTo(-3.55,0);cross.lineTo(3.55,0);cross.lineTo(0,4.5);cross.closePath();
+      mesh(0,0,-1.7,"Extrude",[cross,{depth:1.7,bevelEnabled:false}],0xf0bc64);
+      box(0,-.4,-.85,7.12,.8,1.7,0xa76535);
+      for(const [x,y] of [[.35,1.9],[-.54,1.12],[-.39,-.37]])box(x,y,.075,.86,.37,.15,0x36363e);
+      line(-2.67,1.12,.04,-.39,-.37,.04,.074,0x543f27);
+      line(-2.02,.70,.04,.35,1.9,.04,.085,0x82542b);
+      line(-1.22,1.12,.04,-.54,1.12,.04,.07,0x82542b);
     });
     const model=Diorama.build(id,t);
     if(pano){
@@ -88,7 +90,7 @@
     const partner=pairs.find(ns=>ns.includes(id))?.find(x=>x!==id) ||
       api.sites.find(o=>o.id!==id&&q[o.id][0]===category).id;
     const next=api.sites.find(o=>o.id===partner);
-    let t=({8:.94,28:.15,23:.24,29:.07,7:1,35:.21})[id]??.36;
+    let t=({2:0,8:.94,14:.76,17:.12,28:.07,23:.24,29:.07,7:1,35:.21})[id]??.36;
     const special=id===8?btn("repair","はしらを 直す",icon("Puzzle",17)):id===28?btn("inside","中の 部屋",icon("Eye",17)):"";
     const respect=[7,120,125].includes(id);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;

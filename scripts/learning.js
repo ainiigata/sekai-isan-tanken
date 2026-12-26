@@ -253,7 +253,7 @@
       if (!window.qrcode) {
         loadingQR ??= new Promise((resolve,reject) => {
           const js = document.createElement("script");
-          js.src = "scripts/qrcode.js?v=11";
+          js.src = "scripts/qrcode.js?v=11.1";
           js.onload = resolve;
           js.onerror = reject;
           document.head.append(js);
