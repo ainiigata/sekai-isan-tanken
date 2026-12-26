@@ -15,7 +15,7 @@ window.makeTrails = function ({
   const amount = n => n.toLocaleString("ja-JP", { maximumFractionDigits: 8 });
   const pic = (s, eager = false) => `<img ${eager ? "" : 'loading="lazy"'} decoding="async" src="${s.image}" alt="">`;
   const back = (to, label) => `<a class="tr-back" href="#${to}">${icon("ArrowLeft",18)}${label}</a>`;
-  const home = back("home", "ずかんへ");
+  const home = back("catalogue", "図鑑へ");
   const stage = s => record.trails[s.id] || 0;
   const done = s => stage(s) === 3;
   const total = () => places.reduce((sum,s) => sum + stage(s),0);

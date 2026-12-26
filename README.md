@@ -1,12 +1,18 @@
 # 世界遺産たんけん隊
 
-[図鑑を開く](https://ainiigata.github.io/sekai-isan-tanken/) ・ [せかいの たび](https://ainiigata.github.io/sekai-isan-tanken/#world) ・ [海外編の動画](https://ainiigata.github.io/sekai-isan-tanken/#world-films) ・ [6つのランキング](https://ainiigata.github.io/sekai-isan-tanken/#ranking) ・ [国別ミッション](https://ainiigata.github.io/sekai-isan-tanken/#missions)
+[旅の表紙](https://ainiigata.github.io/sekai-isan-tanken/#home) ・ [図鑑を開く](https://ainiigata.github.io/sekai-isan-tanken/#catalogue) ・ [せかいの たび](https://ainiigata.github.io/sekai-isan-tanken/#world) ・ [海外編の動画](https://ainiigata.github.io/sekai-isan-tanken/#world-films) ・ [6つのランキング](https://ainiigata.github.io/sekai-isan-tanken/#ranking) ・ [国別ミッション](https://ainiigata.github.io/sekai-isan-tanken/#missions)
 
 しば犬のポチと、日本27件・海外103件の**世界遺産130件**をめぐる写真ずかんです。実写写真246点と、大きさや年代などの数値データ392項目を収録しています。どの場所にも、詳しい学習ページ、読み上げ、30秒のアニメ、クイズがあります。
 
-まずは[厳島神社の3D模型](https://ainiigata.github.io/sekai-isan-tanken/#explore-8)で、潮を引かせてみましょう。水の下に何が見えますか？ 「上から」に切り替えたら、鳥居を支える柱が何本あるか数えてみてください。
+表紙で「水の都」「砂漠の遺跡」「天空の町」から旅を選び、「ポチと出発」を押すと、ベネチア、ギザ、マチュ・ピチュの展示が開きます。左右へのスワイプや章を選んだときの矢印キーでも切り替えられます。
 
-![富士山としば犬のポチ](images/japan.webp)
+![ベネチアの運河を眺める旅人としば犬のポチ](images/voyage-venice.webp)
+
+表紙の下にある「今日の探検」には、三つの入口があります。
+
+- [姫路城](https://ainiigata.github.io/sekai-isan-tanken/#explore-2)で「中をのぞく」を押し、外から見える屋根の数と中の階の数を比べてみましょう。
+- [ギザのピラミッド](https://ainiigata.github.io/sekai-isan-tanken/#study-28)で「外観」「断面」「真上」を切り替え、断面の番号を押して部屋と通路を調べましょう。
+- [チチェン・イッツァ](https://ainiigata.github.io/sekai-isan-tanken/#explore-67)で太陽を動かし、階段の横に光が連なる時刻を探しましょう。時刻は光と影の仕組みを示すための目安です。
 
 ## ポチの3Dたんけん
 
@@ -38,8 +44,8 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 
 ## あそびかた
 
-1. 「せかいへ！」を押し、地図の下の「アジア」「ヨーロッパ」「アフリカ」「南北アメリカ」「オセアニア」から行きたいエリアを選ぶと、地図が拡大します。地図の番号か、下の同じ番号の写真を押すと図鑑が開きます。「ぜんぶ」で世界全体に戻れます。
-2. 日本をめぐるには「日本の ちず」から地方を選びます。図鑑の「がいこく」では海外の写真だけを表示できます。サイコロは表示中の候補のうち、まだ読んでいない場所を優先します。
+1. 「地図」で地球儀を回してみましょう。平面の地図を見るには右上のメニューから「世界の地図」を開き、地図の下の「アジア」「ヨーロッパ」「アフリカ」「南北アメリカ」「オセアニア」から行きたいエリアを選ぶと、地図が拡大します。地図の番号か、下の同じ番号の写真を押すと図鑑が開きます。「ぜんぶ」で世界全体に戻れます。
+2. 日本をめぐるには右上のメニューにある「日本の地図」から地方を選びます。図鑑の「海外」では海外の写真だけを表示できます。サイコロは表示中の候補のうち、まだ読んでいない場所を優先します。
 3. 気になる写真を大きくしたら、「よみあげ」で解説を聞いてみましょう。地名の横の「ちずで見る」で場所を確かめられます。
 4. [どうがシアター](index.html#theater)には字幕付きのオリジナルアニメが全130本あります。種類や「まだ見ていない」作品で絞り込めます。どの図鑑にも関連する YouTube 動画へのリンクがあります。確認画面の先は外部サイトです。保護者の方と一緒にご覧ください。
 5. [たんけんクイズ](index.html#quiz)の「がいこくの 5もん」では、海外103件からスタンプのない場所を優先して5問が出ます。3択問題に正解すると、その場所のスタンプがもらえます。おまかせ、自然、文化、写真当ても各5問です。
@@ -274,10 +280,13 @@ ARとVRはHTTPSでWebXRに対応した機器で利用できます。ARでの平�
 
 写真の著作者と利用条件は[写真の出典](photos.html)に掲載しています。図鑑の「もっと くわしく」から、数値、身近な比較、二つの問い、観察課題、出典が読めます。[富士山の学習ページ](index.html#study-17)のように、各ページは `#study-内部ID` で直接開けます。
 
+表紙の3場面、姫路城の展示模型、ギザの断面図、チチェン・イッツァの夕景には OpenAI の画像生成を使いました。展示用のイラストや模型は観察の手がかりです。ギザの図では一部の部屋や通路を省略しています。建築の実際の姿は図鑑の写真や出典で確認できます。
+
 初期40件には OpenAI の画像生成によるイラスト、第3〜5弾の計90件にはオリジナルアニメの描画プログラムを用いた図を収録しました。景色の組み合わせ、建物や生きものの細部、縮尺は実物と異なります。首里城はかつての姿を描いています。地図は学習用に簡略化し、複数の地域からなる遺産では代表地点を示しました。動画のリンク先は各配信元が管理しています。視聴時に広告や関連コンテンツが表示されることがあります。
 
 - 地図は Natural Earth の [Admin 0](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) と [Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) を加工しました（[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/)）。
-- 書体は [Zen Maru Gothic](fonts/Maru-LICENSE.txt)、[Mochiy Pop One](fonts/Mochiy-LICENSE.txt) の文字を絞った版です。新しい漢字を追加する場合、収録されていない文字には端末の書体が使われます。
+- 地球儀では [NASA Earth Observatory の昼と夜の画像](images/planet-credits.md)を組み合わせ、画面上で雲と大気を描いています。
+- 書体は [Noto Serif CJK JP](fonts/Mincho-LICENSE.txt)、[Zen Maru Gothic](fonts/Maru-LICENSE.txt)、[Mochiy Pop One](fonts/Mochiy-LICENSE.txt) の文字を絞った版です。新しい漢字を追加する場合、収録されていない文字には端末の書体が使われます。
 - アイコンは [Lucide](scripts/icons-LICENSE.txt) とオリジナルの図案です。
 - 3Dの描画は [Three.js r160](scripts/vendor/three-LICENSE.txt)、コースのQRコードは [QR Code Generator](scripts/qrcode-LICENSE.txt) を使用しています。実写360°は [Poly HavenのCC0写真](panoramas/LICENSE.txt)を縮小し、WebPに変換しました。
 - 動画のナレーションと図鑑の読み上げには [VOICEVOX Nemo](https://voicevox.hiroshiba.jp/nemo/)（女声6）を使用しました。[利用規約](https://voicevox.hiroshiba.jp/nemo/term/) に従い、音声を含む動画などを別の場所で使用する際にも「VOICEVOX Nemo」の表記を添えてください。

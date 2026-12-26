@@ -1,7 +1,7 @@
 // One question per site. Diagrams are schematic, not survey data.
 window.firstLabels = {
  1:['外から','中の はしら','屋根を 外すと、まんなかに どんな 木が 見える？'],
- 2:['おもて','中の ゆか','そとからは 5そう。中の ゆかを 下から 数えよう。'],
+ 2:['外観','断面','そとからは 5そう。中の ゆかを 下から 数えよう。'],
  3:['海べ','山の てっぺん','黄色い しるしを 山の 上へ。木の 高さに 注目！'],
  4:['葉っぱ','土の 中','青い 雨つぶは 落ち葉の 下で どこへ 行く？'],
  5:['はしら','よこ木','柱の 間に 木を 通そう。下から 見ると 何の 形？'],
@@ -73,31 +73,21 @@ window.firstModel = function(id,t,h){
     bead(x+.45,y+.19,z,gold,.08);bead(x+.34,y+.25,z+.18,ink,.04);
   }
   switch(id){
-  case 1:case 2:{
+  case 2: himejiKeep(h,t);break;
+  case 1:{
     land(0,0xb9d275);forest();
-    const castle=id===2,base=castle?.92:.3;
+    const base=.3;
     C(0,base/2,0,3.04,3.7,base,grey,4).rotation.y=p/4;
-    if(!castle)C(0,2.8,0,.105,.17,5.3,gold);
-    const levels=castle?6:5;
-    N(levels,i=>{
-      const w=(castle?4.05:3.6)-i*.4,y=base+i*(castle?.7:.9);
+    C(0,2.8,0,.105,.17,5.3,gold);
+    N(5,i=>{
+      const w=3.6-i*.4,y=base+i*.9;
       B(0,y,0,w,.10,w*.77,brown);
       sides.forEach(a=>sides.forEach(b=>C(a*w*.39,y+.38,b*w*.29,.063,.077,.76,brown,8)));
-      if(castle){
-        B(0,y+.33,-w*.35,w,.65,.08,white);
-        sides.forEach(a=>B(a*w*.49,y+.33,0,.1,.66,w*.7,white));
-        if(t<.88){
-          B(w*.5*t,y+.33,w*.36,w*(1-t),.64,.10,white);
-          N(4,j=>{if(j/4>=t)B(w*(j/4-.375),y+.35,w*.36+.06,.16,.23,.035,ink)});
-        }
-        if(i!==2)roof(0,y+.68,-t*w*.46,w,w*.89*(1-t*.91));
-      }else{
-        B(0,y+.35,-w*.26,w*.9,.66,.08,clay);
-        if(i===0)N(4,(j,a)=>bead(.38*cos(a),base+.19,.38*sin(a),sand,.14));
-        roof((-1)**i*t*2.8,y+.79,-t*1.4,w,w);
-      }
+      B(0,y+.35,-w*.26,w*.9,.66,.08,clay);
+      if(i===0)N(4,(j,a)=>bead(.38*cos(a),base+.19,.38*sin(a),sand,.14));
+      roof((-1)**i*t*2.8,y+.79,-t*1.4,w,w);
     });
-    if(!castle)N(6,i=>C(0,5.12+i*.095,0,.21-.016*i,.21-.016*i,.05,gold));
+    N(6,i=>C(0,5.12+i*.095,0,.21-.016*i,.21-.016*i,.05,gold));
     break;
   }
   case 3:
@@ -420,3 +410,238 @@ window.firstModel = function(id,t,h){
     K(0,4.89,0,.79,1.57,0xa38f6e);break;
   }
 };
+
+// Batch the masonry, mouldings and roof tiles into one coloured surface.
+// Both study models also work in the software renderer without texture files.
+window.ExhibitMesh = function(root) {
+  const vertices=[], colors=[], cache=new Map();
+  let section=Infinity;
+  function face(color,...points){
+    if(section!==Infinity){
+      const clipped=[];
+      let p=points.at(-1);
+      for(const q of points){
+        if((p[2]>section)!==(q[2]>section)){
+          const a=(section-p[2])/(q[2]-p[2]);
+          clipped.push([p[0]+(q[0]-p[0])*a,p[1]+(q[1]-p[1])*a,section]);
+        }
+        if(q[2]<=section)clipped.push(q);
+        p=q;
+      }
+      points=clipped;
+    }
+    if(points.length<3)return;
+    if(!cache.has(color))cache.set(color,new THREE.Color(color));
+    const {r,g,b}=cache.get(color);
+    for(let j=2;j<points.length;j++){
+      vertices.push(...points[0],...points[j-1],...points[j]);
+      colors.push(r,g,b,r,g,b,r,g,b);
+    }
+  }
+  function box(x,y,z,w,h,d,col,bevel=0){
+    const corners=[[-1,1],[1,1],[1,-1],[-1,-1]];
+    const lo=corners.map(([a,b])=>[x+w*.5*a,y-h*.5,z+d*.5*b]);
+    const hi=corners.map(([a,b])=>[x+(w*.5-bevel)*a,y+h*.5,z+(d*.5-bevel)*b]);
+    corners.forEach((_,i)=>{
+      const j=(i+1)%4;
+      face(col,lo[i],lo[j],hi[j],hi[i]);
+    });
+    face(col,...hi);face(col,...lo.reverse());
+  }
+  // u is to the right along the facade, v is out from its centre.
+  function facade(x,z,side) {
+    const ca=[1,0,-1,0][side],sa=[0,1,0,-1][side];
+    return (u,y,v)=>[x+ca*u+sa*v,y,z+ca*v-sa*u];
+  }
+  function finish(){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    geometry.computeVertexNormals();
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.88});
+    const building=new THREE.Mesh(geometry,material);
+    building.castShadow=building.receiveShadow=true;
+    root.add(building);
+    vertices.length=colors.length=0;
+    return building;
+  }
+  return {face,box,facade,finish,cut:z=>{section=z}};
+};
+
+function himejiKeep(h,t) {
+  const {root,cyl,ball,line,rock}=h,{face,box,facade,cut,finish}=ExhibitMesh(root);
+  const cream=0xfff8e9, wood=0x835035, dark=0x47311f, tiles=0x354056,
+    edge=0xbfc9d3,roofCap=0x232c3b,plaster=0xeee8df;
+  const signs=[-1,1],sides=[0,1,2,3];
+  const stones=[0x958571,0x7b7061,0x776957,0xa9987f,0x695e51,0x938372,0xb6a586,0x716b61];
+  let seed=177;
+  function random(){seed=seed*16807%2147483647;return seed/2147483647}
+  const choose=list=>list[Math.floor(random()*list.length)];
+  function wall(x,z,y0,y1,w,d,batter){
+    const n=Math.ceil((y1-y0)/.24);
+    box(x,(y0+y1)/2,z,w+2*batter,y1-y0,d+2*batter,0x4b443d,batter);
+    for(const side of sides){
+      const p=facade(x,z,side);
+      for(let j=0;j<n;j++){
+        const a=j/n,b=(j+1)/n,l=(side%2?d:w)*.5+(1-a)*batter;
+        const v=(side%2?w:d)*.5+(1-a)*batter;
+        const low=y0+(y1-y0)*a,high=y0+(y1-y0)*b-.012;
+        let u=-l;
+        while(u<l-.04){
+          const end=Math.min(l,u+.21+random()*.38),out=.012+random()*.028;
+          const x1=u*(1-batter/n/l),x2=end*(1-batter/n/l);
+          const rise=random()*.024,slope=out+v-batter/n;
+          face(choose(stones),p(u,low,v+out),p(end-.018,low,v+out),p(x2-.03,high-rise,slope),p(x1+.014,high,slope));
+          u=end;
+        }
+      }
+    }
+  }
+  function facadeWindows(x,z,y,w,d,h,count,warm){
+    for(const side of sides){
+      const p=facade(x,z,side),width=side%2?d:w,v=(side%2?w:d)/2;
+      const n=side%2?Math.ceil(count*.74):count;
+      for(let i=0;i<n;i++){
+        const u=width*.9*((i+.5)/n-.5),r=Math.min(.12,width*.225/n),a=y+h*.27,b=y+h*.75;
+        const pane=(left,right,depth,color)=>face(color,p(left,a,depth),p(right,a,depth),p(right,b,depth),p(left,b,depth));
+        pane(u-r,u+r,v+.008,0x332c28);
+        const glow=warm&&((i+side)%3!==1);
+        for(let j=-1;j<=1;j++)pane(u+(j*.61-.19)*r,u+(j*.61+.19)*r,v+.012,glow?0xffbd53:0x967655);
+      }
+    }
+  }
+  // Broad hip roofs with shallow tile channels and lifted, white-trimmed eaves.
+  function roof(x,z,y,w,d,height,ridge=0,collar=0){
+    const W=w/2,D=d/2,tip=Math.min(height*.45,.14);
+    for(const side of sides){
+      const p=facade(x,z,side),end=side%2,span=end?D:W,v=end?W:D;
+      const n=Math.ceil(span*15);
+      function section(u,up){
+        const X=u*(span+((end?collar:ridge)-span)*up);
+        const V=v+((end?ridge:collar)-v)*up;
+        return p(X,y+height*(.65*up+.35*up*up)+tip*(u**6)*(1-up),V);
+      }
+      for(let j=0;j<n;j++){
+        const u=2*j/n-1,r=2*(j+1)/n-1;
+        const a=section(u,0),b=section(r,0);
+        const down=(p,a)=>[p[0],p[1]-a,p[2]];
+        face(cream,down(a,.072),down(b,.072),b,a);
+        face(roofCap,down(a,.024),down(b,.024),b,a);
+        for(const k of [0,.50]){
+          const l=section(u,k),m=section(r,k),v=section(r,k+.50),w=section(u,k+.50);
+          face(j%2?tiles:0x44516a,l,m,v,w);
+          const e=section(u+.013,k),g=section(u+.013,k+.50);
+          face(j===0?edge:0x708096,[l[0],l[1]+.008,l[2]],[e[0],e[1]+.008,e[2]],[g[0],g[1]+.008,g[2]],[w[0],w[1]+.008,w[2]]);
+        }
+      }
+    }
+    if(collar)return;
+    box(x,y+height,z,Math.max(.14,ridge*2+.13),.088,.10,roofCap);
+    for(const s of signs)box(x+s*ridge,y+height+.075,z,.088,.16,.08,tiles,.019);
+  }
+  function gable(x,z,y,w,h,side){
+    const p=facade(x,z,side);
+    face(cream,p(-w,y,0),p(w,y,0),p(0,y+h,0));
+    for(let j=-3;j<=3;j++){
+      const x=j*w*.105;
+      face(wood,p(x-.017,y+.02,.012),p(x+.017,y+.02,.012),p(x+.017,y+h*.45,.012),p(x-.017,y+h*.45,.012));
+    }
+    for(const s of signs){
+      const points=(u,v,off)=>p(s*w*u,y+h*(1-u)**1.35+off,v);
+      for(let j=0;j<6;j++){
+        const a=j/6,b=(j+1)/6;
+        face(tiles,points(a,.12,.066),points(b,.12,.066),points(b,-.42,.066),points(a,-.42,.066));
+        face(roofCap,points(a,.12,.066),points(b,.12,.066),points(b,.12,.011),points(a,.12,.011));
+        face(edge,points(a,.12,.011),points(b,.12,.011),points(b,.12,-.023),points(a,.12,-.023));
+      }
+    }
+  }
+  function turret(x,z,y,w,d,levels){
+    for(let i=0;i<levels;i++){
+      const a=y+.49*i,W=w-.24*i,D=d-.22*i;
+      box(x,a+.25,z,W,.50,D,plaster);
+      facadeWindows(x,z,a,W,D,.46,Math.round(W*2.4),false);
+      roof(x,z,a+.46,W+.41,D+.42,i===levels-1?.43:.31,W*.27);
+    }
+  }
+  cyl(0,-.1,0,5.36,5.48,.26,0x534d40,80);
+  wall(.9,-.35,.02,2,3.7,3.26,.53);
+  wall(-2.14,-.86,.03,1.52,2.01,3.54,.40);
+  wall(-2.08,1.55,.03,1.12,2.27,1.45,.36);
+  wall(.5,2.27,.03,.74,4.58,.88,.35);
+  wall(.25,-2.8,.03,1.22,2.95,1.06,.27);
+  turret(-2.22,-1.88,1.52,1.50,1.22,3);
+  turret(-2.2,.15,1.52,1.66,1.39,3);
+  turret(-2.06,1.63,1.12,1.71,1.05,2);
+  turret(.31,-2.8,1.22,2.99,.95,1);
+  turret(.5,2.34,.74,4.67,.74,1);
+  turret(-2.18,-.84,1.52,.98,1.34,1);
+  for(const s of signs){
+    box(-.79+s*.48,.43,3.15,.16,.86,.41,plaster);
+    box(-.79+s*.197,.43,3.16,.38,.84,.29,wood);
+    for(let j=0;j<4;j++)box(-.79+s*(.04+j*.1),.45,3.314,.024,.79,.024,dark);
+  }
+  box(-.79,.83,3.16,1.13,.1,.46,dark);
+  roof(-.79,3.14,.93,1.58,.92,.34,.48);
+  for(let j=0;j<5;j++)box(-.79,.14-.026*j,3.56+.15*j,1.12,.07,.16,0xb7ad98);
+  // A cross section of the main keep. Fold back the shell, preserving
+  // the inside floors and the two main posts up to the fifth floor.
+  const X=.90,Z=-.35;
+  const floors=[2,2.73,3.39,3.96,4.65,5.31,5.98];
+  const widths=[3.58,3.39,2.78,2.78,2.28,1.78];
+  {
+    for(let i=0;i<6;i++){
+      const w=widths[i],b=floors[i],h=floors[i+1]-b;
+      box(X,b+.045,Z-.42,w-.04,.088,.95,wood);
+      box(X,b+.055,Z+.065,w-.04,.055,.048,i===2?0xffb71d:0xffd082);
+      box(X,b+h*.50,Z-.60,w-.12,h,.05,0x66412f);
+      for(const s of signs)box(X+s*(w*.5-.14),b+.50*h,Z-.08,.088,h,.105,wood);
+      if(i<5)for(let j=0;j<7;j++)box(X+(i%2?1:-1)*(.65-j*.072),b+.11+j*.08,Z-.18,.115,.065,.25,0xe2a060);
+    }
+    for(const s of signs)box(X+s*.32,3.67,Z-.32,.14,3.34,.14,0xb9763a);
+  }
+  finish();
+  // Only the shell is cut. Reuse the floors, trees and outbuildings.
+  let shell;
+  root.userData.updateExhibit=value=>{
+    if(shell)Diorama.dispose(shell);
+    cut(Z+2.08*(1-value));
+    for(let i=0;i<6;i++){
+      const y=floors[i],w=widths[i],d=w*.86,h=floors[i+1]-y;
+      box(X,y+h/2,Z-d/2+.04,w,h,.08,plaster);
+      box(X,y+h/2,Z+d/2-.04,w,h,.08,cream);
+      for(const s of signs)box(X+s*(w/2-.04),y+h/2,Z,.08,h,d,cream);
+      if(i!==2){
+        facadeWindows(X,Z,y,w,d,h,Math.round(w*2.24),true);
+        const H=[.24,.75,0,.29,.27,.63][i],collar=(widths[i+1]||0)*.49;
+        roof(X,Z,y+h-.055,w+.61,d+.57,H,collar||w*.31,collar*.86);
+        if(i!==0){
+          for(const s of signs){
+            if(i===3){
+              for(const k of signs)gable(X+k*.75,Z+s*(d/2+.22),y+h,.58,.41,s>0?0:2);
+            }else gable(X,Z+s*(d/2+.22),y+h,w*.38,H*.89,s>0?0:2);
+            if(i===1||i===4)gable(X+s*(w/2+.22),Z,y+h,d*.35,H*.89,s>0?1:3);
+          }
+        }
+      }
+    }
+    cut(Infinity);
+    shell=finish();
+  };
+  root.userData.updateExhibit(t);
+  for(let i=0;i<65;i++){
+    const a=i*2.4,r=4.55+random()*.45;
+    if(Math.abs(r*Math.cos(a)+.79)<.72&&Math.sin(a)>0)continue;
+    const m=rock(r*Math.cos(a),.087,r*Math.sin(a),.25+random()*.25,choose(stones));
+    m.scale.y=.47+random()*.6;m.rotation.y=a;
+  }
+  for(const [x,z,s] of [[-3.7,-1.9,1.4],[-3.85,1,1.67],[-2.71,3.15,1.24],[1.95,3.57,.93],[3.55,1.5,1.68],[3.56,-1.88,1.31],[.22,-4.04,1.28]]){
+    line(x,.03,z,x-.14,s,z,.067,0x493526);
+    for(let i=0;i<7;i++){
+      const a=i*2.46,b=s*(.38+i*.103),r=s*.42*(1-i*.094);
+      const u=x-.14+r*Math.cos(a),v=z+r*Math.sin(a);
+      line(x-.1,b-.23,z,u,b,v,.034,0x533822);
+      ball(u,b,v,s*.31,s*.108,s*.27,choose([0x5d712d,0x677e38,0x3a571e,0x394a23]));
+    }
+  }
+}

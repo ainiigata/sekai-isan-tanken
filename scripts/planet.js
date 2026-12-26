@@ -211,35 +211,52 @@
     const byId = id => sites.find(s => s.id === id);
     const region = site => site.country ? window.tripRegions.findIndex(r => r.codes.includes(site.country))+2 : 1;
     const kind = s => s.mixed ? "複合遺産" : s.nature ? "自然遺産" : "文化遺産";
-    let selected = byId(api.read("lastFlight",null)) || byId(17);
+    let selected = byId(17), opener = true;
     let area = 0, list = sites, night = false, cloudy = true, flying = null, route = null;
-    let lon = regions[0][1], lat = regions[0][2], zoom = 1;
-    root.innerHTML = `<section class="wrap pg-wrap">
-      ${nav("ポチの 3D地球ぎ","3D博物館","#museum")}
-      <div class="pg-regions" role="group" aria-label="ちいきを えらぶ">
+    let lon = 136, lat = 4, zoom = 1;
+    const rail = [
+      ["globe","地球儀","M12 2a10 10 0 1 0 .01 0 M12 2c-7 5-7 15 0 20 7-5 7-15 0-20 M2 12h20 M4 6.5h16 M4 17.5h16"],
+      ["catalogue","図鑑","M12 5Q8 2 1 4v16q6-2 11 1 5-3 11-1V4Q16 2 12 5v16"],
+      ["adventure","3D","M2 6.5 12 1l10 5.5v11L12 23 2 17.5z M2 6.5 12 12l10-5.5 M12 12v11"],
+      ["quiz","クイズ","M12 2a10 10 0 1 0 .01 0 M9 9c.4-4 6-4 6 0 0 2-3 2.5-3 5 M12 17v.1"],
+      ["passport","記録","M2 21h20 M4 17v-6h3v6z M11 17V7h3v10z M18 17V3h3v14z"]
+    ];
+    root.innerHTML = `<section class="pg-wrap pg-earth pg-intro">
+      <div class="pg-sky pg-stage">
+        <div class="pg-stars"></div>
+        <div class="pg-aura"></div>
+        <canvas class="pg-render" aria-hidden="true"></canvas>
+        <canvas class="pg-pins" aria-label="地球儀。矢印キーで回し、プラスとマイナスで拡大・縮小。下の一覧からも選べます。" tabindex="0"></canvas>
+        <div class="pg-haze"></div><div class="pg-sun"></div>
+        <div class="pg-rail">${rail.map(([hash,name,path])=>`<a href="#${hash}" ${hash==="globe"?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${name}</a>`).join("")}</div>
+        <div class="pg-hero">
+          <h1>地球を回して、<br>旅に出よう。</h1><p>世界遺産&ensp;${sites.length}件</p>
+          <button data-pg="start"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M1 5 5 4l12 3 9-5q5-2 5 1.5C30 6 24 8 21 11l-2 11-3 1-3-9-7 3-4-1 3-3-4-4 3-1 5 2 2-1z"/></svg>日本から出発</button>
+        </div>
+        <div class="pg-preview"></div>
+        <div class="pg-zoom"><button data-pg="plus" aria-label="拡大">＋</button><button data-pg="minus" aria-label="縮小">−</button></div>
+        <button class="pg-skip" data-pg="skip" hidden>飛ばす ≫</button>
+        <button data-pg="overview" class="pg-back">← 最初の景色</button>
+        <button data-pg="directory" class="pg-directory-button">行き先を探す ↓</button>
+      </div>
+      <div class="wrap pg-directory">
+      <div class="pg-strip">
+        <span>⚑ 3Dで行った場所 ${visited.size} / ${sites.length}</span>
+        <div class="pg-weather"><button data-pg="night" aria-pressed="false">☀ 昼</button><button data-pg="cloud" aria-pressed="true">☁ 雲</button><button data-pg="reset">全体</button></div>
+        <div><a href="#map">日本の地図</a><a href="#world">世界の地図</a><a href="#museum">3D博物館</a></div>
+      </div>
+      <div class="pg-regions" role="group" aria-label="地域">
         ${regions.map(([label],i) => `<button type="button" data-region="${i}">${i ? label : "ぜんぶ"}<b></b></button>`).join("")}
       </div>
       <div class="pg-layout">
         <div class="pg-left">
-          <div class="pg-sky pg-stage">
-            <canvas class="pg-render" aria-hidden="true"></canvas>
-            <canvas class="pg-pins" aria-label="地球ぎ。矢印キーで回し、プラスとマイナスで大きさを変えられるよ。下の一覧でも場所を選べるよ。" tabindex="0"></canvas>
-            <div class="pg-weather"><button data-pg="night" aria-pressed="false">☀ 昼</button><button data-pg="cloud" aria-pressed="true">☁ 雲</button></div>
-            <div class="pg-zoom"><button data-pg="plus" aria-label="拡大">＋</button><button data-pg="minus" aria-label="縮小">−</button><button data-pg="reset" aria-label="全体にもどす">全体</button></div>
-            <button class="pg-skip" data-pg="skip" hidden>飛ばす ≫</button>
-            <span class="pg-flag">⚑ 3Dで行った場所 ${visited.size} / ${sites.length}</span>
-          </div>
-          <div class="pg-strip">
-            <span>指で回して、行き先をタッチ！</span>
-            <div><a href="#map">日本のちず</a><a href="#world">世界のちず</a></div>
-          </div>
-        </div>
-        <aside class="pg-travel">
           <div class="pg-arrival" aria-live="polite"></div>
           <div class="pg-jump">
             <button data-pg="tokyo">東京から出発</button><button data-pg="next">まだの ところへ</button>
             <button data-pg="last">つづきから</button>
           </div>
+        </div>
+        <aside class="pg-travel">
           <div class="pg-find">
             <input type="search" aria-label="名前や場所で探す" placeholder="名前・国・県でさがす" maxlength="50">
             <select aria-label="しぼりこみ">${choice(["すべて","まだの場所","行った場所","お気に入り","文化遺産","自然遺産","複合遺産"],0)}</select>
@@ -248,43 +265,46 @@
           <div class="pg-list"></div>
         </aside>
       </div>
-      <p class="pg-note">地図の点は学習用の代表地点。縮尺を変えた模型だよ。距離は東京から地球の表面にそって測ったおよその長さ。昼と夜はイメージだよ。</p>
+      <p class="pg-note">地図の点は学習用の代表地点。縮尺を変えた模型だよ。距離は東京から地球の表面にそって測ったおよその長さ。昼と夜や雲、航路はイメージだよ。<br>地表・夜景画像　NASA Earth Observatory / Blue Marble・Black Marble</p></div>
     </section>`;
     const stage = $(".pg-stage"), overlay = $(".pg-pins"), ctx = overlay.getContext("2d");
     const world = setup(stage), T = window.THREE;
     const texture = document.createElement("canvas");
-    texture.width = world ? Math.min(4096,world.renderer.capabilities.maxTextureSize) : 2048;
+    texture.width = world ? Math.min(stage.clientWidth<700?2048:4096,world.renderer.capabilities.maxTextureSize) : 2048;
     texture.height = texture.width/2;
     const mapContext = texture.getContext("2d");
-    const land = new Image();
-    let camera, earth, map, exhibit, terrain, painted, rendered, width, height, hits = [], radius, centerX, centerY;
+    const land = new Image(), daylight = new Image(), cities = new Image();
+    let camera, earth, map, nightMap, uniforms, exhibit, terrain, painted, rendered, width, height, hits = [], radius, centerX, centerY;
     function drawTexture() {
-      const w=texture.width, h=texture.height;
-      const ocean = mapContext.createLinearGradient(0,0,0,h);
-      ocean.addColorStop(0,"#b2eeff");
-      ocean.addColorStop(0.3,"#328fe3");
-      ocean.addColorStop(0.5,"#28bbdd");
-      ocean.addColorStop(0.75,"#348fdb");
-      ocean.addColorStop(1,"#c4f5fd");
-      mapContext.fillStyle = ocean;
+      const w=texture.width,h=texture.height;
+      mapContext.fillStyle="#062347";
       mapContext.fillRect(0,0,w,h);
-      if (land.naturalWidth) mapContext.drawImage(land,0,0,w,h);
-      mapContext.strokeStyle = "#ffffff31";
-      mapContext.lineWidth = w / 2800;
-      mapContext.beginPath();
-      for (let i=0; i<24; i++) {
-        mapContext.moveTo(w*i/24,0);
-        mapContext.lineTo(w*i/24,h);
-        mapContext.moveTo(0,h*i/12);
-        mapContext.lineTo(w,h*i/12);
+      if (daylight.naturalWidth>500) {
+        mapContext.drawImage(daylight,0,0,w,h);
+        if (!world) {
+          mapContext.fillStyle=night?"#000919e0":"#02163466";
+          mapContext.fillRect(0,0,w,h);
+          if (cities.naturalWidth>500) {
+            mapContext.globalCompositeOperation="screen";
+            mapContext.drawImage(cities,0,0,w,h);
+            mapContext.globalCompositeOperation="source-over";
+          }
+        }
+      } else if (land.naturalWidth) mapContext.drawImage(land,0,0,w,h);
+      if (map) {
+        map.needsUpdate=true;
+        if (cities.naturalWidth>500 && !nightMap.image) {
+          const bitmap=document.createElement("canvas");
+          bitmap.width=w; bitmap.height=h;
+          bitmap.getContext("2d").drawImage(cities,0,0,w,h);
+          nightMap.image=bitmap; nightMap.needsUpdate=true;
+        }
+        uniforms.lights.value=cities.naturalWidth>500 ? 1 : 0;
+      } else {
+        try { terrain=mapContext.getImageData(0,0,w,h).data; } catch { terrain=null; }
+        painted=null;
       }
-      mapContext.stroke();
-      if (map) map.needsUpdate = true;
-      if (!world) {
-        try { terrain = mapContext.getImageData(0,0,w,h).data; }
-        catch { terrain = null; }
-        painted = null;
-      }
+      rendered=null;
     }
     if (world) {
       camera = new T.OrthographicCamera(-1,1,1,-1,0.1,20);
@@ -292,14 +312,77 @@
       earth = new T.Group();
       world.scene.add(earth);
       map = new T.CanvasTexture(texture);
-      map.colorSpace = T.SRGBColorSpace;
-      const ocean = new T.Mesh(new T.SphereGeometry(1,128,96), new T.MeshLambertMaterial({map}));
-      ocean.rotation.y = -Math.PI/2;
+      nightMap = new T.Texture();
+      uniforms = {dayTex:{value:map},cityTex:{value:nightMap},lights:{value:0},dark:{value:0},vapor:{value:1}};
+      const material = new T.ShaderMaterial({
+        uniforms,
+        vertexShader:`
+          varying vec2 st;
+          varying vec3 n;
+          void main(){
+            st=uv;
+            n=normalize(normalMatrix*normal);
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          }`,
+        fragmentShader:`
+          varying vec2 st;
+          varying vec3 n;
+          uniform sampler2D dayTex;
+          uniform sampler2D cityTex;
+          uniform float lights,dark,vapor;
+          float hash(vec2 p){
+            vec3 p3=fract(vec3(p.xyx)*.1031);
+            p3+=dot(p3,p3.yzx+33.33);
+            return fract((p3.x+p3.y)*p3.z);
+          }
+          float noise(vec2 p){
+            vec2 u=fract(p),i=floor(p);
+            u=u*u*(3.-2.*u);
+            return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);
+          }
+          float fbm(vec2 p) {
+            float sum=0.,a=.52;
+            for(int i=0;i<6;i++){
+              sum+=noise(p)*a;
+              p=mat2(1.68,1.31,-1.31,1.68)*p;
+              a*=.52;
+            }
+            return sum;
+          }
+          void main(){
+            vec3 normal=normalize(n);
+            vec3 day=texture2D(dayTex,st).rgb;
+            vec3 city=texture2D(cityTex,st).rgb*lights;
+            float sun=smoothstep(-.48,.78,dot(normal,vec3(.78,.69,-.17)));
+            float land=smoothstep(-.08,.04,day.g-day.b);
+            float lamp=max(0.,city.r-.092)*1.51;
+            vec3 color=mix(vec3(.002,.081,.235)+day*vec3(.28,.85,1.18),day*vec3(1.03,1.1,.92),land);
+            color*=mix(.26,1.26,sun)*(1.-dark*.78);
+            color+=city*vec3(.2,.29,.52);
+            color+=lamp*vec3(1.58,1.02,.23)*(1.06-.28*sun);
+            if(vapor>.5) {
+              vec2 p=st*vec2(66.,49.);
+              float base=fbm(p*.47);
+              float cloud=fbm(p*vec2(1.9,3.4)+base*6.);
+              float mask=smoothstep(.545,.82,cloud*.78+base*.39);
+              float coverage=mask*mix(1.,.31,land)*(.20+.67*sun)*(1.-.83*dark);
+              color=mix(color,vec3(.83,.91,1.),coverage);
+            }
+            float edge=1.-max(0.,normal.z);
+            color+=vec3(.015,.17,.51)*pow(edge,3.);
+            color+=vec3(.33,.74,.99)*pow(edge,15.)*(.55+sun);
+            gl_FragColor=vec4(color,1.);
+          }`
+      });
+      const ocean=new T.Mesh(new T.SphereGeometry(1,192,128),material);
+      ocean.rotation.y=-Math.PI/2;
       earth.add(ocean);
     } else $(".pg-note").insertAdjacentText("afterbegin","軽量版を表示中。");
     drawTexture();
-    land.onload = () => { drawTexture(); loop.refresh(); };
-    land.src = "images/land.svg";
+    for (const [img,path] of [[land,"land.svg"],[daylight,"planet-day.webp"],[cities,"planet-night.webp"]]) {
+      img.onload=()=>{drawTexture();loop.refresh();};
+      img.src="images/"+path;
+    }
     function resize(w,h,dpr) {
       rendered=null;
       width = w; height = h;
@@ -312,27 +395,29 @@
     // and zoom the map without WebGL. Repaint terrain only on camera changes.
     const flat = document.createElement("canvas"), flatCtx = flat.getContext("2d");
     function paintFlat() {
-      const key = [width,height,lon,lat,zoom,night].join();
+      const key = [width,height,lon,lat,zoom,night,cloudy,opener].join();
       if (key !== painted) {
-        const scale = Math.min(1, 490/Math.max(width,height));
+        const scale = Math.min(1, (opener?1040:540)/Math.max(width,height));
         const w = flat.width = Math.ceil(width*scale), h = flat.height = Math.ceil(height*scale);
         const out = flatCtx.createImageData(w,h), pixels = out.data;
         const c = Math.cos(lat*DEG), s = Math.sin(lat*DEG);
         const tw = texture.width, th = texture.height;
         for (let j=0; j<h; j++) {
-          const y = (h/2-j)/(radius*scale);
+          const y = (centerY*scale-j)/(radius*scale);
           for (let i=0; i<w; i++) {
-            const x = (i-w/2)/(radius*scale), d = 1-x*x-y*y;
+            const x = (i-centerX*scale)/(radius*scale), d = 1-x*x-y*y;
             if (d<0) continue;
             const z = Math.sqrt(d);
             const u = (0.5+(Math.atan2(x,c*z-s*y)/DEG+lon)/360)%1;
             const v = 0.5-Math.asin(clamp(y*c+z*s,-1,1))/Math.PI;
             const ti = 4*(Math.floor(((u+1)%1)*tw)+Math.min(th-1,Math.floor(v*th))*tw);
-            const bright = clamp((night ? 0.28 : 0.65)+0.35*z-0.2*x+0.19*y,0.2,1.18);
+            const bright = clamp((night ? 0.72 : 0.8)+0.26*z+0.32*x+0.19*y,0.2,1.18);
             const pi = 4*(j*w+i);
-            pixels[pi] = (terrain?.[ti] ?? 20)*bright;
-            pixels[pi+1] = (terrain?.[ti+1] ?? 146)*bright;
-            pixels[pi+2] = (terrain?.[ti+2] ?? 210)*bright;
+            const haze=(1-z)**3;
+            const air=cloudy?Math.max(0, Math.sin(v*190+Math.sin(u*68)*2.5)+Math.sin(u*103+v*268)+Math.sin(u*412+v*511)-1.25)*32:0;
+            pixels[pi] = (terrain?.[ti] ?? 20)*bright+air;
+            pixels[pi+1] = (terrain?.[ti+1] ?? 146)*bright+haze*53+air;
+            pixels[pi+2] = (terrain?.[ti+2] ?? 210)*bright+haze*147+air;
             pixels[pi+3] = 255;
           }
         }
@@ -366,20 +451,40 @@
       ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
       ctx.fill();
     }
-    function clouds(t) {
-      for (let i=0; i<23; i++) {
-        const pos = project([i*63.31+t%360, 49*Math.sin(i*62)],1.027);
-        if (pos.z<0.1) continue;
-        const size = Math.min(34,radius*(0.049+i%3*0.016));
-        ctx.save();
-        ctx.translate(pos.x,pos.y);
-        ctx.globalAlpha= (night ? 0.26 : 0.68)*pos.z;
-        ctx.rotate(Math.sin(i*2)*0.22);
-        ellipse(0,0,size,size*0.31,"#d6f0fc");
-        ellipse(-size*0.13,-size*0.17,size*0.45,size*0.44,"white");
-        ellipse(size*0.36,-size*0.09,size*0.38,size*0.31,"white");
-        ctx.restore();
+    function drawOpener() {
+      hits=[];
+      const origin=project(points.get(17));
+      const s=clamp(width/1360,.62,1.3);
+      ctx.save();
+      ctx.strokeStyle="#fff";ctx.lineWidth=1.1;
+      for (const id of [31,42,71,101,48]) {
+        const p=project(points.get(id));
+        if (p.z<=0 || p.x<width*.17 || p.x>width-14) continue;
+        const r=Math.hypot(origin.x-p.x,origin.y-p.y);
+        if (p.x<width*.33 && p.y<height*.59) continue;
+        ctx.beginPath();
+        ctx.moveTo(origin.x,origin.y);
+        ctx.quadraticCurveTo((p.x+origin.x)/2,(p.y+origin.y)/2-r*.45,p.x,p.y);
+        ctx.strokeStyle="#ffffffbc"; ctx.stroke();
+        ctx.shadowColor="#ffb018";ctx.shadowBlur=17;
+        ellipse(p.x,p.y,6*s,6*s,"#ffae19");
+        ellipse(p.x,p.y,3.8*s,3.8*s,"#fffecc");
+        ctx.shadowBlur=0;
+        hits.push({x:p.x-16,y:p.y-16,w:32,h:32,ids:[id]});
       }
+      ctx.translate(origin.x,origin.y);ctx.scale(s,s);
+      ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(37,-42);ctx.lineTo(160,-42);
+      ctx.strokeStyle="white";ctx.lineWidth=1.7;ctx.stroke();
+      ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=5;
+      ctx.font='bold 26px sans-serif';ctx.fillText("富士山",55,-52);
+      ctx.shadowBlur=22;ctx.shadowColor="#ff9100";ctx.fillStyle="#ffad05";
+      ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-5,-10,-15,-16,-15,-26);
+      ctx.arc(0,-26,15,Math.PI,Math.PI*2);
+      ctx.bezierCurveTo(15,-16,5,-10,0,0);
+      ctx.fill();ctx.stroke();
+      ellipse(0,-26,6.5,6.5,"white");
+      ctx.restore();
+      hits.push({x:origin.x-18,y:origin.y-68*s,w:172*s,h:68*s,ids:[17]});
     }
     function plane(t) {
       if (!route) return;
@@ -492,11 +597,22 @@
         zoom=1+Math.pow(k,6)*1.4;
         if (progress===1) stopFlight();
       }
-      radius = Math.min(width*0.451,height*0.434)*zoom;
+      const mobile=width<770;
+      if (opener) {
+        radius=mobile ? Math.min(width*.9,height*.56) : Math.max(width*.53,height*.90);
+        centerX=width*(mobile ? .625 : .685);
+        centerY=(mobile?height*.295:height*.04)+radius;
+      } else {
+        radius=Math.min(width*.442,height*.412)*zoom;
+        centerX=width*(mobile ? .5 : .527); centerY=height*.486;
+      }
+      stage.style.setProperty("--pg-radius",radius+"px");
+      stage.style.setProperty("--pg-x",centerX+"px");
+      stage.style.setProperty("--pg-y",centerY+"px");
       ctx.clearRect(0,0,width,height);
       if (world) {
-        camera.left = -centerX/radius; camera.right=-camera.left;
-        camera.bottom = -centerY/radius; camera.top=-camera.bottom;
+        camera.left = -centerX/radius; camera.right=(width-centerX)/radius;
+        camera.bottom = (centerY-height)/radius; camera.top=centerY/radius;
         camera.updateProjectionMatrix();
         earth.rotation.set(lat*DEG,-lon*DEG,0);
         if (exhibit) {
@@ -506,33 +622,44 @@
           exhibit.position.set((p.x-centerX)/radius,(centerY-p.y+43*factor)/radius,1.76);
           exhibit.scale.setScalar(10.2*factor/radius);
         }
+        uniforms.dark.value=night?1:0;
+        uniforms.vapor.value=cloudy?1:0;
         world.sky.intensity = night ? 0.38 : 1.85;
         world.sun.intensity = night ? 1 : 1.98;
         world.sun.position.set(-3,4,night ? -1 : 4);
-        // Clouds move on the overlay. Keep the GPU idle when only they move.
-        const state=[lon,lat,zoom,night,map.version,!!flying].join();
+        // Leave the GPU idle on a still view and redraw only changed terrain.
+        const state=[opener,cloudy,lon,lat,zoom,night,map.version,!!flying].join();
         if (state!==rendered) {
           world.renderer.render(world.scene,camera);
           rendered=state;
         }
       } else paintFlat();
-      if (cloudy && zoom < 3.5) clouds(still ? 0 : now*0.0018);
+      if (opener) {drawOpener(); return;}
       if (!flying) pins();
       plane(progress*progress*(3-2*progress));
     }
-    const loop = run(stage,world,resize,paint,still => !!flying || (!still && cloudy && zoom<3.5));
+    const loop = run(stage,world,resize,paint,()=>!!flying);
     function stopFlight() {
       flying = null;
       $(".pg-skip").hidden = true;
       overlay.style.cursor = "grab";
       loop.refresh();
     }
+    function openMap() {
+      if (!opener) return;
+      opener=false;
+      $(".pg-earth").classList.remove("pg-intro");
+      lon=138;lat=35;zoom=2.2;
+      loop.refresh();
+    }
     function scale(factor) {
+      openMap();
       stopFlight();
       zoom=clamp(zoom*factor,1,24);
       loop.refresh();
     }
     function focus(x,y,size) {
+      openMap();
       stopFlight();
       lon=x; lat=y;
       zoom = clamp(size,1,24);
@@ -540,6 +667,9 @@
     }
     function details() {
       const s = selected;
+      $(".pg-preview").innerHTML=`<a href="#explore-${s.id}" aria-label="${esc(s.name)}の3D探検を開く">
+        ${cover(s)}<span><small>${s.country?esc(s.pref):"日本"}</small><b ${s.name.length>6?'class="long"':""}>${esc(s.name)}</b></span>
+        <svg width="28" height="38" viewBox="0 0 28 38" aria-hidden="true"><path d="M6 4 21 19 6 34" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>`;
       const pos = points.get(s.id);
       const distance = greatCircle(tokyo,pos).km.toLocaleString("ja-JP");
       $(".pg-arrival").innerHTML = `<div class="pg-feature">
@@ -570,12 +700,14 @@
         ${cover(s)}<span><small>${esc(s.pref)}</small>${esc(s.name)}</span>
         ${visited.has(s.id)?'<em aria-label="訪問ずみ">⚑</em>':""}
       </button>`).join("");
+      $(".pg-preview").hidden = !list.length;
       if (!list.length) $(".pg-arrival").hidden = true;
       else { $(".pg-arrival").hidden = false; details(); }
       setExhibit();
       loop.refresh();
     }
     function choose(s,fly=true) {
+      openMap();
       stopFlight();
       selected=s;
       if (!list.includes(s)) {
@@ -611,10 +743,21 @@
       if (list.length && i && project(points.get(selected.id)).z<0.5) choose(selected,false);
     }
     const actions = {
+      directory(){
+        $(".pg-directory").scrollIntoView({block:"start",behavior:prefersStill()?"instant":"smooth"});
+        $(".pg-find input").focus({preventScroll:true});
+      },
+      start(){ clearFilters(); selected=byId(17);chooseRegion(1);},
+      overview(){
+        stopFlight();clearFilters();route=null;opener=true;lon=136;lat=4;zoom=1;
+        selected=byId(17);$(".pg-earth").classList.add("pg-intro");
+        renderList();
+      },
       plus:()=>scale(1.55),minus:()=>scale(1/1.55),
       reset(){ clearFilters(); chooseRegion(0); },
       night(){
         night=!night;
+        if (!world) drawTexture();
         $(".pg-weather button").textContent=night?"☾ 夜":"☀ 昼";
         $(".pg-weather button").setAttribute("aria-pressed",String(night));
         stage.classList.toggle("pg-night",night);
@@ -645,6 +788,7 @@
       else if (b.dataset.site) choose(byId(+b.dataset.site));
     });
     function filter() {
+      openMap();
       route=null; stopFlight(); renderList();
       if (list.length && list.length<16) focus(...points.get(selected.id),2.4);
     }
@@ -666,6 +810,7 @@
       return a && b ? Math.hypot(a.x-b.x,a.y-b.y) : 0;
     };
     function turn(dx,dy) {
+      openMap();
       stopFlight();
       lon-=dx/radius/DEG;
       lat=clamp(lat+dy/radius/DEG,-89,89);
@@ -708,7 +853,11 @@
       e.preventDefault();
     };
     renderList();
-    return () => { land.onload=null; loop.stop(); };
+    return () => {
+      land.onload=daylight.onload=cities.onload=null;
+      map?.dispose();nightMap?.dispose();
+      loop.stop();
+    };
   }
 
   function museum(root,api) {
@@ -722,7 +871,7 @@
     let ids = [...new Set([...arrangement,...earned.map(s=>s.id)])].slice(0,3);
     let outfit = outfitOf(api), focus = -1, tour=false, examples=!earned.length;
     const display = ()=>examples ? [8,28,17] : ids;
-    root.innerHTML = `<section class="wrap pg-wrap">
+    root.innerHTML = `<section class="wrap pg-wrap pg-museum">
       ${nav("わたしの 3D博物館","3D地球ぎ","#globe")}
       <div class="pg-gallery">
         <div class="pg-room pg-stage">
@@ -752,7 +901,7 @@
       </div>
     </section>`;
     const stage = $(".pg-stage"), world=setup(stage), T=window.THREE;
-    let camera, dogModel, targets = [], ratio=1, center=0, zoom=1, pupX=-2.6;
+    let camera, dogModel, dogShadow, targets = [], ratio=1, center=0, zoom=1, pupX=-2.6;
     let jump=-5000, yaw=0, turnLeft=0;
     const positions = [-5.4,0,5.4];
     function homeFor(index) { return positions[index]||0; }
@@ -776,38 +925,41 @@
       }
       const box=(x,y,z,w,h,d,color)=>object(new T.BoxGeometry(w,h,d),color,x,y,z);
       const disc=(x,y,z,r,h,color)=>object(new T.CylinderGeometry(r,r,h,48),color,x,y,z);
-      const cream=0xfff0c9, blue=0x117c86, gold=0xfbb83d;
-      // Toy museum with arched skylights, tile floor, inlaid carpet and plinths.
-      box(0,-0.18,0,70,0.28,65,0xf2d9ba);
-      box(0,5.5,-6.2,60,13,0.5,0xffe1a9);
-      box(0,0.7,-5.9,60,1.44,0.12,blue);
-      box(0,1.49,-5.83,60,0.12,0.24,gold);
-      for (let i=-4; i<=4; i++) {
-        const x=i*5.4;
-        const layers=[[2.27,cream],[2.14,0xd59b61],[2.03,0x9be4f1]];
-        for (let k=0;k<layers.length;k++) {
-          const [r,color]=layers[k], z=-5.79+k*0.12;
-          box(x,3.29,z,r*2,2.98,0.1,color);
-          disc(x,4.74,z,r,0.1,color).rotation.x=Math.PI/2;
-        }
-        box(x,1.8,-5.43,4.72,0.18,0.37,cream);
-        box(x,4.3,-5.42,0.13,4.98,0.12,cream);
-        box(x,4.65,-5.42,4.24,0.13,0.12,cream);
-        box(x+2.7,3.93,-5.56,0.4,7.86,0.6,cream);
-        box(x+2.7,1.51,-5.54,0.58,0.21,0.72,gold);
-        box(x+2.7,7.4,-5.54,0.58,0.21,0.72,gold);
+      const gold=0xd39c50;
+      world.sky.intensity=1.2;
+      world.sun.position.set(-3,7,3);
+      world.sun.intensity=1.8;
+      // A broad slate floor and a soft contact shadow under each exhibit.
+      const floor=box(0,-.18,0,200,.28,94,0x111c29);
+      floor.material.roughness=.52;
+      floor.material.metalness=.28;
+      scene.fog = new T.FogExp2(0x07121d,.015);
+      const shade=document.createElement("canvas");
+      shade.width=shade.height=96;
+      const context=shade.getContext("2d");
+      const shadow=context.createRadialGradient(48,48,0,48,48,48);
+      shadow.addColorStop(0,"#000e");
+      shadow.addColorStop(.48,"#0009");
+      shadow.addColorStop(1,"#0000");
+      context.fillStyle=shadow;context.fillRect(0,0,96,96);
+      const shadowMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true,depthWrite:false});
+      function groundShadow(x,z,w,d) {
+        const m=new T.Mesh(new T.PlaneGeometry(w,d),shadowMat);
+        m.position.set(x,-.025,z);m.rotation.x=-Math.PI/2;scene.add(m);return m;
       }
-      for (let j=-6;j<17;j+=1.8) box(0,-0.031,j,60,0.02,0.025,0xe1c4aa);
-      for (let i=-18;i<=18;i+=1.8) box(i,-0.031,0,0.025,0.02,37,0xe1c4aa);
-      box(0,0,3.02,60,0.035,2.5,0x198895);
-      box(0,0.025,1.99,60,0.015,0.08,0xffd372);
-      box(0,0.025,4.06,60,0.015,0.08,0xffd372);
+      dogShadow=groundShadow(0,2.76,2.45,1.9);
       for (const x of positions) {
-        disc(x,0.11,-0.73,2.39,0.22,blue);
-        disc(x,0.64,-0.73,2.2,1.11,cream);
-        disc(x,1.19,-0.73,2.3,0.13,gold);
-        disc(x,1.32,-0.73,2.38,0.14,blue);
-        disc(x,1.4,-0.73,2.32,0.065,0xe2fff2);
+        groundShadow(x,-.73,6.4,6.4);
+        const lamp=new T.SpotLight(0xfff1dd,64,16,0.70,0.8);
+        lamp.position.set(x,8,1);
+        lamp.target.position.set(x,0,-.73);
+        scene.add(lamp,lamp.target);
+        disc(x,.08,-.73,2.43,.15,0x211d1b);
+        disc(x,.18,-.73,2.42,.05,gold);
+        disc(x,.74,-.73,2.3,1.1,0x142332);
+        disc(x,1.26,-.73,2.32,.08,gold);
+        disc(x,1.36,-.73,2.42,.16,0x252c36);
+        disc(x,1.45,-.73,2.38,.028,0x493b2b);
       }
       statue();
     } else {
@@ -843,6 +995,8 @@
       camera.position.set(center,2.28+distance*0.27,distance);
       camera.lookAt(center,1.77,0);
       const phase=clamp((now-jump)/720,0,1);
+      dogShadow.position.x=pupX;
+      dogShadow.scale.setScalar(1-Math.sin(phase*Math.PI)*(still?0:.4));
       dogModel.position.set(pupX,0.05+Math.sin(phase*Math.PI)*(still?0:1.18),2.76);
       dogModel.userData.tick(still?0:now/1000);
       dogModel.rotation.y = focus<0 ? 0.23 : (targetX<x?0.55:-0.55);

@@ -206,26 +206,40 @@ check("HTML", () => {
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
   for (const script of ["scripts/places.js", "scripts/films.js", "scripts/world.js",
     "scripts/study-data.js", "scripts/study.js", "scripts/measures.js", "scripts/trails.js",
-    "scripts/questions.js", "scripts/adventure.js", "scripts/offline.js", "scripts/learning.js"]) {
+    "scripts/questions.js", "scripts/adventure.js", "scripts/offline.js", "scripts/learning.js", "scripts/voyage.js"]) {
     assert.ok(scripts.includes(script) && scripts.indexOf(script) < scripts.indexOf("scripts/app.js"),
       script + " must load before app.js");
   }
   assert.match(app, /window\.FILMS/);
 });
-check("Edition 11.1 assets", () => {
+check("Edition 12 assets", () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
-  const versioned = ["fonts/Pop.woff2", "styles/main.css", "styles/world.css", "styles/study.css",
+  const versioned = ["styles/main.css", "styles/world.css", "styles/study.css",
     "styles/trails.css", "scripts/places.js", "scripts/films.js", "scripts/sound.js",
     "scripts/world.js", "scripts/study-data.js", "scripts/measures.js"];
   for (const file of versioned) {
     assert.ok(refs.includes(file + "?v=10.1"), "Missing or stale " + file);
   }
   const updated = ["scripts/app.js", "scripts/map.js", "scripts/study.js", "scripts/trails.js",
+    "fonts/Mincho.woff2", "styles/folio.css", "styles/reader.css", "styles/exhibit.css", "scripts/voyage.js",
     "scripts/adventure.js", "scripts/learning.js", "scripts/questions.js", "scripts/offline.js",
     "styles/adventure.css", "styles/planet.css", "styles/learning.css", "styles/panorama.css", "styles/offline.css"];
   for (const file of updated) {
-    assert.ok(refs.includes(file + "?v=11.1"), "Missing or stale " + file);
+    assert.ok(refs.includes(file + "?v=12"), "Missing or stale " + file);
   }
+  assert.ok(text("styles/folio.css").includes("../fonts/Mincho.woff2?v=12"));
+  assert.equal(read("fonts/Mincho.woff2").toString("ascii",0,4), "wOF2");
+  const offline = text("scripts/offline.js");
+  for (const key of ["voyage-venice","voyage-portrait","voyage-giza","voyage-andes",
+    "plate-giza","exhibit-himeji","solstice","planet-day","planet-night"]) {
+    const file = "images/" + key + ".webp";
+    assert.equal(read(file).toString("ascii",8,12), "WEBP");
+    assert.ok(offline.includes(file), file+" missing from offline package");
+  }
+  assert.ok(offline.includes("images/pochi.svg"));
+  const chapters = [...text("scripts/voyage.js").matchAll(/\{id:(\d+), image:"(\w+)"/g)];
+  assert.deepEqual(chapters.map(([,id,key])=>[sites.find(s=>s.id===Number(id))?.name,key]),
+    [["ベネチア","venice"],["ギザのピラミッド","giza"],["マチュ・ピチュ","andes"]]);
   for (const script of ["vendor/three.min", "model-kit", "models-first", "models-world",
       "stage", "planet", "expedition", "panorama", "qrcode", "narration"]) {
     assert.ok(text("scripts/"+script+".js").length);

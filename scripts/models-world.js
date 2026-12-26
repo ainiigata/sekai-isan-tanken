@@ -23,7 +23,7 @@ window.worldLabels = {
   64: ['高地に雨','数か月後','遠くの雨が草原に着くのは、雨がやむ前かな、後かな？'],
   65: ['一つ目の花','次の花へ','鳥がみつを飲むとき、黄色い花粉がどこにつくか見よう。'],
   66: ['粉のない湖','岩の粉が広がる','氷河がけずった小さな粉が水にまざると、湖は何色になる？'],
-  67: ['日が高い','夕方','階段の横に光の三角をならべて、石のヘビの頭につなごう。'],
+  67: ['朝','夕方','階段の横に光の三角をならべて、石のヘビの頭につなごう。'],
   68: ['山から','海から','山と海の間を見よう。家はどんな場所に集まっている？'],
   69: ['つくりかけ','できあがりと比較','岩とつながったままのモアイの背中は、どう見えるかな？'],
   70: ['今の海','水が低いころ','横から深い穴をのぞこう。水が引くと何が見える？'],
@@ -552,25 +552,105 @@ window.worldModel = function(id,t,h) {
     });break;
   }
   case 67: {
-    land();each(9,i=>block(0,.33*i,0,6.6-i*.53,.33,6.6-i*.53,i%2?sand:light));
-    block(0,2.97,0,1.92,1.05,1.92,stone);block(0,3.97,0,2.13,.26,2.13,light);
-    box(0,3.44,.97,.62,.92,.055,ink);
-    each(29,i=>block(0,i*.103,3.6-i*.095,1.11,.13,.21,white));
-    for(const j of signs){
-      line(.64*j,.14,3.59,.64*j,3.19,.86,j>0?.248:.177,j>0?navy:light);
-      ball(.64*j,.22,3.76,.36,.24,.51,stone);orb(.64*j,.25,4.2,.084,red);
-    }
-    // Simplified pattern of triangular patches of light along the stair wall.
-    each(7,i=>{
-      const u=(i+.47)/7;
-      const v=part(.015,.96-i*.051);
-      if(v>0){
-        const tri=mesh(.64,.39+3.05*u,3.84-u*2.73,'Circle',[.286,3],gold);
-        tri.scale.set(.89*v,1.12*v,1);tri.rotation.set(-.73,0,.16);
-        glow(tri,sun).material.side=THREE.DoubleSide;
+    const {face,box:stoneBlock,facade,finish}=ExhibitMesh(root);
+    const tones=[0x947157,0x866248,0xc3996e,0xb28c65,0x996d49,0xb08b68,0xad8265,0x826248];
+    let seed=322;
+    const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+    const brick=()=>tones[Math.floor(rand()*tones.length)];
+    const height=3.53,run=3.31,foot=4.65;
+    const rail=(u,y=0)=>[height*u+y,foot-run*u];
+    cyl(0,-.14,0,5.91,5.86,.26,0x766431,96);
+    // Nine terraces of sloping ashlar, each with a projecting stone lip.
+    for(let i=0;i<9;i++){
+      const w=8-i*.649,y=i*height/9;
+      stoneBlock(0,y+.15,0,w,.33,w,0x5c4439,.12);
+      stoneBlock(0,y+.332,0,w-.16,.126,w-.16,0xaf885f);
+      for(let side=0;side<4;side++){
+        const p=facade(0,0,side);
+        for(let j=0;j<3;j++){
+          let u=-w/2;
+          const width=w/2,a=j===2?.277:j*.14,b=j===2?.377:a+.132;
+          const near=j===2?width-.068:width+.008-j*.05,far=j===2?near:near-.05;
+          while(u<width-.03){
+            const end=min(width,u+.17+rand()*.37);
+            const l=u*near/width,r=(end-.012)*near/width;
+            if(Math.abs(u)>.55)face(brick(),p(l,y+a,near),p(r,y+a,near),p(r*far/near,y+b,far),p(l*far/near,y+b,far));
+            u=end;
+          }
+        }
       }
-    });
-    glow(orb(-4.06,4.97-3.74*t,-.96,.47,gold));break;
+    }
+    // Four flights of 91 steps. One side of the northern balustrade
+    // illustrates the seven patches of light near the equinox.
+    for(let side=0;side<4;side++){
+      const p=facade(0,0,side);
+      for(let j=0;j<91;j++){
+        const [y,z]=rail(j/91),[Y,Z]=rail((j+1)/91);
+        face(j%3?0x8c684e:0x9f7a57,p(-.65,y,z),p(.65,y,z),p(.65,Y,z),p(-.65,Y,z));
+        face(0xd8af80,p(-.65,Y,z),p(.65,Y,z),p(.65,Y,Z),p(-.65,Y,Z));
+      }
+      for(const s of signs){
+        const at=(u,x,y)=>p(x*s,...rail(u,y));
+        for(let j=0;j<19;j++){
+          const a=j/19,b=(j+1)/19;
+          face(brick(),at(a,.64,.19),at(a,.89,.19),at(b,.89,.19),at(b,.64,.19));
+          for(const x of [.64,.89])face(side===0&&x===.89&&s===-1?0x664333:brick(),at(a,x,-.43),at(a,x,.19),at(b,x,.19),at(b,x,-.43));
+        }
+        face(0xa57854,at(0,.64,0),at(0,.89,0),at(0,.89,.19),at(0,.64,.19));
+      }
+    }
+    stoneBlock(0,height+.43,0,2.05,.86,2.05,0xb49273,.032);
+    for(const [a,r,h] of [[.03,2.74,.099],[.14,2.12,.066],[.81,2.17,.071],[.90,2.25,.10],[.99,2.14,.084],[1.04,2.2,.057]])stoneBlock(0,height+a,0,r,h,r,brick());
+    for(let side=0;side<4;side++){
+      const p=facade(0,0,side);
+      for(let j=0;j<5;j++)for(let i=0;i<10;i++){
+        const u=-1+i*.2,y=height+.18+j*.115;
+        face(brick(),p(u,y,1.027),p(u+.196,y,1.027),p(u+.196,y+.109,1.027),p(u,y+.109,1.027));
+      }
+      const w=side===0?.51:.22;
+      face(0x2a1f1a,p(-w,height+.075,1.04),p(w,height+.075,1.04),p(w,height+.713,1.04),p(-w,height+.713,1.04));
+      for(let j=-6;j<=6;j++)face(0x866045,p(j*.155-.044,height+.848,1.13),p(j*.155+.044,height+.848,1.13),p(j*.155+.044,height+.93,1.13),p(j*.155-.044,height+.93,1.13));
+    }
+    for(const x of [-.2,.2])cyl(x,height+.4,1.085,.055,.068,.64,0xb8a080,10);
+    for(const s of signs){
+      const x=.765*s;
+      stoneBlock(x,.168,4.77,.45,.34,.74,0xbd9167,.067);
+      stoneBlock(x,.095,5.15,.42,.136,.37,0xa87f59,.029);
+      stoneBlock(x,.253,5.11,.45,.112,.49,0xc29970,.021);
+      for(const k of signs){
+        ball(x+.186*k,.31,4.90,.067,.078,.078,0x50392c);
+        stoneBlock(x+.12*k,.163,5.28,.055,.092,.05,0xf4cc88);
+        ball(x+.086*k,.30,5.29,.036,.031,.049,0x5b4638);
+      }
+    }
+    for(let i=0;i<220;i++){
+      const a=rand()*tau,r=4.48+1.27*rand(),x=r*cos(a),z=r*sin(a);
+      if(abs(x)<1.07||abs(z)<1.07)continue;
+      face(i%3===0?0x88733c:0x5d5029,[x,.006,z],[x+.1,.006,z+.12],[x+.22,.006,z-.02]);
+    }
+    finish();
+    const geometry=new THREE.BufferGeometry();
+    const patch=new THREE.BufferAttribute(new Float32Array(7*3*3),3);
+    geometry.setAttribute('position',patch);
+    const serpent=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+    root.add(serpent);
+    // Updating only these vertices lets the player move the sun without
+    // rebuilding the masonry and all 364 steps at each animation frame.
+    root.userData.updateExhibit=time=>{
+      const brightness=part(.68,.875,time)*min(1,(1-time)*12);
+      serpent.visible=brightness>0;
+      for(let j=0;j<7;j++){
+        const v=min(1,max(0,brightness*1.6-(6-j)*.10));
+        const a=.05+j*.126,b=a+.126;
+        patch.setXYZ(j*3,-.897,...rail(a,.185));
+        patch.setXYZ(j*3+1,-.897,...rail(b,.185));
+        patch.setXYZ(j*3+2,-.897,...rail(a+.065,.185-.57*v));
+      }
+      patch.needsUpdate=true;
+      serpent.material.color.setHex(tint(0xa57036,0xffdd75,brightness));
+    };
+    root.userData.updateExhibit(t);
+    break;
   }
   case 68: {
     sea();pad(0,.06,-1.32,4.15,sand);pad(0,.13,-1.69,4.08,green);

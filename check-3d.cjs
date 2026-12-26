@@ -30,7 +30,9 @@ for (const {id, name} of PLACES) {
       const {geometry, material} = o;
       assert.ok(geometry.attributes.position.array.every(Number.isFinite), prefix);
       assert.ok(material.color.toArray().every(Number.isFinite), prefix);
-      objects.push([geometry.type, geometry.parameters, material.color.getHex(), material.opacity, o.matrixWorld.elements]);
+      // Merged architectural meshes store cuts directly in their vertex buffers.
+      const shape = geometry.parameters ?? Array.from(geometry.attributes.position.array);
+      objects.push([geometry.type, shape, o.visible, material.color.getHex(), material.opacity, o.matrixWorld.elements]);
     });
     assert.ok(objects.length > 1, prefix + " missing geometry");
     const signature = JSON.stringify(objects);
@@ -46,5 +48,18 @@ for (const {id, name} of PLACES) {
   }
   // The tumulus and the pyramid change the camera instead of the object.
   if (![23, 28].includes(id)) assert.ok(steps.size > 1, prefix + " does not change");
+  if (id === 2 || id === 67) {
+    const model = Diorama.build(id, 0);
+    const measure = t => {
+      model.userData.updateExhibit(t);
+      let vertices = 0;
+      model.traverseVisible(o => { if (o.isMesh) vertices += o.geometry.attributes.position.count; });
+      return vertices;
+    };
+    const before = measure(0), after = measure(id === 2 ? 1 : .875);
+    assert.ok(id === 2 ? after < before : after > before, prefix + " interactive detail");
+    assert.equal(measure(0), before, prefix + " reset");
+    Diorama.dispose(model);
+  }
 }
 console.log("OK: " + ids.length + " dioramas at " + ids.length * settings.length + " slider positions.");

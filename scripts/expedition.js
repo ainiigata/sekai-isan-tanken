@@ -90,52 +90,87 @@
     const partner=pairs.find(ns=>ns.includes(id))?.find(x=>x!==id) ||
       api.sites.find(o=>o.id!==id&&q[o.id][0]===category).id;
     const next=api.sites.find(o=>o.id===partner);
-    let t=({2:0,8:.94,14:.76,17:.12,28:.07,23:.24,29:.07,7:1,35:.21})[id]??.36;
+    let t=({2:0,8:.94,14:.76,17:.12,28:.07,23:.24,29:.07,7:1,35:.21,67:.875})[id]??.36;
     const special=id===8?btn("repair","はしらを 直す",icon("Puzzle",17)):id===28?btn("inside","中の 部屋",icon("Eye",17)):"";
     const respect=[7,120,125].includes(id);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pano=[40,65].includes(id)&&location.hash.endsWith("-pano");
     if(pano)t=.1;
     const pending=api.pendingQuiz(id);
-    root.innerHTML=`<section class="adv wrap" data-site="${id}">
-      ${top(api,s)}
-      ${pending?`<div class="adv-row adv-resume"><button class="btn sunny" data-go="challenge" data-id="${id}">${icon("ArrowLeft")}クイズの つづきへ</button></div>`:""}
-      <div class="adv-row adv-trail">${Learning.resume(api)}</div>
+    const solar=id===67,castle=id===2;
+    const copy=castle?"外からは五重。中は何階？":prompt;
+    const country=s.country?s.pref:"日本　"+s.pref;
+    const name=s.name.replace(/(の|・|と|川|島々|原生)/gu,"$1<wbr>").replace(/(国立|宮殿|修道院|植物園|歴史地区|岩塩坑|洞窟群)/gu,"<wbr>$1");
+    const long=s.name.length>9?"long":s.name.length>5?"middle":"short";
+    const illustration=castle?"exhibit-himeji":solar?"solstice":"";
+    const playLabel=castle?"中をのぞく":respect?"様子を見る":category==="光"?"光を動かす":"動かしてみる";
+    const arc=`<div class="ex-time">
+        <div class="ex-sun-title">太陽を動かそう</div>
+        ${btn("demo","",icon("Play",24,"currentColor"))}
+        <div class="ex-arc">
+          <svg aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M2 58 Q500 -49 998 58" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/></svg>
+          <span class="ex-daylight">${icon("Sun",24)}</span>
+          <output for="flow" class="ex-clock"></output>
+          <input id="flow" type="range" min="0" max="100" value="${100*t}" step=".5" aria-label="太陽の時刻">
+          <div class="ex-ticks"><span>朝</span><span>昼</span><span>夕方</span></div>
+        </div>
+      </div>`;
+    const layers='<svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>';
+    const zoomOut='<svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10" cy="10" r="7.5"/><path d="M6 10h8m2 6 6 6"/></svg>';
+    const views=`<div class="ex-move">
+      ${btn("turn","回転",icon("RefreshCw",27))+btn("in","拡大",icon("ZoomIn",27))+btn("out","縮小",zoomOut)+btn("bird","上から",layers)}
+    </div>`;
+    root.innerHTML=`<section class="adv exhibit ${solar?"ex-solar":""}" data-site="${id}" data-kind="${category}">
       <div class="adv-lab">
-        <div class="adv-main">
+        ${solar?`<div class="ex-clouds" aria-hidden="true">
+          <svg width="100%" height="100%" viewBox="0 0 800 480" preserveAspectRatio="none">
+            <filter id="ex-wisps"><feTurbulence type="fractalNoise" baseFrequency=".006 .037" numOctaves="4" seed="28"/>
+            <feColorMatrix type="saturate" values="0"/></filter>
+            <rect width="100%" height="100%" filter="url(#ex-wisps)"/></svg></div><div class="ex-orb" aria-hidden="true"></div>`:""}
+        <div class="ex-scene">
+          <div class="ex-copy ${long}">
+            ${solar?`<h1>光のヘビは、<br>いつ現れる？</h1><p class="ex-place">${country}　${name}</p>`:
+            `<p class="ex-place">${country}</p>
+             <h1>${name}</h1>
+             <p class="ex-question">${copy}</p>
+             <button class="ex-demo" data-tool="demo"><span>${playLabel}</span>${icon("ArrowRight",24)}</button>`}
+          </div>
           <div class="adv-viewport" data-env="${category}">
             <canvas tabindex="0" role="img" aria-label="${s.name}の 学習用模型。指や矢印キーで回せるよ。"></canvas>
-            <div class="adv-chip">${icon("MapPin",16)}${s.pref.split("・")[0]}　/　${category}</div>
-            <div class="adv-zoom">${btn("in","+") + btn("out","−")}</div>
-            <span class="adv-fine">学習用の 模型</span>
             <div class="adv-echo" hidden><output></output>${btn("again","♪") + btn("quiet","×")}</div>
           </div>
-          <div class="adv-row adv-views">
-           ${btn("front","正面") + btn("angle","ななめ") + btn("bird","上から") + btn("turn","回す",icon("RotateCw",17)) + btn("walk","歩く",icon("PawPrint",17))}
-          </div>
-          <div class="adv-lower">
-            ${range("flow",left+" から "+right,left,right,Math.round(t*100))}
-            <div class="adv-walk" hidden>${range("steps","歩く きょり","手前","おく",0)}<div class="adv-row">${btn("pochi","ポチの目") + btn("child","人の目") + btn("exit","上へ もどる")}</div></div>
-            <div class="adv-row adv-special" hidden></div>
-            <div class="adv-row">${special}
-              ${!respect?btn("dog","ポチを よぶ",icon("PawPrint",18)):""}
-              ${btn("shot","写真を とる",icon("Camera",19))}
-            </div>
-          </div>
         </div>
-        <aside class="adv-side">
-          <h2>${prompt}</h2>
-          <div class="adv-call"><img src="images/guide.webp" alt="ポチ"><p aria-live="polite">${help}</p></div>
+        <div class="ex-controls">
+          ${solar?arc:range("flow",left+" から "+right,left,right,Math.round(t*100))}
+          <div class="adv-row adv-special" hidden></div>
+          ${!solar?views:""}
+        </div>
+        <div class="adv-walk" hidden>${range("steps","歩く きょり","手前","おく",0)}<div class="adv-row">${btn("pochi","ポチの目") + btn("child","人の目") + btn("exit","上へ もどる")}</div></div>
+      </div>
+      <div class="wrap ex-notes">
+        ${pending?`<div class="adv-row adv-resume"><button class="btn sunny" data-go="challenge" data-id="${id}">${icon("ArrowLeft")}クイズの つづきへ</button></div>`:""}
+        <div class="adv-row adv-trail">${Learning.resume(api)}</div>
+        ${solar?views:""}
+        <div class="adv-row adv-views">
+          ${btn("home","最初の向き",icon("RotateCw",17))+btn("front","正面")+btn("angle","ななめ")+btn("walk","歩く",icon("PawPrint",17))+special}
+          ${!respect?btn("dog","ポチを よぶ",icon("PawPrint",18)):""}
+          ${btn("shot","写真を とる",icon("Camera",19))}
+        </div>
+        <div class="adv-side">
+          <div class="ex-observe">
+            <h2>${prompt}</h2>
+            <div class="adv-call"><img src="images/pochi.svg" alt="ポチ"><p aria-live="polite">${help}</p></div>
+            ${solar?"<p>3月や9月の夕方に見られる光と影だよ。時刻はしくみを考えるための目安だよ。</p>":""}
+            <div class="adv-row">${link("guide-"+id,"ポチに きく",icon("PawPrint",18))}
+              <button class="adv-btn" data-go="speak" data-id="${id}">${icon("Volume2",18)}よみあげ</button></div>
+            <div class="adv-row"><button class="btn sunny" data-go="challenge" data-id="${id}">${icon("CircleQuestionMark")}クイズ</button>
+            ${link("mission-"+id,"ミッション",icon("Flag",18))}</div>
+          </div>
           <div class="adv-ref">
             <div class="adv-photo"></div>
-            <div class="adv-row">${data.photos.map((p,i)=>btn("photo"+i,"写真"+(i+1))).join("")}${btn("match","見くらべる")}</div>
+            <div class="adv-row">${data.photos.map((p,i)=>btn("photo"+i,"写真"+(i+1))).join("")}${illustration?btn("art","イラスト"):""}${btn("match","見くらべる")}</div>
           </div>
-          <div class="adv-row">${link("guide-"+id,"ポチに きく",icon("PawPrint",18))}
-            <button class="adv-btn" data-go="speak" data-id="${id}">${icon("Volume2",18)}よみあげ</button></div>
-          <div class="adv-row"><button class="btn sunny" data-go="challenge" data-id="${id}">${icon("CircleQuestionMark")}クイズ</button>
-          ${link("mission-"+id,"ミッション",icon("Flag",18))}</div>
-        </aside>
-      </div>
+        </div>
       <div class="adv-more">
         <div><h2>${icon("Lightbulb",23)}もっと たんけん</h2>
           <p>${s.hint}</p>
@@ -156,10 +191,12 @@
         <p>AR・VRは おとなと 安全な ところで。ARでは 机を うつして わっかを タップ。VRでは すわって ボタンを おすと 見る 場所が かわるよ。</p>
         <div class="adv-row xr">${btn("ar","机に おく AR")+btn("vr","VRで 見る")}<small role="status"></small></div>
       </details>
+      <div class="adv-row">${link("adventure","3D 一覧",icon("ArrowLeft",18))+link("globe","地球ぎ",icon("Globe",18))}</div>
       <small class="adv-foot">形・色・縮尺・動きは 学習用の イメージです。<a href="#study-${id}">くわしい 数字と 出典</a>　読み上げ　VOICEVOX Nemo</small>
+      </div>
     </section>`;
     const el=$(".adv"),tool=k=>el.querySelector('[data-tool="'+k+'"]');
-    const stage=setupStage(root,api,{angle:32,pitch:18});
+    const stage=setupStage(root,api,{angle:32,pitch:18,exhibit:id});
     tool("in").setAttribute("aria-label","大きくする");tool("out").setAttribute("aria-label","小さくする");
     let dog=null,walk=false,low=false,mode="",repair=0,animation=0,noise;
     const echo=$(".adv-echo");
@@ -174,9 +211,18 @@
       if(msg!==out.value)out.value=msg;
     }
     $("canvas").addEventListener("viewchange",({detail})=>direction(detail.yaw));
-    const tip=text=>$(".adv-call p").textContent=text;
-    const openPose=()=>stage.view(id===28?0:id===8?29:pano?14:32,id===8?13:pano?32:22,1.06);
+    const tip=text=>{
+      const info=$(".adv-call p");
+      if(info.textContent!==text)info.textContent=text;
+    };
+    const openPose=()=>{
+      if(castle)stage.view(-24,9,.98,2.82);
+      else if(solar)stage.view(-57,7,1.01,1.97);
+      else if([23,28].includes(id)&&!mode)stage.view(0,Math.min(89.999,90*t),.98,id===23?.5:2);
+      else stage.view(id===8?29:pano?14:32,id===8?13:pano?32:22,.98);
+    };
     function photo(i){
+      if(illustration)tool("art").setAttribute("aria-pressed","false");
       const p=data.photos[i];api.book.photograph(id,i);
       $(".adv-photo").innerHTML=`<img src="${p.file}" alt="${api.escaped(p.caption)}"><a href="photos.html#p${id}-${i}" target="_blank" rel="noopener">${api.escaped(p.artist)} ／ ${api.escaped(p.license)} ↗</a>`;
       data.photos.forEach((p,n)=>tool("photo"+n).setAttribute("aria-pressed",n===i));
@@ -201,20 +247,84 @@
       stage.guide(dog);
       if(tool("dog")){tool("dog").textContent=dog?"ポチを かくす":"ポチを よぶ";tool("dog").setAttribute("aria-pressed",!!dog)}
     }
+    const demo=tool("demo"),flow=$("#flow");
+    let playing=false,demoFrame=0,interactive;
+    function updatePlay(){
+      if(solar){
+        demo.innerHTML=playing?icon("Pause",24):icon("Play",24,"currentColor");
+        demo.setAttribute("aria-label",playing?"太陽を止める":"太陽を動かす");
+      }else demo.querySelector("span").textContent=playing?"止める":t>.88?(castle?"外から見る":"元にもどす"):playLabel;
+    }
+    function stopDemo(){
+      if(!playing)return;
+      playing=false;cancelAnimationFrame(demoFrame);stage.preview(false);updatePlay();
+    }
+    function animate(){
+      if(playing)return stopDemo();
+      if(mode)specialPanel(mode);
+      if(walk)setWalk(false);
+      const begin=solar&&t>.85?0:t, target=!solar&&t>.88?0:1;
+      if(castle)stage.view(target?-9:-24,target?5:9,.98,2.82);
+      if(solar)openPose();
+      const start=performance.now(),duration=solar?9700*(1-begin):castle?950:2350;
+      playing=true;updatePlay();
+      let last=start;
+      function step(now){
+        if(now-last>125)stage.preview(true);
+        last=now;
+        const v=reduced&&!solar?1:Math.min(1,(now-start)/duration);
+        const f=solar?v:v*v*(3-2*v);
+        flow.value=100*(begin+(target-begin)*f);
+        if(v>=1)stopDemo();
+        if(v>=1||flow.valueAsNumber!==t*100)reveal();
+        if(playing)demoFrame=requestAnimationFrame(step);
+      }
+      demoFrame=requestAnimationFrame(step);
+    }
+    function daylight(){
+      const minutes=Math.round((6+t*12)*12)*5;
+      const stamp=Math.floor(minutes/60)+":"+String(minutes%60).padStart(2,"0");
+      $(".ex-clock").value=stamp;
+      flow.setAttribute("aria-valuetext",stamp);
+      const v=Math.sin(Math.PI*t),heat=1-Math.min(1,Math.pow(v,2.6)*1.3);
+      const mix=(a,b)=>"#"+new THREE.Color(a).lerp(new THREE.Color(b),heat).getHexString();
+      el.style.setProperty("--sky",mix(0x194771,0x4d3145));
+      el.style.setProperty("--sky-mid",mix(0x669dd2,0xcf6042));
+      el.style.setProperty("--sunset",mix(0xffedd1,0xff8816));
+      el.style.setProperty("--day",100*t+"%");
+      el.style.setProperty("--sun-x",6+t*88+"%");
+      el.style.setProperty("--sun-y",68-64*v+"%");
+      $(".ex-daylight").hidden=Math.abs(t-.5)<.11;
+      el.style.setProperty("--arc-y",Math.round(v*34)+"px");
+    }
     function reveal(){
       const val=$("#flow");t=val.valueAsNumber/100;
-      stage.place(diagram(id,t,mode,repair,pano));
-      if([23,28].includes(id)&&!mode&&!walk)stage.view(0,Math.min(89.999,90*t),1.12,id===23?.5:2);
+      if(solar)daylight();
+      if(!playing)updatePlay();
+      if(interactive){
+        interactive.userData.updateExhibit(t);
+        stage.invalidate();
+      }
+      else{
+        const model=diagram(id,t,mode,repair,pano);
+        if(model.userData.updateExhibit)interactive=model;
+        stage.place(model);
+      }
+      if([23,28].includes(id)&&!mode&&!walk)stage.view(0,Math.min(89.999,90*t),.98,id===23?.5:2);
       if(category==="光")stage.sun(14*t-7);
       if(dog){dog.userData.tick(t*4);dog.position.x=-3.23+t*1.34;if(id===8)dog.position.y=t*.8+.12}
       if(mode)return;
       if(id===8)tip(t<.2?"すなが 出てきたね！ 上から 見ると 太い 2本の 前と 後ろに 何本 見える？":help);
       if(id===28)tip(t===1?"四つの 辺が 同じ 長さの 正方形だ！　中も 見てみよう。":help);
-      if(id===2)tip(t>.87?"地上に 6つの 階。大きな 屋根の うらにも 床が あるよ。":help);
+      if(solar)tip(t>.83&&t<.95?"七つの 光の 三角が ならんだね。いちばん 下の 石に ヘビの 顔が 見えるかな？":t>=.95?"日が しずんできたね。夕方の 4時半まで もどしてみよう。":help);
+      if(castle){
+        $(".ex-question").textContent=t>.93?"地上は六階。三階は屋根の中。":copy;
+        tip(t>.87?"地上に 6つの 階。大きな 屋根の うらにも 床が あるよ。":help);
+      }
       if(pano)tip(id===40?"写真の 船を 思い出そう。黄色い わの 船を 動かして、別の 橋も くぐってみよう。":"山に そだつ 植物を 大きく したよ。鳥が 黄色い わの 花まで 運ぶのは？");
     }
     let changeFrame;
-    $("#flow").oninput=()=>{if(!changeFrame)changeFrame=requestAnimationFrame(()=>{changeFrame=0;reveal()})};
+    $("#flow").oninput=()=>{stopDemo();if(!changeFrame)changeFrame=requestAnimationFrame(()=>{changeFrame=0;reveal()})};
     function walkTo(){
       const k=$("#steps").valueAsNumber/100;
       stage.walk(k,d=>{
@@ -264,16 +374,19 @@
       const b=e.target.closest("[data-tool]");
       if(!b)return;
       const key=b.dataset.tool;
+      if(key!=="demo")stopDemo();
       const view={front:[0,4],angle:[32,23],bird:[0,89.999]}[key];
       if(view){
         if(walk)setWalk(false);
         if([23,28].includes(id)&&!mode)$("#flow").value=Math.round(view[1]/.9);
-        stage.view(...view,1.09,id===23?.55:1.81);
+        stage.view(...view,.98,id===23?.55:castle?2.82:1.81);
         if(!mode&&id===28)tip(key==="bird"?"外の 線は 正方形だね。":help);
         return;
       }
       if(key.startsWith("photo")){photo(+key.slice(5));return}
       switch(key){
+        case "demo":animate();break;
+        case "home":if(walk)setWalk(false);if(mode)specialPanel(mode);openPose();break;
         case "in":case "out":if(walk)setWalk(false);stage.zoom(key==="in"?.18:-.18);break;
         case "turn":stage.move(30,0);break;
         case "walk":setWalk(!walk);break;
@@ -282,9 +395,15 @@
         case "repair":case "inside":specialPanel(key);break;
         case "remove":repair=1;reveal();b.disabled=true;tool("replace").disabled=false;tip("外した 部分を となりに 置いたよ。空いた ところに 新しい 木を つなごう。");break;
         case "replace":repair=2;reveal();b.disabled=true;tip("古い 木を 残して 足もとだけを 直すよ。「根継ぎ」という わざだよ。");break;
+        case "art":{
+          $(".adv-photo").innerHTML=`<img src="images/${illustration}.webp" alt="${s.name}のイラスト"><small>イラスト ・ 形や色はイメージだよ</small>`;
+          data.photos.forEach((_,i)=>tool("photo"+i).setAttribute("aria-pressed","false"));
+          b.setAttribute("aria-pressed","true");break;
+        }
         case "match":{
           const on=el.classList.toggle("adv-pair");
           b.setAttribute("aria-pressed",on);b.textContent=on?"もどす":"見くらべる";
+          $(on?".ex-scene":".adv-side").append($(".adv-ref"));
           if(!mode)tip(on?"模型を うごかして 写真と 同じ ところを 見つけよう。":help);
           $(".adv-lab").scrollIntoView({block:"start",behavior:"instant"});
           break;
@@ -311,7 +430,7 @@
     openPose();photo(api.book.photograph(id));reveal();
     const explored=new Set(read("explored",[]));explored.add(id);
     if(!write("explored",[...explored])||!write("last3d",id))api.notify("記録を 保存できなかったよ。");
-    return ()=>{noise?.stop();cancelAnimationFrame(changeFrame);cancelAnimationFrame(animation);stage.stop()};
+    return ()=>{stopDemo();noise?.stop();cancelAnimationFrame(changeFrame);cancelAnimationFrame(animation);stage.stop()};
   }
 
   function compare(root,api){

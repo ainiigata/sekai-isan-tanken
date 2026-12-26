@@ -15,25 +15,37 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
       art: true, file: s.art, caption: "イラストで えがいた " + s.kana,
     }] : list;
   };
-  function gallery(s, mode) {
+  const exhibitNumber = s => String(s.id).padStart(3,"0");
+  function gallery(s, mode, updating = false) {
     const list = options(s, !mode.startsWith("study"));
-    const index = Math.min(current.get(s.id) || 0, list.length - 1);
+    const special = s.id === 2 && !mode.startsWith("study");
+    if (special) list.push({
+      art: true, exhibit: true, file: "images/exhibit-himeji.webp",
+      caption: "姫路城(ひめじじょう)の 大天守(だいてんしゅ)と 石垣(いしがき)",
+    });
+    // Keep original photograph numbers stable for quizzes and photo credits.
+    const initial = special ? list.length - 1 : 0;
+    const index = Math.min(current.get(s.id) ?? initial, list.length - 1);
     const p = list[index];
     const caption = read(p.caption);
-    const credit = p.art ? "学習用のイラストです" :
+    const credit = p.exhibit ? "展示模型のイメージ図。実物とは形や縮尺が異なります。" :
+      p.art ? "学習用のイラストです" :
       `<a href="photos.html#p${s.id}-${index}" target="_blank" rel="noopener">写真　${escaped(p.artist)} ／ ${escaped(p.license)}</a>`;
-    const image = `<img src="${p.file}" alt="${clean(p.caption)}" decoding="async">`;
+    const image = `<img src="${p.file}" alt="${clean(p.caption)}" decoding="async" ${p.exhibit ? 'data-exhibit="2"' : ""}>`;
     const expanded = mode === "zoom" || mode === "studyZoom";
     const zoomButton = expanded ? `<button type="button" data-go="magnify" aria-pressed="false">${icon("ZoomIn", 18)}2ばい</button>` : "";
     const choices = `<div class="photo-switch" role="group" aria-label="えらんで 見くらべる">
-      ${zoomButton}${list.length === 1 ? "" : list.map((photo, i) => `<button type="button" data-go="photo" data-id="${s.id}" data-key="${i}" aria-pressed="${index === i}">${icon(photo.art ? "Pencil" : "Camera", 16)}${photo.art ? "イラスト" : "しゃしん" + (data[s.id].photos.length > 1 ? " " + (i + 1) : "")}</button>`).join("")}
+      ${zoomButton}${list.length === 1 ? "" : list.map((photo, i) => `<button type="button" data-go="photo" data-id="${s.id}" data-key="${i}" aria-pressed="${index === i}" ${photo.exhibit ? 'class="exhibit-choice"' : ""}>${icon(photo.exhibit ? "Landmark" : photo.art ? "Pencil" : "Camera", 16)}${photo.exhibit ? "展示模型" : photo.art ? "イラスト" : "写真" + (data[s.id].photos.length > 1 ? " " + (i + 1) : "")}</button>`).join("")}
       ${expanded ? "" : `<button type="button" class="try3d" data-go="open-model" data-id="${s.id}">${icon("Binoculars",16)}3D</button>`}
     </div>`;
     const view = expanded ? `<div class="photo-full" tabindex="0" aria-label="大きくしたら ゆびで うごかそう">${image}</div>` :
       `<button class="photo-view" data-go="zoom" data-id="${s.id}" aria-label="${p.art ? "イラスト" : "しゃしん"}を 大きくする">
         <span aria-hidden="true" class="photo-haze" style="background-image:url('${p.file}')"></span>
         ${image}<span class="circle">${icon("ZoomIn", 20)}</span></button>`;
-    return `<figure class="photo-book" data-mode="${mode}">
+    const heading = mode === "detail" && !updating ?
+      `<div class="exhibit-locator"><span>${s.country ? "" : "日本　"}${escaped(s.pref)}</span><small>No. ${exhibitNumber(s)}</small></div>
+       <p class="exhibit-question">${s.id === 2 ? "外からは五重。中は何階？" : read(data[s.id].lessons[0][0])}</p>` : "";
+    return `${heading}<figure class="photo-book${p.exhibit ? " exhibit-image" : ""}" data-mode="${mode}">
       ${view}${choices}
       <figcaption aria-live="polite">${caption}</figcaption>
       <small class="photo-credit">${credit}</small>
@@ -42,9 +54,22 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
   function swap(s, b) {
     const figure = b.closest(".photo-book");
     current.set(s.id, Number(b.dataset.key));
-    figure.outerHTML = gallery(s, figure.dataset.mode);
+    figure.outerHTML = gallery(s, figure.dataset.mode, true);
     panel.querySelector('.photo-switch [aria-pressed="true"]').focus({ preventScroll: true });
   }
+  panel.addEventListener("error", event => {
+    const img = event.target;
+    if (img.matches?.("img[data-exhibit]")) {
+      const figure = img.closest(".photo-book");
+      current.set(2,0);
+      figure.outerHTML = gallery(all.find(s=>s.id===2), figure.dataset.mode, true);
+    } else if (img.matches?.(".plate-frame img")) {
+      const section = img.closest(".plate-section");
+      const mode = img.closest(".plate-frame").dataset.drawing;
+      section.querySelector(`[data-plate-view="${mode}"]`).disabled = true;
+      chooseView(section, section.dataset.view);
+    }
+  }, true);
   function magnify(b) {
     const frame = panel.querySelector(".photo-full");
     const enabled = frame.classList.toggle("closer");
@@ -131,12 +156,108 @@ window.makeStudyBook = ({ all, escaped, title, out, icon, button, show, panel })
       <li>${out("photos.html#p" + s.id + "-0", "写真の作者・出典・利用条件")}</li></ul>
     </details>`;
   }
+  // The Egyptian Ministry of Tourism and Antiquities describes the three
+  // chambers and the ascending Grand Gallery in STUDY[28].sources[0].
+  // Leader lines are anchored to the illustration, not survey coordinates.
+  const points = [
+    ["王(おう)の間(ま)", "今も石のひつぎが残る部屋だよ。実は「王の間」より下にも、積み上げた石の中にもう一つ部屋があるんだ。この図では省いているよ。", 23,28,42,49],
+    ["大回廊(だいかいろう)", "王の間へ向かう、上り坂の長い通り道。左右の壁の石は、上にいくほど少しずつ内側にせり出しているよ。", 85,38,65,55],
+    ["地下(ちか)の部屋(へや)", "この部屋は、ピラミッドの下にある岩をほってつくったよ。石を積んでつくった「王の間」と見くらべてみよう。", 25,76,38,87],
+  ];
+  function plate(s) {
+    const p = data[s.id].photos[0];
+    return `<section class="plate-section" data-view="cut" data-step="1">
+      <div class="plate-art">
+        <div class="plate-frame" data-drawing="cut">
+          <img src="images/plate-giza.webp" alt="クフ王のピラミッド内部を表した学習用の断面図">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            ${points.map(([, ,x,y,a,b],i)=>`<g data-leader="${i+1}"><path d="M${x} ${y} L${a} ${b}"/><circle cx="${a}" cy="${b}" r=".75"/></g>`).join("")}
+          </svg>
+          ${points.map(([name,,x,y],i)=>`<button style="left:${x}%;top:${y}%" data-room="${i+1}" aria-label="${i+1}　${clean(name)}" aria-pressed="${!i}">${i+1}</button>`).join("")}
+        </div>
+        <div class="plate-frame" data-drawing="photo" hidden><img src="${p.file}" alt="${clean(p.caption)}"></div>
+        <div class="plate-frame" data-drawing="plan" hidden>
+          <svg viewBox="0 0 540 370" role="img" aria-label="ピラミッドを上から見た模式図。四角い底面と中央の頂点">
+            <defs><pattern id="stone-hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#63482b" stroke-width=".8"/></pattern></defs>
+            <path d="M270 0V370M0 185H540" stroke="#977245" stroke-dasharray="6 5"/>
+            <g stroke="#473124" stroke-width="1.6"><path fill="#ecd6aa" d="M120 35H420V335H120Z"/>
+            <path fill="#d6b274" d="M120 335L270 185L420 335Z"/>
+            <path fill="url(#stone-hatch)" d="M420 35L270 185L420 335Z"/>
+            <path fill="#fdf2d4" d="M120 35L270 185L420 35Z"/></g>
+            <circle cx="270" cy="185" r="6" fill="#123e97"/>
+          </svg>
+        </div>
+        <div class="plate-views" role="group" aria-label="見る方向">
+          ${[["photo","外観"],["cut","断面"],["plan","真上"]].map(([mode,label]) =>
+            `<button data-plate-view="${mode}" aria-pressed="${mode==="cut"}">${label}</button>`).join("")}
+        </div>
+        <p class="plate-caption" data-note="cut">クフ王のピラミッドの断面イメージ図。部屋の位置や大きさ、通路の形は実際と異なります。</p>
+        <p class="plate-caption" data-note="photo" hidden>${read(p.caption)}　${out("photos.html#p28-0", p.artist+" ／ "+p.license)}</p>
+        <p class="plate-caption" data-note="plan" hidden>復元した形を真上から見た模式図。四角い底の四すみから、頂点へ線が集まるよ。</p>
+        <p class="plate-load" hidden>断面の画像を読み込めませんでした。番号から解説を読めます。</p>
+      </div>
+      <div class="plate-copy">
+        <header><span>${escaped(s.pref)}</span><h2 id="panelTitle">ギザの<wbr>ピラミッド</h2></header>
+        <div class="plate-list" role="group" aria-label="断面図の解説">
+          ${points.map(([name],i)=>`<button data-room="${i+1}" aria-pressed="${!i}"><b>${i+1}</b><span>${read(name)}</span></button>`).join("")}
+        </div>
+        <p class="plate-reading" aria-live="polite">${read(points[0][1])}</p>
+        <button class="plate-next" data-room="2">次の番号へ ${icon("ArrowRight",20)}</button>
+      </div>
+    </section>`;
+  }
+  function chooseView(section, view) {
+    const missing = section.querySelector("[data-plate-view=cut]").disabled;
+    if (missing && view==="cut") view="photo";
+    if (view==="photo" && section.querySelector("[data-plate-view=photo]").disabled) view="plan";
+    section.dataset.view = view;
+    for (const el of section.querySelectorAll("[data-drawing],[data-note]")) {
+      el.hidden = (el.dataset.drawing || el.dataset.note) !== view;
+    }
+    for (const el of section.querySelectorAll("[data-plate-view]")) {
+      el.setAttribute("aria-pressed", String(el.dataset.plateView === view));
+    }
+    section.querySelector(".plate-load").hidden = !missing;
+  }
+  panel.addEventListener("click", event => {
+    const control = event.target.closest("[data-room],[data-plate-view],[data-jump]");
+    if (!control) return;
+    if (control.dataset.jump) {
+      const article = control.closest(".research");
+      const section = article.querySelector("."+control.dataset.jump);
+      if (!section) return;
+      if (section.matches("details")) section.open = true;
+      section.tabIndex = -1;
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:"start"});
+      return;
+    }
+    const section = control.closest(".plate-section");
+    const id = Number(control.dataset.room);
+    if (!id) return chooseView(section,control.dataset.plateView);
+    chooseView(section,"cut");
+    section.dataset.step = id;
+    for (const el of section.querySelectorAll("[data-room][aria-pressed]")) {
+      el.setAttribute("aria-pressed", String(+el.dataset.room === id));
+    }
+    section.querySelector(".plate-reading").innerHTML = read(points[id-1][1]);
+    section.querySelector(".plate-next").dataset.room = id%points.length+1;
+  });
+
   function study(s, back) {
     const d = data[s.id];
     if (current.get(s.id) >= d.photos.length) current.set(s.id, 0);
+    const jumps = [
+      ...(s.id===28 ? [["plate-section","断面図"]] : []),
+      ["study-lead","数字"],["discoveries","なぞ"],["field-note","観察"],
+      ...(d.area || s.id===34 ? [["area","広さ"]] : []),["study-sources","出典"],
+    ];
     show("study", `<article class="research">
-      <header><span>${icon("NotebookTabs", 19)}もっと くわしく</span>
-        <h2 id="panelTitle">${title(s)}</h2></header>
+      <div class="study-rule"><span>世界遺産図鑑　No. ${exhibitNumber(s)}</span>
+        <div role="group" aria-label="見出しに移動">${jumps.map(([key,label],i) =>
+        `<button data-jump="${key}"><b>0${i+1}</b>${label}</button>`).join("")}</div>
+      </div>
+      ${s.id===28 ? plate(s) : `<header><span>${escaped(s.pref)}</span><h2 id="panelTitle" style="--title-length:${s.name.length}">${title(s)}</h2></header>`}
       <div class="study-lead">${gallery(s, "study")}${facts(s)}</div>
       <div class="discoveries">${d.lessons.map(([q, answer], i) => `<section>
         <h3><span>${i + 1}</span>${read(q)}</h3>

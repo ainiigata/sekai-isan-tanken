@@ -24,14 +24,18 @@
     [958,1173],[844,1602],[852,1639],[781,1259],[960,1637],[823,1650],[1253,1331],[1005,1438],[883,1768],[1081,1551],
     [859,1611],[778,1977],[1762,1649],[925,1576],[676,1420],[898,1681],[451,2416],[759,1502],[746,1263],[1251,1870],
   ];
-  const commonKB = 3370;
+  // Shared illustrations, globe imagery and assets linked in the page head.
+  const commonKB = 8410;
   const mb = kb => (kb/1000).toFixed(1)+" MB";
   function shell() {
     const linked = [...document.head.querySelectorAll("script[src],link[href]")].map(e=>e.src||e.href).filter(s=>s.startsWith(base));
     return [...new Set([
       ...linked, "index.html","photos.html","images/world.webp","images/land.svg","images/guide.webp",
-      "images/emblem.svg","images/japan.webp","fonts/Maru.woff2?v=10.1","fonts/Pop.woff2?v=10.1",
-      ...lazy.map(name=>"scripts/"+name+".js?v=11.1")
+      "images/pochi.svg","fonts/Maru.woff2?v=10.1","fonts/Pop.woff2?v=10.1",
+      "images/voyage-venice.webp","images/voyage-giza.webp","images/voyage-andes.webp","images/voyage-portrait.webp",
+      "images/plate-giza.webp","images/exhibit-himeji.webp","images/solstice.webp",
+      "images/planet-day.webp","images/planet-night.webp",
+      ...lazy.map(name=>"scripts/"+name+".js?v=12")
     ].map(full))];
   }
   function pack(s) {
@@ -203,7 +207,9 @@
       status.textContent="教材を保存中です。このままお待ちください…";
       const cache=await caches.open(cacheName);
       // Cache.addAll is atomic: a failed transfer leaves earlier packs intact.
-      const files=[...common,...basics,...(withVideo?[video]:[])];
+      // Once the complete shell is saved, adding another destination should
+      // not download all the global imagery again. Explicit updates refresh it.
+      const files=[...(!hasCore || saved.has(s.id) ? common : []),...basics,...(withVideo?[video]:[])];
       await cache.addAll([...new Set(files)].map(url=> new Request(url,{
         cache:"reload",headers:{"X-Tanken-Save":"1"},mode:"same-origin",redirect:"error"
       })));

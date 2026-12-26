@@ -11,42 +11,44 @@ window.createAdventure = api => {
     catch {return false}
   }
   const visited=()=>{const a=read("explored",[]);return Array.isArray(a)?a.filter(i=>sites.some(s=>i===s.id)):[]};
-  const last=()=>sites.find(s=>s.id===read("last3d",0)) || sites.find(s=>s.id===8);
+  const last=()=>sites.find(s=>s.id===read("last3d",0)) || sites.find(s=>s.id===2);
   Object.assign(api,{read,write,model:(id,t)=>window.Diorama.build(id,t)});
   const files=new Map();
   function load(file){
     if(!files.has(file))files.set(file,new Promise((resolve,reject)=>{
       const tag=document.createElement("script");
-      tag.src="scripts/"+file+".js?v=11.1";
+      tag.src="scripts/"+file+".js?v=12";
       tag.onload=resolve;
       tag.onerror=()=>{tag.remove();files.delete(file);reject(Error(file+" の読み込みに失敗"))};
       document.head.append(tag);
     }));
     return files.get(file);
   }
-  const browse=[["globe","Globe","地球ぎ","日本から 空の たびへ"],["museum","Landmark","はくぶつかん","あつめた 模型を かざる"],
-    ["courses","Compass","ぼうけんコース","なぞを といて 世界を 一周"],["passport","BookHeart","発見帳","写真と 旅の パスポート"]];
+  const browse=[["globe","Globe","3D地球儀","日本から空の旅へ"],["museum","Landmark","3D博物館","集めた模型をかざる"],
+    ["courses","Compass","冒険コース","なぞを解いて世界を一周"],["passport","BookHeart","発見帳","写真と旅のパスポート"]];
   const options=[["compare3d","Grid2x2","大きさくらべ"],["panorama","Eye","360°で 見る"],["courses-pair","PawPrint","親子で 交代"],["courses-class","Flag","先生の コース"],
     ["passport-craft","Puzzle","工作"],["offline","Backpack","おでかけ保存"],["profiles","Settings","たんけん隊員"]];
   const link=([hash,symbol,text,sub])=>`<a href="#${hash}">${icon(symbol,sub?30:20)}<span>${text}${sub?`<small>${sub}</small>`:""}</span></a>`;
   function welcome(){
-    return `<div class="adv-entry"><a href="#explore-${last().id}"><span class="adv-symbol">${icon("Binoculars",28)}</span>
-      <span>${visited().length?"3Dの つづき":"3Dたんけん"}<small>${last().name}へ</small></span>${icon("ChevronRight",22)}</a>
-      ${browse.map(link).join("")}</div>${window.Learning?.postcard(api)||""}`;
+    const resume=visited().length ? link(["explore-"+last().id,"Binoculars","3Dの続き　"+last().name]) : "";
+    const postcard=window.Learning?.postcard(api)||"";
+    return resume || postcard ? `<div class="index-tools">${resume}${postcard}</div>` : "";
   }
   function directory(){
     const seen=new Set(visited()),q=window.TankenQuestions;
-    const first=[8,28,2,17,26,67];
+    const first=[2,67,28,8,17,26];
+    const exhibits={2:"exhibit-himeji",28:"plate-giza",67:"solstice",40:"voyage-venice",32:"voyage-andes"};
+    const art=s=>exhibits[s.id] ? "images/"+exhibits[s.id]+".webp" : s.image;
     const sorted=[...first.map(i=>sites.find(s=>s.id===i)),...sites.filter(s=>!first.includes(s.id))];
     root.innerHTML=`<section class="wrap adv">
-      <div class="adv-head"><h1>${icon("Binoculars",33)}ポチの 3Dたんけん</h1><a href="#profiles">${["いぬ","ねこ","うさぎ","ペンギン"][name]}の たび　${seen.size} / ${sites.length}</a></div>
-      <div class="adv-banner"><div><p>${seen.size?"たびの つづき":"はじめての たんけん"}</p>
-        <h2>${q[last().id][1]}</h2><a class="btn sunny" href="#explore-${last().id}">${last().name}へ ${icon("ArrowRight",21)}</a>
-        </div><img src="${last().art}" alt=""></div>
+      <div class="adv-head"><h1>3D探検</h1><a href="#profiles">${["いぬ","ねこ","うさぎ","ペンギン"][name]}の旅　${seen.size} / ${sites.length} ${icon("ChevronRight",18)}</a></div>
+      <div class="adv-banner" data-stop="${last().id}"><div><p>${seen.size?"旅のつづき":"はじめての探検"}　／　${last().name}</p>
+        <h2>${last().id === 2 ? "お城のかくれた階をさがそう" : q[last().id][1]}</h2><a class="btn sunny" href="#explore-${last().id}">${last().name}へ ${icon("ArrowRight",21)}</a>
+        </div><img src="${art(last())}" alt=""></div>
       <div class="adv-entry">${browse.map(link).join("")}</div>
       <div class="adv-nav">${[["guide-"+last().id,"PawPrint","ポチに きく"],...options].map(link).join("")}</div>
       ${window.Learning?.resume(api)||""}
-      <div class="adv-pickers"><h2>模型を さがす</h2>
+      <div class="adv-pickers"><h2>模型をさがす</h2>
       <input type="search" placeholder="ばしょ・なまえ" aria-label="3Dの ばしょを さがす" maxlength="40">
       <select aria-label="たんけんの しゅるい"><option value="">ぜんぶ</option>${[...new Set(Object.values(q).map(v=>v[0]))].map(c=>`<option>${c}</option>`).join("")}</select>
       <label><input type="checkbox">まだの ところ</label>
@@ -59,7 +61,7 @@ window.createAdventure = api => {
       pool=sorted.filter(s=>(!type||q[s.id][0]===type)&&(!seen.has(s.id)||!$("input[type=checkbox]").checked)&&norm(s.name+s.pref+s.kana+q[s.id][1]).includes(key));
       $(".adv-count").textContent=pool.length+"けん"+(!pool.length?"　ほかの ことばで さがそう":"");
       $("#adv-random").disabled=!pool.length;
-      $(".adv-grid").innerHTML=pool.map(s=>`<a href="#explore-${s.id}"><div><img loading="lazy" src="${s.art}" alt=""><small>${seen.has(s.id)?"✓ ":""}${q[s.id][0]}</small></div>
+      $(".adv-grid").innerHTML=pool.map(s=>`<a href="#explore-${s.id}"><div><img loading="lazy" src="${art(s)}" alt=""><small>${seen.has(s.id)?"✓ ":""}${q[s.id][0]}</small></div>
         <h3>${title(s)}</h3><p>${q[s.id][1]}</p></a>`).join("");
     }
     $(".adv-pickers").oninput=filter;
@@ -100,7 +102,7 @@ window.createAdventure = api => {
     }catch(error){
       if(ticket!==active)return;
       console.error(error);
-      root.innerHTML=`<div class="adv-busy" role="alert"><p>たんけんの じゅんびが できなかったよ。</p><button class="btn sunny">もう一ど</button><a href="#home">ずかんに もどる</a></div>`;
+      root.innerHTML=`<div class="adv-busy" role="alert"><p>たんけんの じゅんびが できなかったよ。</p><button class="btn sunny">もう一ど</button><a href="#catalogue">ずかんに もどる</a></div>`;
       root.querySelector("button").onclick=()=>{stop();open(k)};
     }
   }
